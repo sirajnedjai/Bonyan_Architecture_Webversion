@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan Engineering OS - Settings &amp; Security</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#364860",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "on-secondary-fixed": "#251a00",
+                        "surface-tint": "#4e5f78",
+                        "background": "#fbf9fb",
+                        "on-tertiary-container": "#a3835b",
+                        "inverse-surface": "#303032",
+                        "on-secondary-container": "#795a01",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "on-surface": "#1b1b1d",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-tertiary-fixed": "#2a1800",
+                        "surface-variant": "#e4e2e4",
+                        "outline-variant": "#c4c6cd",
+                        "tertiary": "#130800",
+                        "on-primary-container": "#788aa4",
+                        "tertiary-container": "#311d01",
+                        "primary": "#000b1b",
+                        "on-primary-fixed": "#081c32",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#efedef",
+                        "surface-container-high": "#e9e7ea",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f2",
+                        "secondary-container": "#ffd577",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b5c8e5",
+                        "surface": "#fbf9fb",
+                        "surface-container-low": "#f5f3f5",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1b1b1d",
+                        "on-surface-variant": "#44474d",
+                        "secondary": "#785a00",
+                        "outline": "#74777d",
+                        "secondary-fixed": "#ffdf9c",
+                        "surface-bright": "#fbf9fb",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e4e2e4",
+                        "primary-container": "#0f2238",
+                        "surface-dim": "#dbd9dc",
+                        "tertiary-fixed": "#ffddb6",
+                        "primary-fixed": "#d3e4ff",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width-collapsed": "72px",
+                        "container-padding-mobile": "16px",
+                        "sidebar-width-expanded": "280px",
+                        "container-padding-desktop": "32px",
+                        "top-nav-height": "64px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-gold-border {
+            border-left: 4px solid #C8A24A;
+        }
+        .bonyan-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0px 4px 12px rgba(15, 34, 56, 0.05);
+            border-radius: 8px;
+        }
+        .premium-btn {
+            background-color: #C8A24A;
+            color: #0F2238;
+            transition: all 0.3s ease;
+        }
+        .premium-btn:hover {
+            background-color: #B28F3D;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full flex items-center justify-between px-container-padding-desktop bg-surface-container-lowest dark:bg-surface-dim z-50 h-top-nav-height border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Bonyan</span>
+<div class="hidden md:flex items-center space-x-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded" href="#">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded" href="#">Tasks</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded" href="#">Messages</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:outline-none focus:border-primary-container w-64" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">notifications</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">mail</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">help</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-label-md text-label-md hover:opacity-90">+ Project</button>
+</div>
+</header>
+<!-- SideNavBar (Expanded) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-top-nav-height z-40 bg-primary dark:bg-primary-container w-sidebar-width-expanded border-r border-outline dark:border-outline-variant shadow-md transition-all duration-300 ease-in-out overflow-y-auto">
+<div class="flex flex-col py-6">
+<!-- Navigation Links - Mapping from JSON -->
+<nav class="flex-1 space-y-1">
+<!-- Dashboard -->
+<a class="flex items-center px-6 py-3 text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- My Projects -->
+<a class="flex items-center px-6 py-3 text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">architecture</span>
+<span>My Projects</span>
+</a>
+<!-- Tasks -->
+<a class="flex items-center px-6 py-3 text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">assignment</span>
+<span>Tasks</span>
+</a>
+<!-- Active Settings Link -->
+<a class="flex items-center px-6 py-3 bg-secondary-container text-on-secondary-container border-l-4 border-secondary-fixed transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span>Settings</span>
+</a>
+<!-- Calendar -->
+<a class="flex items-center px-6 py-3 text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">calendar_today</span>
+<span>Calendar</span>
+</a>
+<!-- Messages -->
+<a class="flex items-center px-6 py-3 text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">chat</span>
+<span>Messages</span>
+</a>
+<!-- Security -->
+<a class="flex items-center px-6 py-3 text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-3">security</span>
+<span>Security</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto border-t border-primary-container/50 p-6 space-y-4">
+<button class="w-full premium-btn py-3 rounded-lg font-bold text-label-md">Upgrade Plan</button>
+<div class="space-y-1">
+<a class="flex items-center text-primary-fixed-dim hover:text-primary-fixed text-label-md py-2" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center text-primary-fixed-dim hover:text-primary-fixed text-label-md py-2" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width-expanded mt-top-nav-height min-h-[calc(100vh-64px)] p-container-padding-desktop">
+<div class="max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-1">System Settings</h1>
+<p class="font-body-md text-on-surface-variant">Manage your engineering profile, security preferences, and organizational access.</p>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Vertical Tabs -->
+<div class="col-span-12 lg:col-span-3">
+<div class="flex flex-col space-y-2">
+<button class="settings-tab flex items-center justify-between w-full px-4 py-3 bonyan-card text-left font-label-md active-gold-border text-primary" id="tab-account" onclick="switchTab('account')">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary">person</span> Account</span>
+</button>
+<button class="settings-tab flex items-center justify-between w-full px-4 py-3 bg-transparent text-on-surface-variant hover:bg-surface-container-low transition-colors text-left font-label-md" id="tab-security" onclick="switchTab('security')">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">security</span> Security</span>
+</button>
+<button class="settings-tab flex items-center justify-between w-full px-4 py-3 bg-transparent text-on-surface-variant hover:bg-surface-container-low transition-colors text-left font-label-md" id="tab-preferences" onclick="switchTab('preferences')">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">tune</span> Preferences</span>
+</button>
+<button class="flex items-center justify-between w-full px-4 py-3 bg-transparent text-on-surface-variant hover:bg-surface-container-low transition-colors text-left font-label-md opacity-60 cursor-not-allowed">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">hub</span> Integrations</span>
+<span class="text-[10px] bg-surface-container-high px-1.5 py-0.5 rounded uppercase tracking-wider">Locked</span>
+</button>
+<button class="flex items-center justify-between w-full px-4 py-3 bg-transparent text-on-surface-variant hover:bg-surface-container-low transition-colors text-left font-label-md">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">payments</span> Billing</span>
+</button>
+<button class="flex items-center justify-between w-full px-4 py-3 bg-transparent text-on-surface-variant hover:bg-surface-container-low transition-colors text-left font-label-md">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">history</span> Audit Log</span>
+</button>
+</div>
+<!-- Role-Based Access Control Card (RBAC) -->
+<div class="mt-8 p-6 bg-primary-container text-on-primary-container rounded-xl shadow-lg border border-primary">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-secondary-fixed">Access Control</h3>
+</div>
+<p class="font-headline-sm text-headline-sm mb-2">Lead Engineer</p>
+<ul class="space-y-3 font-body-sm text-on-primary-container/80">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Full Project Lifecycle Access</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Structural Approval Rights</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Global Asset Management</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-primary/20">
+<span class="text-label-sm uppercase tracking-tighter opacity-60">Status</span>
+<p class="font-label-md text-secondary-fixed">Fully Verified Active License</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Content -->
+<div class="col-span-12 lg:col-span-9 space-y-gutter">
+<!-- SECTION: ACCOUNT -->
+<div class="settings-section space-y-gutter" id="section-account">
+<!-- Profile Card -->
+<div class="bonyan-card p-gutter">
+<div class="flex flex-col md:flex-row md:items-center gap-8 mb-8">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Professional corporate headshot of a senior structural engineer in a sleek, minimalist modern office. The lighting is bright and architectural, reflecting high-end enterprise aesthetics. The subject wears professional attire, with a background of blurred blueprints and architectural models, in a palette of navy and cool grays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBANaqGfPsVg1cr-_6BVvq3QnPtq6P9Ho0AgtdxuOpuJd_7BptlpcmZPjOFDmub_UAEl9LlC2qzADe1BB4nB1qtWXE931Ww4KxSbU2ashkRdcSJK5SeaxzekV1xFh9V5XNHhFFOtlkj8TxKgmKbaNu9HEqLinOHE8VVUaMdt7I7VDEbZPBW5HHlqfD7gqG2RUD9qsu4UwT3fVMdpk1nZ6OAlZaY1gBEOSBIyS_gq7FKmUFsKF73TnoZv_fgG9JtVeeUs1uouaW_I_I"/>
+</div>
+<button class="absolute bottom-0 right-0 p-2 bg-primary text-on-primary rounded-full shadow-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md text-primary">Ahmad Al-Khouri</h2>
+<p class="text-on-surface-variant font-body-md">Senior Structural Lead | Department of Urban Infrastructure</p>
+<div class="flex gap-3 mt-4">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-label-md hover:opacity-90">Upload New Avatar</button>
+<button class="border border-outline-variant px-4 py-2 rounded-lg text-label-md hover:bg-surface-container-low transition-colors">Remove Photo</button>
+</div>
+</div>
+</div>
+<hr class="border-outline-variant mb-8"/>
+<div class="grid md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase">Full Name</label>
+<input class="w-full px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:outline-none" type="text" value="Ahmad Al-Khouri"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase">Department</label>
+<input class="w-full px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:outline-none" type="text" value="Urban Infrastructure"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase">Professional License Number</label>
+<input class="w-full px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-mono text-body-md focus:ring-2 focus:ring-primary/20 focus:outline-none" type="text" value="ENG-UAE-99283-B"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase">Email Address</label>
+<input class="w-full px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:outline-none" type="email" value="a.alkhouri@bonyan-engineering.com"/>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION: SECURITY -->
+<div class="settings-section hidden space-y-gutter" id="section-security">
+<!-- MFA Status Hub -->
+<div class="bonyan-card p-gutter">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Multi-Factor Authentication (MFA)</h3>
+<p class="text-body-sm text-on-surface-variant">Add an extra layer of security to your Bonyan account.</p>
+</div>
+<span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> ACTIVE
+                                </span>
+</div>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="p-4 border border-outline-variant rounded-xl flex items-start gap-4 hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary text-3xl">smartphone</span>
+<div>
+<p class="font-label-md text-primary">Authenticator App</p>
+<p class="text-label-sm text-on-surface-variant">Use Google Authenticator or Authy.</p>
+<p class="text-label-sm text-secondary mt-1 font-bold">Enabled • Linked to iPhone 15 Pro</p>
+</div>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl flex items-start gap-4 hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-outline text-3xl">key</span>
+<div>
+<p class="font-label-md text-primary">Security Keys</p>
+<p class="text-label-sm text-on-surface-variant">FIDO2, Yubikey, or hardware tokens.</p>
+<p class="text-label-sm text-outline mt-1">Not configured</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Password Management -->
+<div class="bonyan-card p-gutter">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Password Management</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-primary">Last Changed</p>
+<p class="text-body-sm text-on-surface-variant">14 days ago (Recommended every 90 days)</p>
+</div>
+<button class="border border-primary text-primary px-4 py-2 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-all">Update Password</button>
+</div>
+<div class="bg-surface-container p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm font-bold uppercase text-on-surface-variant">Security Strength</span>
+<span class="text-label-sm text-emerald-600 font-bold">Strong</span>
+</div>
+<div class="h-2 w-full bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Session Management -->
+<div class="bonyan-card">
+<div class="p-gutter border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-primary">Active Sessions</h3>
+<button class="text-error font-label-md hover:underline">Sign out of all other devices</button>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="p-gutter flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">laptop_mac</span>
+</div>
+<div>
+<p class="font-label-md text-primary">MacBook Pro 16" • Dubai, UAE</p>
+<p class="text-label-sm text-on-surface-variant">Chrome v119.0.0 • Current Session</p>
+</div>
+</div>
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded">Current</span>
+</div>
+<div class="p-gutter flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+</div>
+<div>
+<p class="font-label-md text-primary">iPhone 15 Pro • London, UK</p>
+<p class="text-label-sm text-on-surface-variant">Bonyan App v2.4.1 • Active 3h ago</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Encryption & API Keys -->
+<div class="bonyan-card p-gutter">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Encryption &amp; API Keys</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-primary-container text-on-primary-container rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed">encrypted</span>
+<div>
+<p class="font-label-md">End-to-End Encryption</p>
+<p class="text-label-sm opacity-80">All engineering blueprints and sensitive documents are AES-256 encrypted.</p>
+</div>
+</div>
+<button class="text-secondary-fixed font-label-md">Audit Logs</button>
+</div>
+<div class="border border-outline-variant p-4 rounded-lg">
+<label class="block text-label-sm text-on-surface-variant uppercase mb-2">Primary Production API Key</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-low border-none rounded px-3 py-1 font-mono text-sm focus:ring-0" readonly="" type="password" value="sk_live_51Mv9NlJ9uX4kZ2n8vR3b1..."/>
+<button class="p-2 hover:bg-surface-container-high rounded transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded transition-colors">
+<span class="material-symbols-outlined text-sm">refresh</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION: PREFERENCES -->
+<div class="settings-section hidden space-y-gutter" id="section-preferences">
+<div class="bonyan-card p-gutter">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-8">System Preferences</h3>
+<div class="space-y-8">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-3">
+<label class="block text-label-md text-on-surface-variant uppercase">Language</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20">
+<option>English (US)</option>
+<option>Arabic (Modern Standard)</option>
+<option>French (European)</option>
+<option>German</option>
+</select>
+</div>
+<div class="space-y-3">
+<label class="block text-label-md text-on-surface-variant uppercase">Timezone</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20">
+<option>(GMT+04:00) Abu Dhabi, Muscat</option>
+<option>(GMT+00:00) London, Lisbon</option>
+<option>(GMT-05:00) Eastern Time (US &amp; Canada)</option>
+<option>(GMT+08:00) Singapore, Beijing</option>
+</select>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block text-label-md text-on-surface-variant uppercase">Display Mode</label>
+<div class="grid grid-cols-3 gap-4">
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="display_mode" type="radio"/>
+<div class="p-4 border-2 border-outline-variant rounded-xl flex flex-col items-center gap-2 group-hover:bg-surface-container-low transition-all peer-checked:border-secondary peer-checked:bg-secondary/5">
+<span class="material-symbols-outlined text-3xl">light_mode</span>
+<span class="font-label-md">Light</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="display_mode" type="radio"/>
+<div class="p-4 border-2 border-outline-variant rounded-xl flex flex-col items-center gap-2 group-hover:bg-surface-container-low transition-all peer-checked:border-secondary peer-checked:bg-secondary/5">
+<span class="material-symbols-outlined text-3xl">dark_mode</span>
+<span class="font-label-md">Dark</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="display_mode" type="radio"/>
+<div class="p-4 border-2 border-outline-variant rounded-xl flex flex-col items-center gap-2 group-hover:bg-surface-container-low transition-all peer-checked:border-secondary peer-checked:bg-secondary/5">
+<span class="material-symbols-outlined text-3xl">desktop_windows</span>
+<span class="font-label-md">System</span>
+</div>
+</label>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container rounded-lg">
+<div>
+<p class="font-label-md text-primary">Compact View</p>
+<p class="text-label-sm text-on-surface-variant">Optimize dashboard for high-density data visualization.</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary" role="switch">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-12 flex justify-end gap-4">
+<button class="px-6 py-2 text-on-surface-variant font-label-md hover:bg-surface-container-low rounded-lg transition-colors">Discard Changes</button>
+<button class="bg-primary text-on-primary px-8 py-2 rounded-lg font-bold text-label-md shadow-lg hover:opacity-90 active:scale-95 transition-all">Save All Settings</button>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tabId) {
+            // Update Tab Styling
+            const tabs = document.querySelectorAll('.settings-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bonyan-card', 'active-gold-border', 'text-primary');
+                tab.classList.add('bg-transparent', 'text-on-surface-variant');
+                // Remove icon fill
+                const icon = tab.querySelector('.material-symbols-outlined');
+                if(icon) icon.classList.remove('text-secondary');
+            });
+
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.classList.add('bonyan-card', 'active-gold-border', 'text-primary');
+            activeTab.classList.remove('bg-transparent', 'text-on-surface-variant');
+            const activeIcon = activeTab.querySelector('.material-symbols-outlined');
+            if(activeIcon) activeIcon.classList.add('text-secondary');
+
+            // Toggle Sections
+            const sections = document.querySelectorAll('.settings-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+            
+            const targetSection = document.getElementById('section-' + tabId);
+            if(targetSection) targetSection.classList.remove('hidden');
+        }
+
+        // Add a micro-interaction for the password field
+        const passwordInput = document.querySelector('input[type="password"]');
+        if(passwordInput) {
+            passwordInput.addEventListener('click', function() {
+                this.type = this.type === 'password' ? 'text' : 'password';
+            });
+        }
+    </script>
+</body></html>

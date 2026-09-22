@@ -1,0 +1,31 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { Button } from '@/components/ui';
+import { ClientApiError } from '@/lib/client-api';
+import { type ClientDocument, downloadClientDocument, getClientDocument, listClientDocuments } from '@/lib/client-documents-api';
+
+const date = (value: string | null) => value ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(value)) : '—';
+const size = (value: number) => value < 1024 * 1024 ? `${Math.max(1, Math.round(value / 1024))} KB` : `${(value / (1024 * 1024)).toFixed(1)} MB`;
+
+export const ClientDocumentsPage = () => {
+  const [documents, setDocuments] = useState<ClientDocument[]>();
+  const [error, setError] = useState('');
+  const load = useCallback(async () => { setError(''); try { setDocuments((await listClientDocuments()).documents.data); } catch { setError('Unable to load documents. Please try again.'); } }, []);
+  useEffect(() => { void load(); }, [load]);
+
+  if (!documents && !error) return <div aria-label="Loading documents" className="space-y-3 animate-pulse">{[1, 2, 3].map((item) => <div key={item} className="h-24 rounded-xl bg-slate-200" />)}</div>;
+  if (error) return <section role="alert" className="rounded-2xl border border-red-200 bg-white p-6"><h1 className="text-xl font-bold text-[#10243e]">Unable to load documents</h1><p className="mt-2 text-sm text-slate-600">{error}</p><Button className="mt-4" onClick={() => void load()}>Retry</Button></section>;
+  return <div className="space-y-6"><header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><p className="text-sm font-semibold uppercase tracking-[.16em] text-[#a87609]">Client workspace</p><h1 className="mt-2 text-3xl font-bold text-[#10243e]">Documents</h1><p className="mt-2 text-sm text-slate-600">Secure documents shared with your projects.</p></header>{documents!.length ? <section className="grid gap-4 md:grid-cols-2">{documents!.map((document) => <article key={document.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-xs font-semibold uppercase tracking-wide text-[#a87609]">{document.mime_type || 'Document'}</p><h2 className="mt-1 break-words text-lg font-bold text-[#10243e]">{document.name}</h2><dl className="mt-4 grid gap-3 text-sm"><div><dt className="text-xs uppercase text-slate-500">Project</dt><dd className="mt-1 text-slate-700">{document.project?.title || 'Project document'}</dd></div><div className="flex gap-6"><div><dt className="text-xs uppercase text-slate-500">Uploaded</dt><dd className="mt-1 text-slate-700">{date(document.created_at)}</dd></div><div><dt className="text-xs uppercase text-slate-500">Size</dt><dd className="mt-1 text-slate-700">{size(document.size)}</dd></div></div></dl><Link className="mt-5 inline-flex rounded-lg bg-[#10243e] px-4 py-2 text-sm font-semibold text-white" to={`/client/documents/${document.id}`}>View document</Link></article>)}</section> : <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><h2 className="text-lg font-bold text-[#10243e]">No documents available yet</h2><p className="mt-2 text-sm text-slate-600">Documents shared with your projects will appear here.</p></section>}</div>;
+};
+
+export const ClientDocumentDetailPage = () => {
+  const { documentId } = useParams();
+  const [document, setDocument] = useState<ClientDocument>(); const [error, setError] = useState(''); const [downloading, setDownloading] = useState(false); const [downloadError, setDownloadError] = useState('');
+  const load = useCallback(async () => { if (!documentId) return; setError(''); try { setDocument((await getClientDocument(documentId)).document); } catch (requestError) { setDocument(undefined); setError(requestError instanceof ClientApiError && requestError.status === 404 ? 'This document is unavailable.' : 'Unable to load this document. Please try again.'); } }, [documentId]);
+  useEffect(() => { void load(); }, [load]);
+  const download = async () => { if (!document || downloading) return; setDownloading(true); setDownloadError(''); try { const result = await downloadClientDocument(document.id); const url = URL.createObjectURL(result.blob); const link = window.document.createElement('a'); link.href = url; link.download = result.filename || document.name; link.click(); URL.revokeObjectURL(url); } catch { setDownloadError('Unable to download this document. Please try again.'); } finally { setDownloading(false); } };
+
+  if (!document && !error) return <div aria-label="Loading document" className="h-64 animate-pulse rounded-2xl bg-slate-200" />;
+  if (!document) return <section role="alert" className="rounded-2xl border border-red-200 bg-white p-6"><h1 className="text-xl font-bold text-[#10243e]">Document unavailable</h1><p className="mt-2 text-sm text-slate-600">{error}</p><Button className="mt-4" onClick={() => void load()}>Retry</Button></section>;
+  return <div className="space-y-6"><Link to="/client/documents" className="text-sm font-semibold text-[#a87609]">Back to documents</Link><section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><p className="text-sm font-semibold uppercase tracking-[.16em] text-[#a87609]">Secure project document</p><h1 className="mt-2 break-words text-3xl font-bold text-[#10243e]">{document.name}</h1><dl className="mt-6 grid gap-5 border-y border-slate-100 py-5 text-sm md:grid-cols-3"><div><dt className="text-xs uppercase text-slate-500">Project</dt><dd className="mt-1 font-medium text-slate-800">{document.project?.title || 'Project document'}</dd></div><div><dt className="text-xs uppercase text-slate-500">File type</dt><dd className="mt-1 font-medium text-slate-800">{document.mime_type || 'Document'}</dd></div><div><dt className="text-xs uppercase text-slate-500">Uploaded</dt><dd className="mt-1 font-medium text-slate-800">{date(document.created_at)}</dd></div></dl><Button className="mt-6" onClick={() => void download()} disabled={downloading}>{downloading ? 'Preparing download…' : 'Download document'}</Button>{downloadError ? <p role="alert" className="mt-3 text-sm text-red-700">{downloadError}</p> : null}</section></div>;
+};

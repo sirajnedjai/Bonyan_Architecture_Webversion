@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Center | Bonyan Engineering OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e9e7ea",
+                    "surface-container-highest": "#e4e2e4",
+                    "tertiary-container": "#311d01",
+                    "primary-container": "#0f2238",
+                    "on-tertiary-fixed": "#2a1800",
+                    "on-tertiary-container": "#a3835b",
+                    "surface-tint": "#4e5f78",
+                    "tertiary-fixed": "#ffddb6",
+                    "secondary-container": "#ffd577",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dbd9dc",
+                    "surface-bright": "#fbf9fb",
+                    "on-secondary-fixed": "#251a00",
+                    "on-primary-fixed-variant": "#364860",
+                    "secondary-fixed": "#ffdf9c",
+                    "outline-variant": "#c4c6cd",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "on-background": "#1b1b1d",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-surface-variant": "#44474d",
+                    "tertiary": "#130800",
+                    "background": "#fbf9fb",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "primary-fixed": "#d3e4ff",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "inverse-surface": "#303032",
+                    "inverse-primary": "#b5c8e5",
+                    "on-secondary-container": "#795a01",
+                    "secondary": "#785a00",
+                    "inverse-on-surface": "#f2f0f2",
+                    "surface": "#fbf9fb",
+                    "on-surface": "#1b1b1d",
+                    "primary": "#000b1b",
+                    "surface-container": "#efedef",
+                    "surface-container-low": "#f5f3f5",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#788aa4",
+                    "on-primary-fixed": "#081c32",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e4e2e4",
+                    "outline": "#74777d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "16px",
+                    "unit": "8px",
+                    "sidebar-width-collapsed": "72px",
+                    "gutter": "24px",
+                    "top-nav-height": "64px",
+                    "sidebar-width-expanded": "280px",
+                    "container-padding-desktop": "32px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            border-left: 4px solid #ffd577;
+            background-color: rgba(228, 226, 228, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex items-center justify-between px-container-desktop h-top-nav-height bg-surface dark:bg-surface-container-low border-b border-outline-variant dark:border-outline shadow-sm px-8">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Bonyan</span>
+</div>
+<div class="flex-1 max-w-xl px-12">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-variant border-none rounded-lg py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary text-body-sm" placeholder="Search projects or documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full cursor-pointer">help</button>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full cursor-pointer">settings</button>
+<div class="h-8 w-8 rounded-full bg-primary-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a senior structural engineer with a confident expression, wearing a navy blue blazer and white shirt. The background is a blurred high-end architectural firm with drawings and CAD models visible. High-quality lighting, professional corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIvOsDB0YcN3KhhB-acB9R3gilEVjcdhizg2TGZ6rPMF3wqBDbI5RDAVr53X6BmGUKtALwD8KoZuJoc_S1VyzDmBYS_c9ybzZ5j9iCHIA2z3pzAgIq31rCwvqI_BtLbsApdY3akrL6VJozJ2vFPZbHcDfb59Y-9QYJMPb2j5T_bouSt5g3iEGOP1X5o83xw3gPeHfj9SWnsSE2PvvUJl08sDIo4SkLB5fIgIl6pphv9uZL_wN73eN4ixjJ6z6sg93oCN5dmJyYAD8"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 z-40 flex flex-col py-8 bg-primary-container dark:bg-primary shadow-md w-sidebar-width-expanded">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary-fixed flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-primary">architecture</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-secondary-fixed dark:text-secondary-fixed-dim leading-none">Bonyan</h2>
+<p class="text-on-primary-container/70 font-label-md text-label-md">Engineering OS</p>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-1 px-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 font-label-md text-label-md hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 font-label-md text-label-md hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined">architecture</span> Projects
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 font-label-md text-label-md hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined">chat_bubble</span> Messages
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-container bg-surface-container-highest/10 border-l-4 border-secondary-container font-label-md text-label-md active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span> Notifications
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 font-label-md text-label-md hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Assets
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 font-label-md text-label-md hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all rounded-lg active:scale-95" href="#">
+<span class="material-symbols-outlined">groups</span> Directory
+            </a>
+</div>
+<div class="px-6 mb-8">
+<button class="w-full py-3 bg-secondary-fixed text-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span> New Project
+            </button>
+</div>
+<div class="mt-auto px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 font-label-md text-label-md hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">support_agent</span> Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 font-label-md text-label-md hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">archive</span> Archive
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-sidebar-width-expanded mt-top-nav-height p-gutter flex gap-gutter min-h-[calc(100vh-64px)]">
+<!-- Left: Notification Management Hub -->
+<section class="flex-1 max-w-5xl">
+<div class="mb-8 flex items-center justify-between">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Notification Center</h1>
+<p class="text-body-md text-on-surface-variant">Manage your project alerts and team collaboration updates.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-colors">Mark all as read</button>
+<button class="px-4 py-2 bg-primary text-white font-label-md text-label-md rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                    </button>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-8 border-b border-outline-variant mb-6">
+<button class="pb-4 text-primary font-label-md text-label-md border-b-2 border-secondary-container flex items-center gap-2">
+                    All <span class="bg-surface-container-highest px-2 py-0.5 rounded-full text-[10px]">24</span>
+</button>
+<button class="pb-4 text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex items-center gap-2">
+                    Unread <span class="bg-primary text-white px-2 py-0.5 rounded-full text-[10px]">12</span>
+</button>
+<button class="pb-4 text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex items-center gap-2">
+                    High Priority <span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full text-[10px]">3</span>
+</button>
+<button class="pb-4 text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex items-center gap-2">
+                    System
+                </button>
+</div>
+<!-- Notifications List -->
+<div class="space-y-4 pb-12">
+<!-- High Priority Alert -->
+<div class="bg-white p-6 rounded-xl border border-error-container shadow-sm flex gap-6 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="w-12 h-12 bg-error-container rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-error tracking-wider uppercase">System / Compliance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 mins ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Critical: Structural License Expiration</h3>
+<p class="text-body-md text-on-surface-variant mb-4 leading-relaxed">Your professional structural engineering license for the UAE region will expire in 14 days. Compliance documentation is required to avoid project suspension.</p>
+<div class="flex gap-3">
+<button class="bg-error text-white px-4 py-2 rounded-lg font-label-md text-label-md hover:brightness-110">Renew License Now</button>
+<button class="px-4 py-2 border border-outline text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container-low">View Requirements</button>
+</div>
+</div>
+</div>
+<!-- Project Update -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm flex gap-6 hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">engineering</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-primary tracking-wider uppercase">Project Update</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1 hour ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Structural Audit Phase II Complete</h3>
+<p class="text-body-md text-on-surface-variant mb-4 leading-relaxed">The load-bearing analysis for the Burj Al Shamal project has been verified. Final report is ready for executive review.</p>
+<div class="flex gap-3">
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-label-md text-label-md">View Report</button>
+<button class="px-4 py-2 border border-outline text-primary font-label-md text-label-md rounded-lg">Go to Project</button>
+<button class="ml-auto text-on-surface-variant hover:text-primary transition-colors material-symbols-outlined">more_horiz</button>
+</div>
+</div>
+</div>
+<!-- Milestone -->
+<div class="bg-white p-6 rounded-xl border-l-4 border-secondary-container shadow-sm flex gap-6">
+<div class="w-12 h-12 bg-secondary-fixed-dim/20 rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-secondary tracking-wider uppercase">Milestone Achieved</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 hours ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Foundation Piling Finalized</h3>
+<p class="text-body-md text-on-surface-variant mb-4 leading-relaxed">All 142 structural piles for 'Marina Heights' have been successfully installed and inspected. Phase III (Podium Level) is now active.</p>
+<div class="flex gap-3">
+<button class="bg-secondary-fixed text-primary px-4 py-2 rounded-lg font-label-md text-label-md">View Timeline</button>
+<button class="px-4 py-2 border border-outline text-primary font-label-md text-label-md rounded-lg">Mark as Read</button>
+</div>
+</div>
+</div>
+<!-- Team Collaboration -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm flex gap-6">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female architect in her 30s with professional attire, glasses, and a creative workspace background. The image has soft, natural lighting coming from a large window. High-quality corporate aesthetic with a focus on professional collaboration and engineering focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsRZvUFurMWLZKmFcRSr_r1r_jjzFoRXXfjx_wOGi5KpJnGeL37qxIf2b3wInOcWbWAl79ureCdBbD8zQUemxkLi36nBlb2Uor46ddMPY1d9djR53A-fDpgAqvczwghTkLvcfZoWlqGprHouJboAZ5_yZe0PJGtSjFG7HZ2JYK-7f0pns434nd4s8-RNWPs07bDFdoU7LQv059yz8G8BNpHgr2NEzFF3fcZysghj6GfasnUGqLfdSnZSp7mYJQ6Sd7sxBcq_MkgXM"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-on-tertiary-container tracking-wider uppercase">Team Collaboration</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Yesterday</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Sarah Chen mentioned you in a comment</h3>
+<p class="text-body-md text-on-surface-variant mb-4 italic border-l-2 border-surface-container-high pl-4 py-1">"Hey team, I've updated the ventilation ducts in the HVAC schematics. Can someone verify the clearance on Grid Line 12?"</p>
+<div class="flex gap-3">
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-label-md text-label-md">Reply Now</button>
+<button class="px-4 py-2 border border-outline text-primary font-label-md text-label-md rounded-lg">Open Schematic</button>
+</div>
+</div>
+</div>
+<!-- Deadline -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm flex gap-6">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">event_busy</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">Upcoming Deadline</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aug 24, 2023</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Permit Submission: Al-Zorah Expansion</h3>
+<p class="text-body-md text-on-surface-variant mb-4 leading-relaxed">The environmental impact permit submission is due in 3 days. Please ensure all signatures are collected by EOD tomorrow.</p>
+<div class="flex gap-3">
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-label-md text-label-md">Open Task</button>
+<button class="px-4 py-2 border border-outline text-primary font-label-md text-label-md rounded-lg">Notify Team</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: Notification Settings Sidebar -->
+<aside class="w-80 space-y-gutter">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">tune</span> Preferences
+                </h2>
+<div class="space-y-6">
+<!-- Project Notifications -->
+<div>
+<h4 class="font-label-md text-label-md text-primary uppercase mb-4 tracking-widest">Project Activity</h4>
+<div class="space-y-3">
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-sm text-on-surface-variant group-hover:text-primary">Status Changes</span>
+<input checked="" class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-sm text-on-surface-variant group-hover:text-primary">Milestones Reach</span>
+<input checked="" class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-sm text-on-surface-variant group-hover:text-primary">File Uploads</span>
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+</label>
+</div>
+</div>
+<hr class="border-outline-variant"/>
+<!-- Channel Management -->
+<div>
+<h4 class="font-label-md text-label-md text-primary uppercase mb-4 tracking-widest">Notification Channels</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="text-label-md font-label-md text-primary">Email</span>
+</div>
+<div class="w-10 h-5 bg-primary rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<span class="text-label-md font-label-md text-primary">Push Alerts</span>
+</div>
+<div class="w-10 h-5 bg-primary rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">sms</span>
+<span class="text-label-md font-label-md text-primary">SMS (Urgent)</span>
+</div>
+<div class="w-10 h-5 bg-outline-variant rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-2 bg-primary-container text-white font-label-md text-label-md rounded-lg hover:brightness-110 transition-all mt-4">Save Preferences</button>
+</div>
+</div>
+<!-- Quick Stats/Summary -->
+<div class="bg-primary-container p-6 rounded-xl text-white shadow-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-fixed/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<h3 class="font-headline-sm text-headline-sm mb-4">Activity Insights</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-on-primary-container/70 text-body-sm">Unresolved High Priority</span>
+<span class="font-bold text-error">03</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-primary-container/70 text-body-sm">Weekly Alerts Received</span>
+<span class="font-bold text-secondary-fixed">142</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-primary-container/70 text-body-sm">Average Response Time</span>
+<span class="font-bold">4.2h</span>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-white/10">
+<div class="flex items-center gap-2 text-secondary-fixed text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                        20% fewer alerts than last week
+                    </div>
+</div>
+</div>
+</aside>
+</main>
+<!-- FAB for quick action (contextual: only on dashboard/home) -->
+<!-- Suppressed on this Notifications page as per rules -->
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('click', (e) => {
+                if (el.getAttribute('href') === '#') e.preventDefault();
+                // Add ripple or visual feedback here if needed
+            });
+        });
+
+        // Toggle simulation for switches
+        document.querySelectorAll('.relative.cursor-pointer').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const dot = toggle.querySelector('div');
+                if (toggle.classList.contains('bg-primary')) {
+                    toggle.classList.replace('bg-primary', 'bg-outline-variant');
+                    dot.classList.replace('right-1', 'left-1');
+                } else {
+                    toggle.classList.replace('bg-outline-variant', 'bg-primary');
+                    dot.classList.replace('left-1', 'right-1');
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Roles &amp; Permissions | Bonyan AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#788aa4",
+                        "on-primary-fixed": "#081c32",
+                        "on-tertiary-fixed-variant": "#34495e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e1e2e4",
+                        "outline": "#74777d",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000b1b",
+                        "surface-container": "#edeef0",
+                        "primary-fixed": "#d3e4ff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "inverse-surface": "#2e3132",
+                        "inverse-primary": "#b5c8e5",
+                        "on-secondary-container": "#795a01",
+                        "secondary": "#785a00",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface": "#f8f9fb",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-surface-variant": "#44474d",
+                        "tertiary": "#000c19",
+                        "background": "#f8f9fb",
+                        "tertiary-fixed-dim": "#b3c9e2",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d9dadc",
+                        "surface-bright": "#f8f9fb",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-fixed-variant": "#364860",
+                        "secondary-fixed": "#ffdf9c",
+                        "outline-variant": "#c4c6cd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-tint": "#4e5f78",
+                        "tertiary-fixed": "#cfe5ff",
+                        "secondary-container": "#ffd577",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container-highest": "#e1e2e4",
+                        "tertiary-container": "#0c2337",
+                        "primary-container": "#0f2238",
+                        "on-tertiary-fixed": "#051d30",
+                        "on-tertiary-container": "#768ba3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "sidebar-width": "260px",
+                        "container-max": "1440px",
+                        "sidebar-collapsed": "72px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .permissions-matrix-row:nth-child(odd) { background-color: #fdfdfd; }
+        .sidebar-active { position: relative; }
+        /* Style Guidance Implementation for Scrollbars */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="bg-primary-container dark:bg-primary-container docked fixed left-0 top-0 h-screen w-sidebar-width shadow-sm flex flex-col h-full py-lg z-50 transition-all duration-300" id="sidebar">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">architecture</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-on-primary-container dark:text-primary-fixed">Bonyan AI</span>
+<span class="font-label-sm text-label-sm text-on-primary-container opacity-60">Architectural Intelligence</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-md space-y-xs">
+<!-- Dynamically rendering from JSON logic -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">business</span>
+<span>Office Profile</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-secondary-container dark:text-secondary-fixed border-l-4 border-secondary-container font-bold font-label-md text-label-md bg-primary" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span>Team Roles</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span>Engineers</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Projects</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Clients</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Financial</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary dark:hover:bg-surface-container-high text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-md">
+<button class="w-full py-md bg-secondary-container text-on-secondary-container rounded-xl font-bold flex items-center justify-center gap-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>Quick Create</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-sidebar-width flex flex-col min-h-screen overflow-y-auto">
+<!-- TopNavBar Component -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-lg py-md max-w-container-max">
+<div class="flex items-center gap-lg">
+<h1 class="font-headline-sm text-headline-sm font-black text-primary dark:text-primary-fixed">Team Roles</h1>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Search roles or users..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold text-on-surface">Arch. Julian Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">System Admin</p>
+</div>
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional studio portrait of a middle-aged male architect with a confident expression, wearing a tailored navy blazer and minimalist spectacles. He is positioned against a clean, architectural office background with soft bokeh lighting. The overall mood is sophisticated and authoritative, reflecting the premium Corporate Modern aesthetic of the Bonyan brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ1GBWB_doj2Vxps2lyRgYZcSiOgYJf-So0DmMBAEt07-tJwCyEB5ZN2Cbe8LsEIaW6eMsIMsfuiRl52bsmNhKRSaoTGGSMtJ8bbwKyEyC4ynwmxXxiqhVn3AVTfuXWu5Qd_cBTP8eItNdO8GHTCg87gj0_3SG_tUb6C1MSev7etNJIpDb2SDTzVd3zTpDsksxheYkJ94GfHva2dGBtOWKBTXGFq5NlGFp2Kz79zIqnUSU-LTwCQt9ZHQ2-wqBrf6EOp7gHWqW8Jvw"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<section class="p-lg space-y-lg max-w-container-max">
+<!-- Page Header Actions -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Role Hierarchy &amp; Permissions</h2>
+<p class="text-on-surface-variant font-body-md">Define access control and security protocols for architectural project modules.</p>
+</div>
+<button class="px-lg py-sm bg-[#C8A24A] text-white rounded-lg font-bold flex items-center gap-sm hover:opacity-90 transition-all shadow-md" onclick="toggleModal('roleModal')">
+<span class="material-symbols-outlined">person_add</span>
+                    Create New Role
+                </button>
+</div>
+<!-- Bento Grid Layout for Roles -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Role Card: Admin -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm hover:shadow-md transition-all flex flex-col h-full group">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 bg-primary-container text-secondary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">security</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs">System Admin</h3>
+<p class="font-body-md text-on-surface-variant mb-md flex-1">Unrestricted access to all modules including financial, user management, and global settings.</p>
+<div class="space-y-sm">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="Portrait of a female senior architect with short gray hair and a sharp gaze, wearing a minimalist black turtleneck. High-end, dramatic lighting with soft shadows, set against a neutral gray background. The image exudes architectural precision and leadership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVzsLBDDBnkRp4b40cfAZdbMd6n8u_7oMeIRmpMADRZt8nuWgYA_ol8sl1WE58K8fNIYjp5W8E6za1Y1YTg3sbjKHfJT9A8dg4XvN-hHMamWiH4WkYLVAUrhQLsyYz0lweyH3OSu3idLoQdLVq1QFhipY3dzLFcYAtZYKgnYmKE5jSxAfbKWN3gCfWv5mejJRXIF8KbBAVGRhQRUSNWXAuHIVtMwMxylNsNNfDrWH292jrqEDdRSChsHUXqLvTKDXr29p6k0RANGbT"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="Portrait of a young male professional engineer with a friendly smile, wearing a clean white shirt. Bright, high-key lighting in a modern workspace. Professional and clean corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1wNMaz58JQ_dX4dTNQVllzcKNGv1JaaKfP0dq6uF7pPI0306lqi0AkvenQEwJXoeb5T2zvItRMARgH8PxtlWfdNZ3q886v3lhUUBY2FlTBkzXUQpM-R59ekSXIchxRCTw_V896-UfP327lokQxRE0NQ-eadmRaWDPT3zdv9kMN4Hz8HWc3HbxmS5Vt_P4Cb2hEGOXY2PexU__M1ZcvFvouC-Mrb2zVpUEMkrknkALUz7A2-3bwP7hoqN_4rrMtVlUdhtf6zzIbRjD"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center text-[10px] font-bold">+1</div>
+</div>
+<div class="flex items-center justify-between mt-md pt-md border-t border-outline-variant">
+<span class="text-xs font-bold text-secondary uppercase tracking-wider">FULL ACCESS</span>
+<button class="text-primary font-bold text-label-md flex items-center gap-xs hover:underline">
+                                Edit Permissions <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Role Card: Principal Architect -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm hover:shadow-md transition-all flex flex-col h-full group">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 bg-surface-container-high text-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs">Principal Architect</h3>
+<p class="font-body-md text-on-surface-variant mb-md flex-1">Oversees all project lifecycles, reviews project requests, and manages the engineering team.</p>
+<div class="space-y-sm">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="Portrait of an elegant female lead designer with dark curly hair, wearing a stylish beige blazer. Warm natural lighting from a large office window, reflecting a premium and creative architectural environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB073FJ7HbP14eF1n3wBnE1ODWtnf3KoWdHR3fnrWoRj6tGx7toV9Cgmil22led-iQI98EsDf_CMec2P9aPPjv4ZzGYE87ObsNT5nOzDjpGN7XCfPwoM6H_WLJBqCD8RuOaxDAazKv0Yng64xd9SF-f0d9b7-P3-0nEbEQfaLzbKGcrAhBaA_TEXFP-iQZICdPRDBgeEqZG-DfkXMO5H1rjTP5sPruqXseitnh9LFTK5pCaesQ9VwbnvhUfdJOykcbQECNC50GowdIy"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="Portrait of a mature male architect with a neatly trimmed beard, looking at technical drawings off-camera. Professional lighting with a focus on depth and intelligence. Modern industrial studio vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5LwHOc85-5v9EG40E9nI4MurBmLfht-9DKftUxSLT2NZn9B-ItJ4-zrmM3gq_iFm4J7Kd1jR3TMQoAsADFLtjgwIyMlRoII1XhA8_lyJSXaILUFr3ZkvZXTOU5kkVFJvXuqEg5V_TdehZ2e2PvY6eLPma3dseJtbAdoi6E7SH6TC6y8LVy_w0vZBkXJxP5An7NEMFNHlzBEJeymp16108HBHuyoNhkmUShzu_0cg3u07gGgPmnYKfa6cuJotCsr6BVyXbn_Xhxb8R"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="Portrait of a female urban planner with sharp features and a sophisticated style. Cool-toned office environment with clean lines. Professional and determined expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChMdqfcBvUBRmW8DCsXbnd9Lf_kEcUhP9ikDCauedlcY9URT-c9hRL-kxmlJF0HVHB1bjtpWGHXMDG0IiGPPTaPN_o-kkqFgKsbGg6nzx3iCJgaJYU0JC2yKtGoSUZLOjaIuiE0a0vMl6msAaGhpkk9MOt0WBAz-KVB5FgfiuPLqTtVcLrxX9w3RAN1UIuAVhJ5a8jBEfXWEZGXd0B5aEQ1RuuGGDveV7U9tfuKT2t5mhLui36uZHPvkd-wgX2okxLo7mW9kGGeoE8"/>
+</div>
+<div class="flex items-center justify-between mt-md pt-md border-t border-outline-variant">
+<span class="text-xs font-bold text-secondary uppercase tracking-wider">PROJECT LEAD</span>
+<button class="text-primary font-bold text-label-md flex items-center gap-xs hover:underline">
+                                Edit Permissions <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Role Card: Project Manager -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm hover:shadow-md transition-all flex flex-col h-full group">
+<div class="flex justify-between items-start mb-md">
+<div class="w-12 h-12 bg-surface-container-high text-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<button class="text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-xs">Project Manager</h3>
+<p class="font-body-md text-on-surface-variant mb-md flex-1">Manages specific project timelines, documents, and client communication.</p>
+<div class="space-y-sm">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest object-cover" data-alt="Close-up portrait of a energetic male project coordinator with a modern haircut, wearing a casual navy sweater. Soft ambient lighting in a high-tech conference room setting. Dynamic and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo-xOW7Ra3DGQfVEpAm0YGHkr1kqvhPWgHf2mzcS-Tmi3T1MTvQIWjtpSdQt-7nMy0FzqcV0O3GHUD7kMLRsuQvaxJt1aOjUTeUw4EzAPS1FESJ1JSJliJ_MJZVJpqBNJLQ0XJAojhe0hUewPwSXqJEmaOpNZtMxHrl1A4w0h__E9I4Q276z39hu2pvMHLGtfxGjMW7ng0oy5hXW_SkWyIyrrwSWzH6BsZ_5j8YP_kapJ9R0NVy3P_dK_H_WjvGuP8Sx-8S1GPPvVp"/>
+</div>
+<div class="flex items-center justify-between mt-md pt-md border-t border-outline-variant">
+<span class="text-xs font-bold text-on-surface-variant opacity-60 uppercase tracking-wider">LIMITED ACCESS</span>
+<button class="text-primary font-bold text-label-md flex items-center gap-xs hover:underline">
+                                Edit Permissions <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Permission Matrix Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-white">
+<h3 class="font-headline-sm text-headline-sm text-primary">Global Permissions Matrix</h3>
+<div class="flex items-center gap-md">
+<button class="text-label-md font-bold text-on-surface-variant hover:text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined">download</span>
+                            Export CSV
+                        </button>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-md py-xs bg-white text-primary rounded shadow-sm font-bold text-label-sm">Roles</button>
+<button class="px-md py-xs text-on-surface-variant font-bold text-label-sm">Individual</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-lg py-md text-[#5E738A] uppercase font-label-md text-label-md border-b border-outline-variant">Module / Section</th>
+<th class="px-lg py-md text-[#5E738A] uppercase font-label-md text-label-md border-b border-outline-variant text-center">View</th>
+<th class="px-lg py-md text-[#5E738A] uppercase font-label-md text-label-md border-b border-outline-variant text-center">Edit</th>
+<th class="px-lg py-md text-[#5E738A] uppercase font-label-md text-label-md border-b border-outline-variant text-center">Create</th>
+<th class="px-lg py-md text-[#5E738A] uppercase font-label-md text-label-md border-b border-outline-variant text-center">Delete</th>
+<th class="px-lg py-md text-[#5E738A] uppercase font-label-md text-label-md border-b border-outline-variant text-right">Scope</th>
+</tr>
+</thead>
+<tbody class="text-body-md text-on-surface">
+<!-- Project Module -->
+<tr class="permissions-matrix-row border-b border-outline-variant">
+<td class="px-lg py-md font-bold text-primary">Projects &amp; Blueprints</td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span></td>
+<td class="px-lg py-md text-right">
+<span class="px-sm py-xs bg-primary-container/10 text-primary-container rounded text-[10px] font-bold uppercase">All Projects</span>
+</td>
+</tr>
+<!-- Financial Module -->
+<tr class="permissions-matrix-row border-b border-outline-variant">
+<td class="px-lg py-md font-bold text-primary">Financials &amp; Invoicing</td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span></td>
+<td class="px-lg py-md text-right">
+<span class="px-sm py-xs bg-secondary-container/20 text-secondary rounded text-[10px] font-bold uppercase">Read-Only</span>
+</td>
+</tr>
+<!-- Team Module -->
+<tr class="permissions-matrix-row border-b border-outline-variant">
+<td class="px-lg py-md font-bold text-primary">Team Management</td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-outline-variant">radio_button_unchecked</span></td>
+<td class="px-lg py-md text-right">
+<span class="px-sm py-xs bg-surface-container-high text-on-surface-variant rounded text-[10px] font-bold uppercase">Own Team</span>
+</td>
+</tr>
+<!-- Project Requests -->
+<tr class="permissions-matrix-row border-b border-outline-variant">
+<td class="px-lg py-md font-bold text-primary">Project Requests &amp; RFPs</td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-center"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+<td class="px-lg py-md text-right">
+<span class="px-sm py-xs bg-primary-container/10 text-primary-container rounded text-[10px] font-bold uppercase">All RFPs</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Footer Component -->
+<footer class="mt-auto flex flex-row justify-between items-center ml-sidebar-width w-full py-lg px-xl bg-background border-t border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-label-md text-label-md font-bold text-primary">Bonyan</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-60">© 2024 Bonyan Architectural Intelligence. All rights reserved.</span>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact Support</a>
+</div>
+</footer>
+</main>
+<!-- Create/Edit Role Modal -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-[100] flex items-center justify-center p-lg hidden" id="roleModal">
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-sm text-primary">
+<span class="material-symbols-outlined text-secondary">shield_person</span>
+<h2 class="font-headline-sm text-headline-sm">Create New Access Role</h2>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant" onclick="toggleModal('roleModal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-lg space-y-lg overflow-y-auto max-h-[716px]">
+<!-- Role Info -->
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase">Role Name</label>
+<input class="w-full px-md py-sm border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="e.g. Lead Structural Engineer" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase">Inherit From</label>
+<select class="w-full px-md py-sm border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+<option>Standard Engineer</option>
+<option>None (Blank)</option>
+</select>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase">Role Description</label>
+<textarea class="w-full px-md py-sm border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="Briefly describe the responsibilities of this role..." rows="2"></textarea>
+</div>
+<!-- Module Selection Matrix -->
+<div class="space-y-md pt-md border-t border-outline-variant">
+<h3 class="font-label-md text-label-md text-primary font-bold uppercase">Module Permissions</h3>
+<div class="space-y-sm">
+<!-- Blueprint Module -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">grading</span>
+<div>
+<p class="font-bold text-on-surface">Architectural Blueprints</p>
+<p class="text-xs text-on-surface-variant">View and annotate CAD drawings</p>
+</div>
+</div>
+<div class="flex gap-md">
+<label class="flex items-center gap-xs cursor-pointer">
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-xs font-bold text-on-surface-variant">View</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-xs font-bold text-on-surface-variant">Edit</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-xs font-bold text-on-surface-variant">Delete</span>
+</label>
+</div>
+</div>
+<!-- Financial Module -->
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance_wallet</span>
+<div>
+<p class="font-bold text-on-surface">Project Budgeting</p>
+<p class="text-xs text-on-surface-variant">Manage costs and contractor payments</p>
+</div>
+</div>
+<div class="flex gap-md">
+<label class="flex items-center gap-xs cursor-pointer opacity-40 grayscale">
+<input class="rounded border-outline" disabled="" type="checkbox"/>
+<span class="text-xs font-bold text-on-surface-variant">View</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer opacity-40 grayscale">
+<input class="rounded border-outline" disabled="" type="checkbox"/>
+<span class="text-xs font-bold text-on-surface-variant">Edit</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-lg border-t border-outline-variant bg-surface-container-low flex justify-end gap-md">
+<button class="px-lg py-sm border border-outline-variant text-primary rounded-lg font-bold hover:bg-white transition-all" onclick="toggleModal('roleModal')">Cancel</button>
+<button class="px-lg py-sm bg-primary text-white rounded-lg font-bold shadow-md hover:opacity-90 transition-all">Save New Role</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('hidden');
+        }
+
+        // Sidebar active state logic injection
+        document.querySelectorAll('aside nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('aside nav a').forEach(l => {
+                    l.classList.remove('text-secondary-container', 'dark:text-secondary-fixed', 'border-l-4', 'border-secondary-container', 'font-bold', 'bg-primary');
+                    l.classList.add('text-on-primary-container', 'dark:text-on-primary-fixed-variant', 'opacity-80');
+                });
+                link.classList.remove('text-on-primary-container', 'dark:text-on-primary-fixed-variant', 'opacity-80');
+                link.classList.add('text-secondary-container', 'dark:text-secondary-fixed', 'border-l-4', 'border-secondary-container', 'font-bold', 'bg-primary');
+            });
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('roleModal');
+                if (!modal.classList.contains('hidden')) {
+                    toggleModal('roleModal');
+                }
+            }
+        });
+    </script>
+</body></html>

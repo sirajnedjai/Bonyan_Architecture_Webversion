@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan AI | Project Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fb",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-container": "#edeef0",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#795a01",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary": "#785a00",
+                    "inverse-primary": "#b5c8e5",
+                    "on-primary-fixed-variant": "#364860",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-surface-variant": "#44474d",
+                    "on-primary-fixed": "#081c32",
+                    "on-surface": "#191c1e",
+                    "tertiary-container": "#0c2337",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-low": "#f2f4f6",
+                    "primary": "#000b1b",
+                    "surface-dim": "#d9dadc",
+                    "secondary-fixed": "#ffdf9c",
+                    "surface-tint": "#4e5f78",
+                    "on-primary-container": "#788aa4",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#34495e",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#ffd577",
+                    "outline": "#74777d",
+                    "surface-variant": "#e1e2e4",
+                    "surface-container-high": "#e7e8ea",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0f2238",
+                    "on-tertiary-fixed": "#051d30",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed-dim": "#b3c9e2",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-fixed": "#cfe5ff",
+                    "outline-variant": "#c4c6cd",
+                    "on-background": "#191c1e",
+                    "tertiary": "#000c19",
+                    "inverse-surface": "#2e3132"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sidebar-collapsed": "72px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "container-max": "1440px",
+                    "xl": "32px",
+                    "sidebar-width": "260px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+        .calendar-day { min-height: 120px; border-right: 1px solid #e1e2e4; border-bottom: 1px solid #e1e2e4; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .active-tab-indicator { position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background-color: #785a00; }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 right-0 left-0 z-50 flex justify-between items-center px-lg h-16 bg-surface-container-lowest shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Bonyan</span>
+<div class="ml-xl hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="#">Projects</a>
+<a class="text-secondary font-bold border-b-2 border-secondary font-label-md text-label-md py-4" href="#">Calendar</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none text-body-md focus:ring-2 focus:ring-secondary/50 w-64" placeholder="Search events..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior project manager in a high-end architectural firm. The lighting is soft and corporate, with a background consisting of a blurred modern office space featuring glass and steel. The manager has a confident, authoritative expression, wearing business casual attire in deep navy blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFk4HP18PIR2YLkZXuNriOnM87drWXpEs5ruUY2UmAlHrlb0AMP8aBTL9SzoddbbnPSwRUgJBdTV30onIH31xpKxLlEj_Q2RTR2mU0Uap5BNsez0L_NX8zgRHsESQoDbKB-JXgonp19rN6onDAMNxDoY2Yn6l-tWpFLyrxOw4ClIR6B2TLGCSsJSnbYLthKA6okioHjINxbzEIKT9NRpyR0KWwuFjWYtoQR7JblQskjvafRxWPFmMvWemvoTwUw5SF45jKWfWrZIVR"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width flex flex-col p-md z-40 bg-primary shadow-md">
+<div class="flex items-center gap-sm mb-xl mt-4 px-2">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-secondary-fixed leading-tight">Bonyan AI</h1>
+<p class="text-[10px] text-primary-fixed-dim uppercase tracking-widest font-bold">Architectural Intelligence</p>
+</div>
+</div>
+<button class="mb-lg w-full py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg hover:bg-secondary-fixed transition-all scale-95 active:scale-90">
+<span class="material-symbols-outlined">add</span>
+<span>New Project</span>
+</button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md p-3 text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-3 text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">architecture</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md p-3 text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">engineering</span>
+<span class="font-label-md text-label-md">Engineers</span>
+</a>
+<a class="flex items-center gap-md p-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<a class="flex items-center gap-md p-3 text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">mail</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-md p-3 text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-primary-container pt-4 space-y-1">
+<a class="flex items-center gap-md p-3 text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md p-3 text-primary-fixed-dim hover:text-white hover:bg-primary-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width pt-16 h-screen flex overflow-hidden">
+<!-- Left Sidebar (Internal) -->
+<aside class="w-72 bg-surface-container-low border-r border-outline-variant p-md flex flex-col gap-lg overflow-y-auto scrollbar-hide">
+<!-- Mini Calendar -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-center mb-md">
+<span class="font-label-md text-label-md font-bold text-primary">October 2024</span>
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer text-[18px]">chevron_left</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer text-[18px]">chevron_right</span>
+</div>
+</div>
+<div class="grid grid-cols-7 text-center text-[10px] text-outline mb-sm font-bold">
+<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+</div>
+<div class="grid grid-cols-7 text-center gap-y-2 text-[11px]">
+<span class="text-outline">29</span><span class="text-outline">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+<span>6</span><span>7</span><span>8</span><span>9</span><span class="bg-secondary-container text-on-secondary-container rounded-full w-6 h-6 flex items-center justify-center mx-auto font-bold">10</span><span>11</span><span>12</span>
+<span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+<span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+<span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="text-outline">1</span><span class="text-outline">2</span>
+</div>
+</div>
+<!-- Filters -->
+<div>
+<h3 class="font-label-md text-label-md font-bold text-primary mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">filter_list</span>
+                    FILTERS
+                </h3>
+<div class="space-y-sm">
+<label class="flex items-center gap-md group cursor-pointer">
+<div class="w-5 h-5 border-2 border-secondary bg-secondary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]">check</span>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary">Project Deadlines</span>
+<div class="ml-auto w-2 h-2 rounded-full bg-secondary"></div>
+</label>
+<label class="flex items-center gap-md group cursor-pointer">
+<div class="w-5 h-5 border-2 border-primary-container bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]">check</span>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary">Meetings</span>
+<div class="ml-auto w-2 h-2 rounded-full bg-primary-container"></div>
+</label>
+<label class="flex items-center gap-md group cursor-pointer">
+<div class="w-5 h-5 border-2 border-emerald-600 bg-emerald-600 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]">check</span>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary">Milestones</span>
+<div class="ml-auto w-2 h-2 rounded-full bg-emerald-600"></div>
+</label>
+</div>
+</div>
+<!-- Upcoming Tasks -->
+<div>
+<h3 class="font-label-md text-label-md font-bold text-primary mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">assignment</span>
+                    UPCOMING TASKS
+                </h3>
+<div class="space-y-md">
+<div class="p-3 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-sm">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-wider">High Priority</span>
+<span class="text-[10px] text-outline">Oct 12</span>
+</div>
+<p class="text-body-md font-bold text-primary mb-1">Structural Audit - Tower A</p>
+<p class="text-[11px] text-on-surface-variant">Reviewing steel reinforcements for floor 12-18.</p>
+</div>
+<div class="p-3 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-sm">
+<span class="text-[10px] font-bold text-primary-container uppercase tracking-wider">Review</span>
+<span class="text-[10px] text-outline">Oct 14</span>
+</div>
+<p class="text-body-md font-bold text-primary mb-1">Blueprint Finalization</p>
+<p class="text-[11px] text-on-surface-variant">Client meeting for Al-Nakhil project phase 1.</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Calendar Main View -->
+<div class="flex-1 flex flex-col bg-surface-container-lowest overflow-hidden">
+<!-- Calendar Header -->
+<header class="p-md border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-lg">
+<h2 class="font-headline-sm text-headline-sm text-primary">October 2024</h2>
+<div class="flex items-center border border-outline-variant rounded-lg overflow-hidden">
+<button class="px-3 py-1.5 bg-surface-container-high text-primary font-bold text-label-md">Month</button>
+<button class="px-3 py-1.5 hover:bg-surface-container text-on-surface-variant text-label-md border-l border-outline-variant">Week</button>
+<button class="px-3 py-1.5 hover:bg-surface-container text-on-surface-variant text-label-md border-l border-outline-variant">Day</button>
+</div>
+<div class="flex items-center gap-xs">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="px-3 py-1 text-label-md font-bold hover:bg-surface-container rounded-lg transition-colors">Today</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<button class="px-6 py-2.5 bg-secondary text-white rounded-full font-bold text-label-md shadow-lg shadow-secondary/20 hover:translate-y-[-1px] active:translate-y-[0] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+                    Schedule Meeting
+                </button>
+</header>
+<!-- Calendar Grid -->
+<div class="flex-1 overflow-y-auto scrollbar-hide">
+<div class="calendar-grid bg-outline-variant">
+<!-- Day Headers -->
+<div class="bg-surface-container-low py-2 text-center text-label-md text-outline font-bold border-r border-outline-variant">SUN</div>
+<div class="bg-surface-container-low py-2 text-center text-label-md text-outline font-bold border-r border-outline-variant">MON</div>
+<div class="bg-surface-container-low py-2 text-center text-label-md text-outline font-bold border-r border-outline-variant">TUE</div>
+<div class="bg-surface-container-low py-2 text-center text-label-md text-outline font-bold border-r border-outline-variant">WED</div>
+<div class="bg-surface-container-low py-2 text-center text-label-md text-outline font-bold border-r border-outline-variant">THU</div>
+<div class="bg-surface-container-low py-2 text-center text-label-md text-outline font-bold border-r border-outline-variant">FRI</div>
+<div class="bg-surface-container-low py-2 text-center text-label-md text-outline font-bold">SAT</div>
+<!-- Row 1 -->
+<div class="calendar-day bg-surface-container-lowest p-2 opacity-40"><span class="text-label-md font-bold">29</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2 opacity-40"><span class="text-label-md font-bold">30</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">1</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">2</span>
+<div class="mt-2 p-1.5 bg-primary-container text-white text-[10px] rounded font-bold truncate">Meeting: Lead Eng.</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">3</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">4</span>
+<div class="mt-2 p-1.5 bg-emerald-100 text-emerald-800 border-l-4 border-emerald-600 text-[10px] rounded font-bold truncate">Site Inspection Clear</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">5</span></div>
+<!-- Row 2 -->
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">6</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">7</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">8</span>
+<div class="mt-2 p-1.5 bg-secondary text-white text-[10px] rounded font-bold truncate">DEADLINE: Permitting</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">9</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2 ring-2 ring-secondary/20 z-10">
+<div class="flex justify-between items-center">
+<span class="bg-secondary text-white w-6 h-6 flex items-center justify-center rounded-full text-label-md font-bold">10</span>
+<span class="text-[10px] text-secondary font-bold">TODAY</span>
+</div>
+<div class="mt-2 space-y-1">
+<div class="p-1.5 bg-primary-container text-white text-[10px] rounded font-bold truncate">Budget Review</div>
+<div class="p-1.5 bg-emerald-100 text-emerald-800 border-l-4 border-emerald-600 text-[10px] rounded font-bold truncate">Phase 2 Kickoff</div>
+</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">11</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">12</span></div>
+<!-- Row 3 -->
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">13</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">14</span>
+<div class="mt-2 p-1.5 bg-secondary text-white text-[10px] rounded font-bold truncate">DEADLINE: Materials</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">15</span>
+<div class="mt-2 p-1.5 bg-primary-container text-white text-[10px] rounded font-bold truncate">Vendor Onboarding</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">16</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">17</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">18</span>
+<div class="mt-2 p-1.5 bg-emerald-100 text-emerald-800 border-l-4 border-emerald-600 text-[10px] rounded font-bold truncate">Milestone: Foundation</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">19</span></div>
+<!-- Row 4 -->
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">20</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">21</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">22</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">23</span>
+<div class="mt-2 p-1.5 bg-primary-container text-white text-[10px] rounded font-bold truncate">Structural Review</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">24</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">25</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">26</span></div>
+<!-- Row 5 -->
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">27</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2">
+<span class="text-label-md font-bold">28</span>
+<div class="mt-2 p-1.5 bg-secondary text-white text-[10px] rounded font-bold truncate">DEADLINE: MEP Sub.</div>
+</div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">29</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">30</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2"><span class="text-label-md font-bold">31</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2 opacity-40"><span class="text-label-md font-bold">1</span></div>
+<div class="calendar-day bg-surface-container-lowest p-2 opacity-40"><span class="text-label-md font-bold">2</span></div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick task on mobile -->
+<button class="fixed bottom-6 right-6 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center md:hidden z-50 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<script>
+        // Micro-interaction: Calendar day hover effect
+        document.querySelectorAll('.calendar-day').forEach(day => {
+            day.addEventListener('mouseenter', () => {
+                if(!day.classList.contains('opacity-40')) {
+                    day.classList.add('bg-surface-container-low');
+                    day.classList.add('transition-colors');
+                }
+            });
+            day.addEventListener('mouseleave', () => {
+                day.classList.remove('bg-surface-container-low');
+            });
+            day.addEventListener('click', () => {
+                // Future expansion: Open day detail modal
+                console.log('Day clicked');
+            });
+        });
+    </script>
+</body></html>

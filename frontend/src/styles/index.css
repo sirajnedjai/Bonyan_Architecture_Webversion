@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 0 0% 100%;
+    --foreground: 215 35% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 12%;
+    --primary: 213 55% 15%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 55% 57%;
+    --secondary-foreground: 213 55% 12%;
+    --accent: 38 55% 57%;
+    --accent-foreground: 213 55% 12%;
+    --muted: 213 20% 96%;
+    --muted-foreground: 215 15% 45%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 60% 32%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 80% 50%;
+    --warning-foreground: 30 40% 15%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 38 55% 57%;
+    --radius: 0.75rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 outline-none focus:border-[#b4872c] dark:border-slate-700 dark:bg-slate-800 dark:text-white;
+  }
+
+  .button-ripple {
+    @apply relative overflow-hidden rounded-full;
+  }
+
+  .button-ripple::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+    transform: translateX(-120%);
+    transition: transform 0.45s ease;
+  }
+
+  .button-ripple:hover::before {
+    transform: translateX(120%);
+  }
+}

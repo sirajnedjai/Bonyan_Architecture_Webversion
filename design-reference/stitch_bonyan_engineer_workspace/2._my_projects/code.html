@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan | My Projects</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b5c8e5",
+                    "on-tertiary-container": "#a3835b",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#2a1800",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "on-secondary-container": "#795a01",
+                    "on-primary-container": "#788aa4",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "inverse-on-surface": "#f2f0f2",
+                    "outline": "#74777d",
+                    "surface-container-low": "#f5f3f5",
+                    "tertiary": "#130800",
+                    "tertiary-container": "#311d01",
+                    "inverse-primary": "#b5c8e5",
+                    "surface-variant": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1b1b1d",
+                    "surface-dim": "#dbd9dc",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#785a00",
+                    "surface-tint": "#4e5f78",
+                    "on-primary-fixed": "#081c32",
+                    "primary": "#000b1b",
+                    "on-secondary-fixed": "#251a00",
+                    "primary-fixed": "#d3e4ff",
+                    "on-primary-fixed-variant": "#364860",
+                    "surface-container": "#efedef",
+                    "secondary-container": "#ffd577",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#44474d",
+                    "surface-container-highest": "#e4e2e4",
+                    "secondary-fixed": "#ffdf9c",
+                    "inverse-surface": "#303032",
+                    "on-surface": "#1b1b1d",
+                    "secondary-fixed-dim": "#eac166",
+                    "surface-container-high": "#e9e7ea",
+                    "surface-bright": "#fbf9fb",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c4c6cd",
+                    "background": "#fbf9fb",
+                    "primary-container": "#0f2238",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffddb6",
+                    "surface": "#fbf9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "16px",
+                    "container-padding-desktop": "32px",
+                    "sidebar-width-expanded": "280px",
+                    "unit": "8px",
+                    "sidebar-width-collapsed": "72px",
+                    "top-nav-height": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F8FA; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e4e2e4; border-radius: 10px; }
+        .card-shadow { shadow-sm; border: 1px solid #E2E8F0; }
+        .nav-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full flex items-center justify-between px-container-padding-desktop bg-surface-container-lowest dark:bg-surface-dim z-50 h-[64px] border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Bonyan</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Tasks</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Messages</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center gap-2">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">+ Project</button>
+<button class="border border-outline-variant text-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-container-low transition-colors">+ Task</button>
+</div>
+<div class="flex items-center gap-3 border-l border-outline-variant pl-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">mail</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">help</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a senior civil engineer wearing a modern blue suit, looking confidently at the camera against a blurred architectural firm background. The lighting is soft and corporate, matching a high-end enterprise aesthetic with clean navy and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp5dQ1gQlPO_NyuIvlpEPjXjliEMy3ipBXCclkoPAlFaiWejyn4TYfqq9-cg2nqMe-0wU7cIftZIQKID5xol2ROp0jhc-vMl9SMM5evWUfTFtahTL5LilL3lGyL1YTRJ6SSE0nCXPuX3wm1UY0J6hZ3Z_82FYXMoAzk0AatAd8t8zsKf-4xKT2CYZuq3nIlUSHzefaARR8qUpDf2Di9KJ40VZTMY0_PCx8cpIjRlGp1buRMqvNLYB26s9G6hAYUNxvCyb5YFMjlIA"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-[64px] z-40 w-[280px] bg-primary dark:bg-primary-container border-r border-outline transition-all duration-300 ease-in-out">
+<div class="flex flex-col flex-1 py-6 overflow-y-auto custom-scrollbar">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary font-bold">architecture</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-secondary-fixed leading-tight">Bonyan</h2>
+<p class="text-[10px] uppercase tracking-widest text-primary-fixed-dim opacity-70">Engineering Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1 px-3">
+<!-- Nav Item: Dashboard -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Nav Item: My Projects (ACTIVE) -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-md text-label-md bg-secondary-container text-on-secondary-container border-l-4 border-secondary-fixed shadow-inner transition-all" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span>My Projects</span>
+</a>
+<!-- Nav Item: Tasks -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Tasks</span>
+</a>
+<!-- Other Items truncated for UI brevity but following exact JSON -->
+<div class="mt-4 pt-4 border-t border-primary-container/50">
+<p class="px-3 mb-2 text-[10px] uppercase tracking-widest text-primary-fixed-dim opacity-50">Management</p>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Documents</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Calendar</span>
+</a>
+</div>
+</nav>
+<div class="mt-auto px-6 py-8">
+<div class="bg-primary-container rounded-xl p-4 border border-outline/20">
+<p class="text-white text-[12px] font-semibold mb-2">Enterprise Plan</p>
+<p class="text-primary-fixed-dim text-[11px] mb-4">You are using 85% of your storage capacity.</p>
+<button class="w-full py-2 bg-secondary text-on-secondary text-[11px] font-bold rounded-lg hover:opacity-90 transition-opacity">Upgrade Plan</button>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline/20 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-primary-fixed-dim hover:text-primary-fixed transition-all text-[12px]" href="#">
+<span class="material-symbols-outlined text-sm">help</span> Help Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary-fixed-dim hover:text-primary-fixed transition-all text-[12px]" href="#">
+<span class="material-symbols-outlined text-sm">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="pl-[280px] pt-[64px] min-h-screen">
+<div class="p-container-padding-desktop max-w-[1600px] mx-auto">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md mb-2">
+<span>PORTAL</span> / <span class="text-primary font-bold">MY PROJECTS</span>
+</nav>
+<h1 class="font-display-lg text-headline-lg text-primary tracking-tight">My Projects</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-high p-1 rounded-lg flex items-center">
+<button class="p-2 rounded-md bg-white shadow-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<button class="p-2 rounded-md text-on-surface-variant hover:bg-white/50 flex items-center transition-all">
+<span class="material-symbols-outlined text-[20px]">table_rows</span>
+</button>
+<button class="p-2 rounded-md text-on-surface-variant hover:bg-white/50 flex items-center transition-all">
+<span class="material-symbols-outlined text-[20px]">view_kanban</span>
+</button>
+<button class="p-2 rounded-md text-on-surface-variant hover:bg-white/50 flex items-center transition-all">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+</button>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold text-body-sm shadow-md hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined">add</span>
+                        New Project
+                    </button>
+</div>
+</header>
+<!-- Search & Filter Bar (Sticky) -->
+<div class="sticky top-[64px] z-30 bg-surface/95 backdrop-blur-sm py-4 mb-8">
+<div class="flex flex-wrap items-center gap-4 bg-white border border-outline-variant p-2 rounded-xl shadow-sm">
+<div class="flex-1 min-w-[300px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary/20 rounded-lg text-body-sm" placeholder="Search by project name, ID, or client..." type="text"/>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase px-2">Status:</span>
+<select class="bg-surface-container-low border-none rounded-lg text-body-sm py-2 px-3 focus:ring-0 cursor-pointer font-medium">
+<option>All Projects</option>
+<option>Active</option>
+<option>Completed</option>
+<option>On Hold</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase px-2">Priority:</span>
+<select class="bg-surface-container-low border-none rounded-lg text-body-sm py-2 px-3 focus:ring-0 cursor-pointer font-medium">
+<option>All Priorities</option>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+</div>
+<div class="ml-auto flex items-center gap-2">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary font-medium text-body-sm px-4 py-2 rounded-lg hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                            Sort by: Newest
+                        </button>
+</div>
+</div>
+</div>
+<!-- Project Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-4">
+<h3 class="text-primary font-bold text-body-lg leading-snug mb-1 group-hover:text-secondary transition-colors">Al Reem Residential Tower</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">ID: BNY-2024-001</p>
+</div>
+<div class="flex items-center gap-3 mb-6 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist vector-style logo for a premium real estate developer named 'Skyline Properties'. The logo features a stylized geometric skyline in gold on a deep navy background. Professional, corporate, and clean architectural design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvdro0G2DkVzJUFzy4MtcjgcVcqc2WR4KGUF80tUL2-DZBzNqg2cjq3WfsQs3SE3xZ4-xPJvbxNimwejSxG_pJqpRLggQfKZP6JhGGqOEl6ehwCgzpbIK-fp52OPy8krv1cXuvi5v92aWHb4E2mKbBwDXG-FWCeBb-ktZtoIxZcLN5tGzyiFfhF5dylFFLIEL5_qynxhPlajrcUrKAh_7Jnd2v8llvzxZxer60OoQ_dtH5eXBGCprDkYjNTs3pEXow49Pn2fPItyU"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-on-surface-variant font-semibold uppercase">Client</p>
+<p class="text-body-sm font-medium">Skyline Properties</p>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-1.5">
+<span class="text-on-surface-variant uppercase">Development Phase</span>
+<span class="text-primary">65%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A close-up headshot of a middle-aged female structural engineer wearing high-visibility gear and a white hard hat. She is smiling confidently, with a bright blue sky and construction crane in the soft-focus background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaaO-5SlWN5g9rVXvx3Elv09k5nkAbIfetvnfeBIBSEpwEGIzyqHNY9N7x0bF-2KMlHJinCvQ2JM5SNy6qVoFFIs4McJgmSg0ISSsGWKDLMme9QEzSDybP9a7TMHNkBVR7Nx7_unr44JkEEX0OYlozN09J2_l5j5XlkmJ8guWA6Mm2xPy3cZ1BCy_yqXnatwUF7zdZF1L3WpSpqyLTY4dQDsZrn2c5rhSCiYo8J5yl8fyYw5JLE1rBm-J34Otp_SYHvsXU0kwwDxU"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young male architect wearing thick-rimmed glasses and a black turtleneck. Sophisticated and creative lighting with a minimal grey architectural studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIY77pTBaB0G8ljrd1wrJY2El6bHyIlrKGZFSNh5gj3i2KugqohZ4sNdeoKc0cLipxw9pLh5glD5ybdn4vA5Y2ib7pSxct2tMHyEz_9D8D9HcR4bhOwwuNTdF4nSZxk25aoWu2eDYM2iy29N0bJyr81_Rjm9nCZVBghMoQH1Q6vQ6-sWR8e1BMMTowGer0wCcJbingQArAgpmpQuOd4Z-G3xUxEyGR-dTj6xraLV-TPZXhz4cY4epp623KQK0zsGHa0lkXPkMVAsY"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">
+                                    +4
+                                </div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant font-semibold uppercase">Priority</span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-error">
+<span class="w-2 h-2 rounded-full bg-error"></span> High
+                                </span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="text-[11px] font-medium">Oct 12, 2024</span>
+</div>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold italic">14 Days Left</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Review</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-4">
+<h3 class="text-primary font-bold text-body-lg leading-snug mb-1 group-hover:text-secondary transition-colors">Grand Mall Expansion</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">ID: BNY-2023-089</p>
+</div>
+<div class="flex items-center gap-3 mb-6 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="w-8 h-8 rounded-md bg-secondary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist logo for 'Majid Retail Group' featuring a stylized M shape formed by architectural lines. The color scheme is slate grey and gold, conveying a premium corporate identity for a large-scale commercial client." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOmi_euRqk5m7thTj5mRY1UmWpKTXcNcLQeRtraGBJCL7T46C7_rujkp2njJ5BnIm5wffyjbjeDNifYa-dNJsrZfpFBWCwb1NPT1evnDnr5wCvQNO5TU6BwdpO77OyGDWdxaOIVaogl8dhYVfredfMEPfm7fkHfpqcIi275yLIm7TjRXWZtzrWahomIFRlN8U_ddv5aqD04U3WMNA-aZjtT9MRcGA-jbZCUPbCYEnvUkw9t7QrFiPGceEsKwj7i6-spvHysGfPKik"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-on-surface-variant font-semibold uppercase">Client</p>
+<p class="text-body-sm font-medium">Majid Retail Group</p>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-1.5">
+<span class="text-on-surface-variant uppercase">Phase: Approval</span>
+<span class="text-primary">92%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up headshot of an experienced male site manager in his 50s, wearing a blue hard hat and a reflective safety vest. He has a calm, professional expression, set against a sunny construction site background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq2AFQqoYyYDTJic9RPLRb6KHl5iRpOovQnbl9TZ5kucmi_QLJxTwTvXCTsol59tbfqYaL9Fq4X8flWtsSIIrs9yH38C7J8jdRcomgcjhkZ29dxWtXNMGEu3GyMx7nYO9D3cKkwxxHXJE2eqwvta79jB6zT3tRFS4SXdNdB1tpeikWP2VXMA8RDM8sSpBFvT6Z_OkJF6v-T2kGDDqI5--hCv92sKp5oO4kq3Cl5F3aBeQz2WlrfruL_iv86MfJQfpF0TWAn8RThq4"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">
+                                    +2
+                                </div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant font-semibold uppercase">Priority</span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Medium
+                                </span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="text-[11px] font-medium">Sep 30, 2024</span>
+</div>
+<span class="bg-surface-container-low text-on-surface-variant px-2 py-0.5 rounded text-[10px] font-bold italic">2 Days Left</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group opacity-90">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">On Hold</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-4">
+<h3 class="text-primary font-bold text-body-lg leading-snug mb-1 group-hover:text-secondary transition-colors">Sustainable Housing Villa</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">ID: BNY-2024-042</p>
+</div>
+<div class="flex items-center gap-3 mb-6 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="w-8 h-8 rounded-md bg-tertiary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A modern, nature-inspired logo for 'EcoUrban Living' featuring a minimalist leaf icon integrated with a clean building silhouette. Colors are sage green and charcoal, representing sustainability in high-end construction." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9VFEv-PEd1HcHF4U4xkOYtfF6t76Nzd10MqVjPOrLH3-uytZZoJybtNUIU-9tP5tpkW36USTJl528zfPx8uxPdzUepFPS9nrO-Qxnllc6UFIyjD38mNB1r2_BH-vQUtr6u46crN3PKrNjMxnrX2JrLzxuuRhrqGCast5nQWviOLMoU37TpHCH-Zcvtuzhp3aI8U1bi8LfQu8Xc3aw5X2ddYRK4_fU3FdiMWnQBOaX_KEYvVhw1TREbAWAmEK-eaRL4evxyH3bIrg"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-on-surface-variant font-semibold uppercase">Client</p>
+<p class="text-body-sm font-medium">EcoUrban Living</p>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-1.5">
+<span class="text-on-surface-variant uppercase">Phase: Planning</span>
+<span class="text-primary">12%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 12%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A headshot of a female urban planner with an artistic look, wearing a stylish scarf and glasses. Soft daylight lighting, minimal background of a modern office space with plants." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWiSvuL-ahDFKeIrg_lb8lu0SfnCSCkjmpELAdhyiGKnL40sMx5t32RCkZsJg524PujQESXWqstWkOVyxEndiR-ibm6QHq_ax28DmEWq3n4uWqXkQ1Ud-O2UXTcLbnclS0E4MO3_Rw51T_wlsL6naDpt5kWfEpK4vKM3mVUzjUs7G36nMVElDRnrQmTT4-t57o-gej8pcIbANDUgLnQ3oHhxTBRBNRL9SWUBo5OF6vtaqzOKMSozp5R_BlRJm31cPbhq0gFXRmkQk"/>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant font-semibold uppercase">Priority</span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Low
+                                </span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="text-[11px] font-medium">Jan 15, 2025</span>
+</div>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase">Paused</span>
+</div>
+</div>
+<!-- Card 4 (Newer Project) -->
+<div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group border-l-4 border-l-secondary-fixed">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-4">
+<h3 class="text-primary font-bold text-body-lg leading-snug mb-1 group-hover:text-secondary transition-colors">Bridge Maintenance - North</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">ID: BNY-2024-115</p>
+</div>
+<div class="flex items-center gap-3 mb-6 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="w-8 h-8 rounded-md bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A bold government agency logo for 'Transport Authority' featuring stylized road lines and a compass needle. Navy blue and vibrant white, signifying authority, movement, and infrastructure precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSBF9UteKBi1oaIeogxPnACBEYhS0gz2lq31bBI_cV2FxmJghjlrR_CtDMy7JnVkC6sGFNSlB7thbb7n9mN1hRfZavKaxZsnDuw4FCE5VabJgUGHpJMwYvJnrzzg-q9NgeVZzO4Jrwp27EIQjRS2WMfgCsAaMj3GgPmoeACr4rZcK_rX7tXq35O27o5npzVvKPUE3lKcDS1bhAVLj3nNgMMNT5-H89vQ8JJzQrpxif9i0sHsTO6ff2KRVNbLiGkn8rMmQHl8vyZyk"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-on-surface-variant font-semibold uppercase">Client</p>
+<p class="text-body-sm font-medium">Transport Authority</p>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-1.5">
+<span class="text-on-surface-variant uppercase">Phase: Inspection</span>
+<span class="text-primary">40%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male civil engineer with a salt-and-pepper beard, wearing a high-visibility orange jacket and a blue hard hat. He is looking at a set of blueprints on a digital tablet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMsl1SDiul4Xh3vs6kOwoKK7pOaseodL3Z6CcXoTBe8yBiyYiFc93ZjBpXAkMOnHrOncKl7e13lRbrAsuVQogtRNpjKUvAwFTL0zwAopTxiAwe-rZmHZYjebkp7931yyMKhUidDbqU3tBiqWKJELcsm_ngLTVXzk-JnI_6mwScymRZCdbpZQAVq96pPW_IOStq48Bmnz6auj3mh0pT3gRWI5fPvVwZn3AuaKuqrf7NxgrbOI6X6-GJLPE6F-4ZGKrmR6gaZeK-bEc"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young female project manager with dark hair tied back, wearing a navy blazer. She looks focused and professional against a soft-focus urban construction backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV-2AXlQIriB4wgLi9COwA1nLTOMylB1fwC7pfeaewiFarK-JTghnEUwpc_JFkYTcig6IueJ2mbKV76jzstVbE56U1wQNAn544wQd-3anYh3uznoOxHgAT_3pRKaq8iWSab4JBRhAVeFZTIdZn-loYTTGRDNFjL3oxAzcScVzRZUpMgdU5bw9pDJ2NP4fAL7MtqQNcBkyQ1FRLs1tInBXXUXsK33bhqvZDm7FIy7N5Tsz5Zf3u-OkOE52o25Srdua_Oaa3lxlQjYQ"/>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant font-semibold uppercase">Priority</span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-error">
+<span class="w-2 h-2 rounded-full bg-error"></span> High
+                                </span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="text-[11px] font-medium">Nov 02, 2024</span>
+</div>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold italic">35 Days Left</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Completed</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-4">
+<h3 class="text-primary font-bold text-body-lg leading-snug mb-1 group-hover:text-secondary transition-colors">Coastal Pier Renovation</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">ID: BNY-2023-012</p>
+</div>
+<div class="flex items-center gap-3 mb-6 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="w-8 h-8 rounded-md bg-tertiary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A maritime-inspired logo for 'Port Authority Services' featuring an anchor integrated with a stylized wave and gear icon. Deep teal and gold color scheme, professional and sturdy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZkonL6TWuG8c6thkhKXu_9aHqBmmk3ZJAEXY-HlNF33bh8KVaJARdadt1YHpJy1hFxKiGYd88-fYWud_trAH-_FSRzEmwocEIWk3ER6qLaOiRCGdAPKtVGoR3gfQOcpx0BUbiUIoRjh82IDXd0t_pSy4BkI4JtSzVZBsHB5P3Q7ItvayjmUipuqdil0M5nSuxsl6_C01C2chOWaWZCeGLWkoZtXCEF6ZyMRFZuTi2GHFLHx_ZLS9EcB5uau8dPUznbPJKCNGX2SY"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-on-surface-variant font-semibold uppercase">Client</p>
+<p class="text-body-sm font-medium">Port Authority Services</p>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-1.5">
+<span class="text-on-surface-variant uppercase">Phase: Handover</span>
+<span class="text-primary">100%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait headshot of a seasoned marine engineer with weathered skin and kind eyes, wearing a white polo shirt with a company logo. Ocean horizon in the soft-focus background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIIw4GXWw2JUKWXs0qGwruxKgGCTZgx7EtSNvE50KVCGZJqGmkKITPmab67XE8o1up08QtumbuQ835BMk1oHv_1ThLoz7GHAWqJ0I_EorbcypbXcvvR-kmwOt50_ejMljMJQghfCN5lSt4kmTXSszMy_5MCbZp9zqJG3kpt6Mxet3ax7BUGE4YQ-YuvVMtG7igkJMzqlxenfZODzId3p5oJ2chKor69dyr6kbQ_uwHSAJQI1atr8Azl2vpWgMEdYMddY89ParWn-o"/>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant font-semibold uppercase">Priority</span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Low
+                                </span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="text-[11px] font-medium">Aug 15, 2024</span>
+</div>
+<span class="text-on-tertiary-container text-[10px] font-bold uppercase tracking-tight">Archived</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-white border border-outline-variant rounded-xl p-5 hover:shadow-lg transition-all flex flex-col group">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-4">
+<h3 class="text-primary font-bold text-body-lg leading-snug mb-1 group-hover:text-secondary transition-colors">Metro Line Extension 3</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">ID: BNY-2024-055</p>
+</div>
+<div class="flex items-center gap-3 mb-6 p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<div class="w-8 h-8 rounded-md bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A modern transport logo for 'City Transit Net' featuring an abstract interconnected network diagram in bright silver and navy blue. Precision, reliability, and modern infrastructure styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyfzX3Rzo-yRugxkmQ1BSP_C4hZVh7pYZ9ekvuJv_a6O6GeorytERIz7AET4eRoH-M31pGoqIjzINoE7FNlKakoFbjfb1Ur0JL3aaIBi8KtK__eg-P-2Bg0jWtl5FpTZiaBYigrg-SV_u0_EdoKJ0BgGjKwEsqxseotZttyPBCPYvVgpOJslMpSpJe1m-ljjkUOlrKWBpcgWWdhNzvUisFVp6L1V72Vnfjstja3MDx69MxAbc1UEyztbbGyN2QxU5UmBQZ0JQ2oxo"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-on-surface-variant font-semibold uppercase">Client</p>
+<p class="text-body-sm font-medium">City Transit Net</p>
+</div>
+</div>
+<div class="space-y-4 flex-1">
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-1.5">
+<span class="text-on-surface-variant uppercase">Phase: Boring</span>
+<span class="text-primary">28%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a female safety inspector wearing a yellow hard hat and safety goggles. Clear, bright lighting with a technical drawing in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZdabtFbZEkembYsPAvuluMFCUjuDBT5N4N2X-hpxIqSqR3u3F6PzuzEqwuBD2n2YOHJMrfrx4bj8N2fzgyw34HpujGwI72j4w9xDzcrAumS1p2dEVKXDBSXF2QQRNwukdmb09Ti2f6GkJPywL2TuDWjohSFjOtgimkiGBKRCzGGpBobyVTsnaUw3lRu41vlcQAGlPsOXhXh_CS-K1QsfMZrMKVVmawMltZA2_lEZ4QgPP7qFm3BMFvEHET-nTaal3li2uOvzqqRI"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Headshot of a senior project consultant with white hair and a sharp tailored suit. High-end professional portrait with subtle office lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCci_iCEILn2aT6KYuBy_Z_jNk0PionGxIj0fOEXtbC9T5sqJcWvbKFcfYf2FUA5xvofqiEnqXT4sxPpDrxpHDQimBoQkylmN84QzC2EFrkz1DXivX2wUQ4Lt7F2dfUM57lO1TA-ZiKtgwHVqcduVtWuZpZOxt2BaJxonIIZ0PMn_0SCqVrgdt30rfeDrwblWibvHZwTKNj4w3tiIOFeMZ2LMMDRnkr0Xb1hxOB0g-S0GAwu6Cf4PJcGXDS19_Wvta_dFJJbHKuemI"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">
+                                    +8
+                                </div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-on-surface-variant font-semibold uppercase">Priority</span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Medium
+                                </span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="text-[11px] font-medium">Dec 20, 2024</span>
+</div>
+<span class="bg-surface-container-low text-on-surface-variant px-2 py-0.5 rounded text-[10px] font-bold italic">82 Days Left</span>
+</div>
+</div>
+</div>
+<!-- Footer Pagination/Stats -->
+<footer class="mt-12 pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-body-sm text-on-surface-variant">
+                    Showing <span class="font-bold text-primary">1-6</span> of <span class="font-bold text-primary">24</span> projects
+                </div>
+<div class="flex items-center gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-10 h-10 bg-primary text-on-primary rounded-lg font-bold">1</button>
+<button class="w-10 h-10 border border-outline-variant rounded-lg font-medium hover:bg-surface-container-low">2</button>
+<button class="w-10 h-10 border border-outline-variant rounded-lg font-medium hover:bg-surface-container-low">3</button>
+<button class="w-10 h-10 border border-outline-variant rounded-lg font-medium hover:bg-surface-container-low">4</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> Active</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> Mid-Tier</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error"></span> Urgent</span>
+</div>
+</footer>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for card hover
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('translate-y-[-4px]');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('translate-y-[-4px]');
+            });
+        });
+
+        // View switcher logic
+        const buttons = document.querySelectorAll('.bg-surface-container-high button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => {
+                    b.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('bg-white', 'shadow-sm', 'text-primary');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

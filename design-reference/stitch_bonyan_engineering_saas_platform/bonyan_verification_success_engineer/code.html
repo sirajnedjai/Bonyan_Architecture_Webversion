@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verification Success | Bonyan Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .confetti-canvas {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(200, 162, 74, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d3e4ff",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-container": "#e3efff",
+                        "on-secondary-fixed": "#251a00",
+                        "on-secondary-container": "#795a01",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#a3835b",
+                        "secondary": "#785a00",
+                        "on-surface-variant": "#44474d",
+                        "on-primary-fixed": "#081c32",
+                        "tertiary-container": "#311d01",
+                        "primary": "#000b1b",
+                        "text-primary": "#2F343D",
+                        "surface-dim": "#c6dcf7",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "outline": "#74777d",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "background-subtle": "#F7F8FA",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "inverse-on-surface": "#e8f1ff",
+                        "primary-container": "#0f2238",
+                        "on-tertiary-fixed": "#2a1800",
+                        "background": "#f7f9ff",
+                        "surface-white": "#FFFFFF",
+                        "on-background": "#051d30",
+                        "tertiary-fixed": "#ffddb6",
+                        "surface-bright": "#f7f9ff",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "on-error-container": "#93000a",
+                        "status-warning": "#B47818",
+                        "inverse-primary": "#b5c8e5",
+                        "status-success": "#2D8A39",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-primary-fixed-variant": "#364860",
+                        "on-surface": "#051d30",
+                        "text-secondary": "#5E738A",
+                        "surface-container-low": "#edf4ff",
+                        "surface-container-highest": "#cfe5ff",
+                        "surface-tint": "#4e5f78",
+                        "on-primary-container": "#788aa4",
+                        "secondary-fixed": "#ffdf9c",
+                        "secondary-container": "#ffd577",
+                        "surface": "#f7f9ff",
+                        "surface-variant": "#cfe5ff",
+                        "surface-container-high": "#d9eaff",
+                        "border-light": "#E1E4E8",
+                        "tertiary": "#130800",
+                        "outline-variant": "#c4c6cd",
+                        "inverse-surface": "#1d3246",
+                        "brand-gold": "#C8A24A",
+                        "brand-navy": "#0F2238"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "container-max-width": "1440px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background-subtle font-body-md text-on-surface selection:bg-brand-gold selection:text-white">
+<!-- Success Shell (Centered layout as per Task Focus exclusion rule) -->
+<main class="min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop relative overflow-hidden">
+<!-- Subtle Background Canvas Decor -->
+<canvas class="confetti-canvas" id="confetti"></canvas>
+<!-- Main Verification Card -->
+<div class="relative z-10 w-full max-w-2xl bg-surface-white rounded-xl shadow-lg border border-border-light overflow-hidden transition-all duration-500 hover:shadow-xl">
+<!-- Premium Accent Bar -->
+<div class="h-1.5 w-full bg-brand-gold"></div>
+<div class="p-8 md:p-12 flex flex-col items-center text-center">
+<!-- Celebratory Icon/Badge Group -->
+<div class="relative mb-8">
+<div class="w-24 h-24 rounded-full bg-surface-container-low flex items-center justify-center animate-float gold-glow">
+<span class="material-symbols-outlined text-[48px] text-brand-gold" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<!-- Secondary Orbital Badge -->
+<div class="absolute -bottom-2 -right-2 bg-brand-navy text-white p-2 rounded-lg shadow-md">
+<span class="material-symbols-outlined text-[20px]">engineering</span>
+</div>
+</div>
+<!-- Messaging -->
+<div class="mb-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md mb-4 uppercase tracking-wider">
+                        Verification Complete
+                    </span>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Verified Engineer</h1>
+<p class="font-body-lg text-body-lg text-text-secondary max-w-md mx-auto">
+                        Your profile is now live on the Bonyan directory. You have been distinguished as a trusted professional in the AEC ecosystem.
+                    </p>
+</div>
+<!-- Unlocked Features Bento-ish Layout -->
+<div class="w-full grid grid-cols-1 md:grid-cols-3 gap-gutter my-10">
+<!-- Feature 1 -->
+<div class="p-5 rounded-lg border border-border-light bg-background-subtle hover:bg-surface-white transition-colors group">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="gavel">gavel</span>
+</div>
+<p class="font-label-md text-label-md text-primary leading-tight text-left">Full access to project bidding</p>
+</div>
+<!-- Feature 2 -->
+<div class="p-5 rounded-lg border border-border-light bg-background-subtle hover:bg-surface-white transition-colors group">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="chat">chat</span>
+</div>
+<p class="font-label-md text-label-md text-primary leading-tight text-left">Direct messaging with clients</p>
+</div>
+<!-- Feature 3 -->
+<div class="p-5 rounded-lg border border-border-light bg-background-subtle hover:bg-surface-white transition-colors group">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+<p class="font-label-md text-label-md text-primary leading-tight text-left">Prime placement in search results</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+<button class="px-8 py-3.5 bg-brand-navy text-on-primary font-headline-sm text-headline-sm rounded-lg hover:bg-primary-container transition-all active:scale-95 shadow-md flex items-center justify-center gap-2">
+<span>Go to Dashboard</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-8 py-3.5 border-2 border-outline-variant text-text-primary font-headline-sm text-headline-sm rounded-lg hover:bg-surface-container-low transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">visibility</span>
+<span>View My Public Profile</span>
+</button>
+</div>
+<!-- Footer branding -->
+<div class="mt-12 flex items-center gap-2 opacity-60">
+<span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">Bonyan</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-label-md font-label-md uppercase">Certified Professional</span>
+</div>
+</div>
+</div>
+<!-- Background Atmospheric Element -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-gold/5 rounded-full blur-[120px] -z-10"></div>
+</main>
+<script>
+        // Minimal celebratory effect: Simple Confetti
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        const colors = ['#C8A24A', '#0F2238', '#5B4300', '#B5C8E5'];
+        const confetti = [];
+
+        function createConfetti() {
+            for (let i = 0; i < 60; i++) {
+                confetti.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height - height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * 60,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10 - 10,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+                    tiltAngle: 0
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            confetti.forEach((c, i) => {
+                c.tiltAngle += c.tiltAngleIncremental;
+                c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                c.tilt = Math.sin(c.tiltAngle) * 15;
+
+                if (c.y > height) {
+                    confetti[i] = {
+                        x: Math.random() * width,
+                        y: -20,
+                        r: c.r,
+                        d: c.d,
+                        color: c.color,
+                        tilt: c.tilt,
+                        tiltAngleIncremental: c.tiltAngleIncremental,
+                        tiltAngle: c.tiltAngle
+                    };
+                }
+
+                ctx.beginPath();
+                ctx.lineWidth = c.r;
+                ctx.strokeStyle = c.color;
+                ctx.moveTo(c.x + c.tilt + c.r / 3, c.y);
+                ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 5);
+                ctx.stroke();
+            });
+            requestAnimationFrame(draw);
+        }
+
+        createConfetti();
+        draw();
+
+        // Button interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log('Action triggered');
+            });
+        });
+    </script>
+</body></html>

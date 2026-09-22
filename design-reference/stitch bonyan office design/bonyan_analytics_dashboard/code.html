@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan AI | Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000c19",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "secondary": "#785a00",
+                    "on-primary-fixed-variant": "#364860",
+                    "on-tertiary-fixed": "#051d30",
+                    "surface-tint": "#4e5f78",
+                    "outline-variant": "#c4c6cd",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1e",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-container": "#0c2337",
+                    "surface-container": "#edeef0",
+                    "on-primary-fixed": "#081c32",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#0f2238",
+                    "background": "#f8f9fb",
+                    "inverse-surface": "#2e3132",
+                    "surface-dim": "#d9dadc",
+                    "tertiary-fixed-dim": "#b3c9e2",
+                    "on-surface-variant": "#44474d",
+                    "error": "#ba1a1a",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e1e2e4",
+                    "surface-container-highest": "#e1e2e4",
+                    "secondary-fixed": "#ffdf9c",
+                    "on-tertiary-container": "#768ba3",
+                    "primary": "#000b1b",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#34495e",
+                    "inverse-primary": "#b5c8e5",
+                    "tertiary-fixed": "#cfe5ff",
+                    "surface": "#f8f9fb",
+                    "on-secondary-container": "#795a01",
+                    "surface-container-low": "#f2f4f6",
+                    "outline": "#74777d",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#ffd577",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#788aa4",
+                    "surface-bright": "#f8f9fb",
+                    "primary-fixed": "#d3e4ff",
+                    "on-secondary-fixed": "#251a00",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xl": "32px",
+                    "sidebar-collapsed": "72px",
+                    "container-max": "1440px",
+                    "sidebar-width": "260px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "2xl": "48px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border: 1px solid rgba(0, 0, 0, 0.05); }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+        .custom-shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 8px 16px rgba(0,0,0,0.02); }
+    </style>
+</head>
+<body class="text-on-surface overflow-x-hidden">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-primary-container z-50 flex flex-col py-lg shadow-sm">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-container">Bonyan AI</h1>
+<p class="font-label-sm text-label-sm text-on-primary-container opacity-60">Architectural Intelligence</p>
+</div>
+<nav class="flex-1 overflow-y-auto sidebar-scroll px-md space-y-xs">
+<!-- Active State Navigation Logic: Analytics page -->
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">engineering</span> Engineers
+            </a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">account_tree</span> Projects
+            </a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">groups</span> Clients
+            </a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-secondary-container border-l-4 border-secondary-container font-bold font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span> Analytics
+            </a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">payments</span> Financial
+            </a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">description</span> Documents
+            </a>
+<div class="pt-lg pb-sm px-md text-on-primary-container opacity-40 uppercase font-label-sm text-[10px] tracking-widest">System</div>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="mt-auto px-lg">
+<button class="w-full bg-secondary-container text-on-secondary-container py-md rounded-lg font-bold font-label-md transition-transform active:scale-95">
+                Quick Create
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex-1 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 bg-surface z-40 border-b border-outline-variant flex justify-between items-center w-full px-lg py-md">
+<div class="flex items-center gap-xl">
+<h2 class="font-headline-sm text-headline-sm font-black text-primary">Analytics</h2>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search metrics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors active:opacity-80">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold text-primary">Sarah Jenkins</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Office Director</p>
+</div>
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="Professional headshot of a female architecture executive in her 40s, high-end photography, soft corporate studio lighting, minimalist neutral background, wearing a tailored deep blue blazer, consistent with a clean and sophisticated Bonyan Architectural Intelligence aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFqx8AQYeyYuI_xkCrbnoewnruBPRVxnaAOTyu__PE5MbAHeji5FIn4bhxpxLp9PmDSHsL9kkkfU7hWVv7Srwr26u9-2pBT9ABkEGMKQTO6rjS_LeUWDXDU6pj--QDf5U5WiLakS_Ll69pdHymfXCLnbvHzGXGvniF0-D5tx-CtiPb1ds-QFePhqCxByehIflZFXfp6nMifgjW51FlTenVCDbc9QTU9m3GytwA-pTVDu-Zr3zrjXCOh7tLQjELxsnIJbvyjDJ2oV-8"/>
+</div>
+</div>
+</header>
+<!-- Sticky Filter Bar -->
+<div class="sticky top-[73px] bg-surface-container-lowest/80 backdrop-blur-md z-30 px-lg py-sm border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Time Period:</span>
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-md py-1 rounded-md font-label-sm text-label-sm transition-all hover:bg-surface-container-high">Monthly</button>
+<button class="px-md py-1 rounded-md font-label-sm text-label-sm bg-primary text-on-primary shadow-sm">Quarterly</button>
+<button class="px-md py-1 rounded-md font-label-sm text-label-sm transition-all hover:bg-surface-container-high">Yearly</button>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs font-label-md text-label-md text-primary hover:underline">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                </button>
+<button class="flex items-center gap-xs font-label-md text-label-md text-primary hover:underline">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> Custom Range
+                </button>
+</div>
+</div>
+<div class="p-lg max-w-container-max mx-auto space-y-lg">
+<!-- KPI Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- KPI 1 -->
+<div class="glass-card p-lg rounded-xl custom-shadow">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">speed</span>
+<span class="text-secondary font-bold font-label-sm text-label-sm flex items-center">+12.4% <span class="material-symbols-outlined text-[14px]">trending_up</span></span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Project Success</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">94.8%</h3>
+<div class="mt-md w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary-container h-1.5 rounded-full" style="width: 94.8%"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="glass-card p-lg rounded-xl custom-shadow">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">timer</span>
+<span class="text-error font-bold font-label-sm text-label-sm flex items-center">-2.1% <span class="material-symbols-outlined text-[14px]">trending_down</span></span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Avg. Duration</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">142 <span class="text-label-md font-normal">Days</span></h3>
+<p class="mt-md font-label-sm text-label-sm text-on-surface-variant">v.s 145 Days Goal</p>
+</div>
+<!-- KPI 3 -->
+<div class="glass-card p-lg rounded-xl custom-shadow border-l-4 border-secondary">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">payments</span>
+<span class="text-secondary font-bold font-label-sm text-label-sm flex items-center">+8.2% <span class="material-symbols-outlined text-[14px]">trending_up</span></span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Growth Index</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">1.28x</h3>
+<p class="mt-md font-label-sm text-label-sm text-on-surface-variant">Compound Quarter Growth</p>
+</div>
+<!-- KPI 4 -->
+<div class="glass-card p-lg rounded-xl custom-shadow">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">group_work</span>
+<span class="text-secondary font-bold font-label-sm text-label-sm flex items-center">+4.5% <span class="material-symbols-outlined text-[14px]">trending_up</span></span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Staff Efficiency</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">88.2%</h3>
+<div class="mt-md w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 88.2%"></div>
+</div>
+</div>
+</div>
+<!-- Analytics Bento Grid -->
+<div class="bento-grid">
+<!-- Main Chart: Client Acquisition Growth (Bar Chart) -->
+<div class="col-span-12 lg:col-span-8 glass-card p-xl rounded-xl custom-shadow min-h-[400px]">
+<div class="flex justify-between items-center mb-xl">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Client Acquisition Growth</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">New high-value leads and converted contracts per month</p>
+</div>
+<div class="flex gap-md">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 bg-primary rounded-full"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Enterprise</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 bg-secondary-container rounded-full"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Boutique</span>
+</div>
+</div>
+</div>
+<div class="relative h-64 flex items-end gap-md px-md">
+<!-- Simulated Bar Chart -->
+<div class="flex-1 flex flex-col justify-end gap-1 h-full">
+<div class="flex gap-1 items-end h-full">
+<div class="w-1/2 bg-primary rounded-t-sm" style="height: 40%"></div>
+<div class="w-1/2 bg-secondary-container rounded-t-sm" style="height: 20%"></div>
+</div>
+<span class="font-label-sm text-[10px] text-center text-outline">JAN</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 h-full">
+<div class="flex gap-1 items-end h-full">
+<div class="w-1/2 bg-primary rounded-t-sm" style="height: 60%"></div>
+<div class="w-1/2 bg-secondary-container rounded-t-sm" style="height: 30%"></div>
+</div>
+<span class="font-label-sm text-[10px] text-center text-outline">FEB</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 h-full">
+<div class="flex gap-1 items-end h-full">
+<div class="w-1/2 bg-primary rounded-t-sm" style="height: 55%"></div>
+<div class="w-1/2 bg-secondary-container rounded-t-sm" style="height: 45%"></div>
+</div>
+<span class="font-label-sm text-[10px] text-center text-outline">MAR</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 h-full">
+<div class="flex gap-1 items-end h-full">
+<div class="w-1/2 bg-primary rounded-t-sm" style="height: 85%"></div>
+<div class="w-1/2 bg-secondary-container rounded-t-sm" style="height: 50%"></div>
+</div>
+<span class="font-label-sm text-[10px] text-center text-outline">APR</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 h-full">
+<div class="flex gap-1 items-end h-full">
+<div class="w-1/2 bg-primary rounded-t-sm" style="height: 70%"></div>
+<div class="w-1/2 bg-secondary-container rounded-t-sm" style="height: 60%"></div>
+</div>
+<span class="font-label-sm text-[10px] text-center text-outline">MAY</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 h-full">
+<div class="flex gap-1 items-end h-full relative">
+<!-- Peak Indicator -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-secondary text-on-secondary px-2 py-1 rounded text-[10px] font-bold shadow-lg">PEAK</div>
+<div class="w-1/2 bg-primary rounded-t-sm" style="height: 100%"></div>
+<div class="w-1/2 bg-secondary-container rounded-t-sm" style="height: 70%"></div>
+</div>
+<span class="font-label-sm text-[10px] text-center text-outline">JUN</span>
+</div>
+</div>
+</div>
+<!-- Secondary Chart: Project Completion Rate (Doughnut Style) -->
+<div class="col-span-12 lg:col-span-4 glass-card p-xl rounded-xl custom-shadow flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-md">Project Milestones</h4>
+<div class="flex-1 flex flex-col justify-center items-center relative">
+<svg class="w-48 h-48 transform -rotate-90">
+<circle class="text-surface-container" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="20"></circle>
+<circle class="text-primary transition-all duration-1000" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.65" stroke-dashoffset="125" stroke-width="20"></circle>
+<circle class="text-secondary-container transition-all duration-1000" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.65" stroke-dashoffset="400" stroke-width="20"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-primary">75%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Overall</span>
+</div>
+</div>
+<div class="space-y-sm mt-xl">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> Completed</span>
+<span class="text-primary">124</span>
+</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary-container"></span> In Progress</span>
+<span class="text-primary">42</span>
+</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-surface-container-high"></span> Delayed</span>
+<span class="text-error">8</span>
+</div>
+</div>
+</div>
+<!-- Staff Performance/Allocation (Horizontal Bar Chart Pattern) -->
+<div class="col-span-12 lg:col-span-7 glass-card p-xl rounded-xl custom-shadow">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-xl">Departmental Resource Utilization</h4>
+<div class="space-y-lg">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary font-bold">Structural Engineering</span>
+<span class="font-label-md text-label-md text-secondary">92%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-500" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary font-bold">Architectural Design</span>
+<span class="font-label-md text-label-md text-secondary">85%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-500" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary font-bold">Urban Planning</span>
+<span class="font-label-md text-label-md text-secondary">64%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-500" style="width: 64%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary font-bold">Project Management</span>
+<span class="font-label-md text-label-md text-secondary">98%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container transition-all duration-500" style="width: 98%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Office Efficiency Details -->
+<div class="col-span-12 lg:col-span-5 glass-card p-xl rounded-xl custom-shadow flex flex-col justify-between">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-md">Office Efficiency Metrics</h4>
+<div class="grid grid-cols-2 gap-md mt-md">
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">RFI Response</p>
+<p class="font-headline-sm text-headline-sm text-primary">1.4 Days</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Client Feedback</p>
+<p class="font-headline-sm text-headline-sm text-secondary">4.9 / 5.0</p>
+</div>
+</div>
+</div>
+<div class="mt-xl p-md bg-primary-container rounded-lg">
+<div class="flex items-center gap-md text-on-primary-container">
+<span class="material-symbols-outlined text-secondary-container">auto_awesome</span>
+<div>
+<p class="font-label-md text-label-md font-bold">AI Insight</p>
+<p class="font-body-md text-body-md opacity-80">Predicting a 15% increase in efficiency for Q3 based on current resource optimization trends.</p>
+</div>
+</div>
+</div>
+<div class="mt-xl">
+<div class="w-full h-32 rounded-lg bg-cover bg-center" data-alt="A professional, high-concept architectural data visualization showing a series of glowing blue and gold network nodes connecting building schematics, rendered in a modern 3D abstract style, clean white lighting, deep blue shadows, reflecting precision and intelligence." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCaDFIRaJa7oMMZSl4t8Rup9SiFPd7LOt3NNwRsy6Y8gkR50eup8AFvVjWBHf6x0yjr-6mJYYDNgrFKSXk6IEMC3_kyvctf5xaxfLAm8nuzI9r0hKMmkO-v02LHyaPuFwPaqe4toym34FdFynqRWGiSuMVIZT7vqfYFpzCeLrQOi01iSskE_GrGUx7W12y6P4HwgUUjZzat2A_d4Ckn9w9LItgmY8AXaSEZz3D-8GBtZjsEVUfGLN_g2HcT_weP-KRnSUf7SGrVhuJy')"></div>
+</div>
+</div>
+</div>
+<!-- Detailed Table Section -->
+<div class="glass-card rounded-xl custom-shadow overflow-hidden">
+<div class="px-xl py-lg border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm text-primary">Active Project Performance</h4>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Project Name</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-center">Status</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-center">Duration</th>
+<th class="px-md py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-center">Efficiency</th>
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-xl py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Skyline Residence Tower</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Urban Development</span>
+</div>
+</td>
+<td class="px-md py-md text-center">
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary font-bold text-label-sm">On Track</span>
+</td>
+<td class="px-md py-md text-center font-body-md">112 / 240d</td>
+<td class="px-md py-md">
+<div class="flex items-center justify-center gap-2">
+<div class="w-16 bg-surface-container rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 95%"></div>
+</div>
+<span class="text-label-sm font-bold">95%</span>
+</div>
+</td>
+<td class="px-xl py-md text-right">
+<button class="text-primary hover:underline font-label-md">View Analytics</button>
+</td>
+</tr>
+<tr class="bg-[#FDFDFD] hover:bg-surface-container-lowest transition-colors">
+<td class="px-xl py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Oasis Tech Park</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Industrial Complex</span>
+</div>
+</td>
+<td class="px-md py-md text-center">
+<span class="px-3 py-1 rounded-full bg-error/10 text-error font-bold text-label-sm">Critical</span>
+</td>
+<td class="px-md py-md text-center font-body-md">185 / 180d</td>
+<td class="px-md py-md">
+<div class="flex items-center justify-center gap-2">
+<div class="w-16 bg-surface-container rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<span class="text-label-sm font-bold">45%</span>
+</div>
+</td>
+<td class="px-xl py-md text-right">
+<button class="text-primary hover:underline font-label-md">Audit Trail</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-xl py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Meridian Bridge</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Infrastructure</span>
+</div>
+</td>
+<td class="px-md py-md text-center">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary font-bold text-label-sm">Planning</span>
+</td>
+<td class="px-md py-md text-center font-body-md">12 / 450d</td>
+<td class="px-md py-md">
+<div class="flex items-center justify-center gap-2">
+<div class="w-16 bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+<span class="text-label-sm font-bold">100%</span>
+</div>
+</td>
+<td class="px-xl py-md text-right">
+<button class="text-primary hover:underline font-label-md">View Analytics</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer Shell -->
+<footer class="mt-2xl py-lg px-xl border-t border-outline-variant flex flex-row justify-between items-center w-full bg-background">
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">© 2024 Bonyan Architectural Intelligence. All rights reserved.</p>
+<div class="flex gap-xl">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity underline decoration-transparent hover:decoration-primary" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity underline decoration-transparent hover:decoration-primary" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity underline decoration-transparent hover:decoration-primary" href="#">Contact Support</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for filter buttons
+        const filterButtons = document.querySelectorAll('.filter-pill');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('bg-primary', 'text-on-primary'));
+                btn.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>

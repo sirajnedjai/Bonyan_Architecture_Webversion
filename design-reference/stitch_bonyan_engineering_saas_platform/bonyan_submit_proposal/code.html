@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan AI | Submit Proposal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fb;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .sidebar-active {
+      border-left: 4px solid #ffd577;
+      background: rgba(15, 34, 56, 0.2);
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#768ba3",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#795a01",
+            "on-secondary-fixed-variant": "#5b4300",
+            "on-secondary-fixed": "#251a00",
+            "surface-container": "#edeef0",
+            "surface-bright": "#f8f9fb",
+            "primary-fixed-dim": "#b5c8e5",
+            "primary-fixed": "#d3e4ff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e1e2e4",
+            "surface-container-low": "#f2f4f6",
+            "primary": "#000b1b",
+            "tertiary-container": "#0c2337",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#44474d",
+            "on-primary-fixed": "#081c32",
+            "on-primary-fixed-variant": "#364860",
+            "secondary-fixed-dim": "#eac166",
+            "inverse-primary": "#b5c8e5",
+            "secondary": "#785a00",
+            "surface": "#f8f9fb",
+            "secondary-container": "#ffd577",
+            "outline": "#74777d",
+            "on-tertiary-fixed-variant": "#34495e",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "surface-tint": "#4e5f78",
+            "on-primary-container": "#788aa4",
+            "secondary-fixed": "#ffdf9c",
+            "surface-dim": "#d9dadc",
+            "inverse-surface": "#2e3132",
+            "outline-variant": "#c4c6cd",
+            "on-background": "#191c1e",
+            "tertiary": "#000c19",
+            "tertiary-fixed": "#cfe5ff",
+            "primary-container": "#0f2238",
+            "on-tertiary-fixed": "#051d30",
+            "background": "#f8f9fb",
+            "tertiary-fixed-dim": "#b3c9e2",
+            "inverse-on-surface": "#f0f1f3",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e1e2e4",
+            "surface-container-high": "#e7e8ea",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sidebar-collapsed": "72px",
+            "lg": "24px",
+            "xs": "4px",
+            "sm": "8px",
+            "md": "16px",
+            "2xl": "48px",
+            "xl": "32px",
+            "sidebar-width": "260px",
+            "container-max": "1440px",
+            "base": "4px"
+          },
+          "fontSize": {
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface overflow-hidden h-screen flex">
+<!-- Side Navigation Bar -->
+<aside class="flex flex-col h-full py-lg bg-primary-container dark:bg-primary-container docked fixed left-0 top-0 w-sidebar-width shadow-sm z-50">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-container dark:text-primary-fixed">Bonyan AI</h1>
+<p class="font-label-sm text-label-sm text-on-primary-container opacity-60">Architectural Intelligence</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="space-y-1">
+<!-- Dashboard Link -->
+<a class="flex items-center px-md py-sm font-label-md text-label-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="dashboard">dashboard</span> Dashboard
+        </a>
+<!-- Projects Link -->
+<a class="flex items-center px-md py-sm font-label-md text-label-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="account_tree">account_tree</span> Projects
+        </a>
+<!-- Requests Active -->
+<a class="flex items-center px-md py-sm font-label-md text-label-md text-secondary-container dark:text-secondary-fixed border-l-4 border-secondary-container font-bold bg-primary/20" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="assignment_late">assignment_late</span> Project Requests
+        </a>
+<!-- Other links truncated for focus -->
+<div class="pt-4 px-md pb-2 text-[10px] uppercase tracking-widest text-on-primary-container opacity-40 font-bold">Workspace</div>
+<a class="flex items-center px-md py-sm font-label-md text-label-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="engineering">engineering</span> Engineers
+        </a>
+<a class="flex items-center px-md py-sm font-label-md text-label-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="groups">groups</span> Clients
+        </a>
+<a class="flex items-center px-md py-sm font-label-md text-label-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="calendar_month">calendar_month</span> Calendar
+        </a>
+<a class="flex items-center px-md py-sm font-label-md text-label-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-md" data-icon="chat">chat</span> Messages
+        </a>
+</div>
+</nav>
+<div class="mt-auto px-md pt-lg">
+<button class="w-full bg-secondary-container text-primary-container font-bold py-md rounded-lg flex items-center justify-center gap-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span> Quick Create
+      </button>
+</div>
+</aside>
+<!-- Main Content Container -->
+<main class="ml-sidebar-width flex-1 flex flex-col h-screen overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-lg py-md sticky top-0 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline z-40">
+<div class="flex items-center gap-md">
+<nav class="flex items-center gap-md">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-secondary" href="#">Requests</a>
+<span class="text-outline-variant font-label-md text-label-md">/</span>
+<span class="text-primary font-bold font-label-md text-label-md">Proposal Submission</span>
+</nav>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 w-64 transition-all focus:w-80" placeholder="Search projects..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" data-icon="mail">mail</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" data-icon="notifications">notifications</button>
+<div class="w-px h-6 bg-outline-variant"></div>
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional headshot of a senior architect in a sleek black turtleneck, looking confidently at the camera against a minimalist grey studio background with soft cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4ZZ1KV4pKKLQNyo_XLRmJ0diyPbew8pnDh-XWSxFZkrWgDRkkSuBaN3smy7UuOh8i_EigfDN-Tfgnl5d6jVrjkMeP5FtZdmIosyUMn0kd9tIUcL3X1_EB-1xjxlKEjP3Ra50zD2Lq-CU83g18sgTNNcWKvtn_Ba3dd7bS2R0nLPaAogyQHIwak3sSWoo-be8VQhBAsgMHNVGowBDJhHRSItwv_HRVcup9V_QKjE8Rq2KMlYQ5_rhkixKVHOHoU03YdUzm3v-00tH5"/>
+<span class="font-label-md text-label-md font-bold text-primary">Arch. Elena Rossi</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto bg-surface-container-lowest p-lg custom-scrollbar">
+<div class="max-w-[1200px] mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-xl gap-md">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="px-sm py-1 bg-secondary-container/10 text-secondary-container text-label-sm rounded uppercase tracking-wider font-bold">Urgent Request</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">REQ-2024-882</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Sustainable Urban Pavilion: Neo-Modular Phase</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg mt-1">High-stakes commercial bidding for the Riyadh Green Corridor initiative.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-sm px-md py-sm border border-outline-variant rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span> Share
+            </button>
+<button class="flex items-center gap-sm px-md py-sm border border-outline-variant rounded-lg text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="print">print</span> PDF
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-lg items-start">
+<!-- LEFT COLUMN: Project Brief -->
+<div class="col-span-12 lg:col-span-5 space-y-lg">
+<!-- Client Info Card -->
+<div class="bg-surface rounded-xl border border-outline-variant p-md shadow-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-md border-b border-outline-variant pb-xs">Client Entity</h3>
+<div class="flex items-center gap-md">
+<div class="w-14 h-14 bg-surface-container-high rounded-lg flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A modern corporate logo for a sustainable infrastructure company, featuring abstract geometric forms resembling stylized skyscrapers and green leaves, rendered in high-contrast navy and emerald green." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWcfp7BHbvIm9AW-yUYS-98hrAClxWRY2foGxIn8W_HS18ocD9goSYVNI4HUtmvhkGmh7nejHdEb96zYr9DPEgDztqA8UpV7b-5b7jmPEYnhy8bNRMVRr8B2QuFuNHx1rZaTORu2UPSIYvND6G5hmhFJ7_gvtUS0Nz_lx__8K7LhjbBZr9Ko8rZs5KzZmX8WanlON6f8Lc5cATPfI0P92GbZThkC_5EkpWWv7tA6-tmfxYjTrNsHoPwbX5GL8UOEJe5IpPSWxql7Mo"/>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Global Infrastructures Co.</h4>
+<p class="text-on-surface-variant font-body-md text-body-md">Riyadh Metropolitan Division</p>
+</div>
+</div>
+<div class="mt-md grid grid-cols-2 gap-sm">
+<div class="p-sm bg-surface-container-low rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Contact Person</p>
+<p class="font-label-md text-label-md">Faisal Al-Saud</p>
+</div>
+<div class="p-sm bg-surface-container-low rounded-lg">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Response Deadline</p>
+<p class="font-label-md text-label-md text-error">48 Hours Remaining</p>
+</div>
+</div>
+</div>
+<!-- Scope & Requirements Card -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-label-md text-label-md text-primary font-bold">Project Scope &amp; Technical Requirements</h3>
+</div>
+<div class="p-md space-y-md">
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-xs">Abstract</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    The project involves the design and structural engineering of a 4,500 sq. meter modular pavilion featuring zero-carbon materials. The structure must withstand extreme thermal expansion and incorporate integrated solar-voltaic skin.
+                  </p>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-md text-label-md text-primary mb-xs">Critical Milestones</h4>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-container text-md mt-1" data-icon="check_circle">check_circle</span>
+<p class="text-body-md text-on-surface-variant">Completion of Schematic Design by October 12.</p>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-container text-md mt-1" data-icon="check_circle">check_circle</span>
+<p class="text-body-md text-on-surface-variant">Material sourcing certification for recycled steel components.</p>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary-container text-md mt-1" data-icon="check_circle">check_circle</span>
+<p class="text-body-md text-on-surface-variant">Final structural load testing for wind speeds up to 140km/h.</p>
+</div>
+</div>
+<div class="p-md border-2 border-dashed border-outline-variant rounded-lg bg-surface-container-lowest">
+<h4 class="font-label-md text-label-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="attachment">attachment</span> Project Assets (3)
+                  </h4>
+<ul class="mt-sm space-y-xs">
+<li class="flex items-center justify-between p-xs hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<span class="text-body-md text-on-tertiary-fixed-variant truncate">Site_Topography_Survey.dwg</span>
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</li>
+<li class="flex items-center justify-between p-xs hover:bg-surface-container-low rounded cursor-pointer transition-colors">
+<span class="text-body-md text-on-tertiary-fixed-variant truncate">Environmental_Impact_Rpt.pdf</span>
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Bidding Form -->
+<div class="col-span-12 lg:col-span-7">
+<div class="bg-surface rounded-xl border border-outline-variant shadow-lg p-lg">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-2 h-8 bg-secondary-container rounded-full"></div>
+<h3 class="font-headline-md text-headline-md text-primary">Technical &amp; Commercial Bid</h3>
+</div>
+<form class="space-y-lg">
+<!-- Proposed Timeline & Estimated Budget -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Proposed Timeline (Weeks)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">schedule</span>
+<input class="w-full pl-xl pr-md py-md border border-outline-variant rounded-lg bg-surface focus:ring-2 focus:ring-secondary-container/50 focus:border-secondary transition-all" placeholder="e.g. 16" type="number"/>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Estimated Budget (USD)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">payments</span>
+<input class="w-full pl-xl pr-md py-md border border-outline-variant rounded-lg bg-surface focus:ring-2 focus:ring-secondary-container/50 focus:border-secondary transition-all" placeholder="e.g. 450,000" type="text"/>
+</div>
+</div>
+</div>
+<!-- Engineering Approach -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Engineering Approach &amp; Methodology</label>
+<textarea class="w-full p-md border border-outline-variant rounded-lg bg-surface focus:ring-2 focus:ring-secondary-container/50 focus:border-secondary transition-all" placeholder="Describe your structural strategies, material choices, and computational design workflow..." rows="4"></textarea>
+</div>
+<!-- Team Allocation -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Team Allocation</label>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+<label class="flex items-center gap-md p-md border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-all">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">Structural</span>
+<span class="text-[10px] text-on-surface-variant">Lead + 2 Jnr</span>
+</div>
+</label>
+<label class="flex items-center gap-md p-md border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-all">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">Environmental</span>
+<span class="text-[10px] text-on-surface-variant">Eco Specialist</span>
+</div>
+</label>
+<label class="flex items-center gap-md p-md border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-all">
+<input class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">Project Mgmt</span>
+<span class="text-[10px] text-on-surface-variant">Senior PM</span>
+</div>
+</label>
+</div>
+</div>
+<!-- File Upload Area -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Technical Proposal Upload</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:border-secondary-container transition-all group cursor-pointer">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary-container text-display-lg" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-primary">Drag and drop proposal files</p>
+<p class="text-body-md text-on-surface-variant mt-sm">PDF, DWG or Revit models (Max 250MB)</p>
+<button class="mt-md text-secondary font-bold font-label-md text-label-md hover:underline" type="button">Or browse files</button>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="pt-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-md" style="font-variation-settings: 'FILL' 1;">lock</span>
+<p class="text-[11px] text-on-surface-variant font-medium">Bids are encrypted and stored securely until the portal closes.</p>
+</div>
+<div class="flex items-center gap-md w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-xl py-md border border-outline-variant rounded-lg text-on-surface font-bold font-label-md text-label-md hover:bg-surface-container-high transition-colors" type="button">Save Draft</button>
+<button class="flex-1 sm:flex-none px-2xl py-md bg-secondary text-on-secondary rounded-lg font-bold font-label-md text-label-md shadow-lg shadow-secondary/20 hover:opacity-90 active:scale-95 transition-all" type="submit">Submit Bid</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-2xl flex flex-row justify-between items-center w-full py-lg border-t border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">© 2024 Bonyan Architectural Intelligence. All rights reserved.</p>
+<div class="flex items-center gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Contact Support</a>
+</div>
+</footer>
+</div>
+</div>
+</main>
+<script>
+    // Micro-interaction for form focus
+    const inputs = document.querySelectorAll('input, textarea');
+    inputs.forEach(input => {
+      input.addEventListener('focus', () => {
+        input.parentElement.classList.add('scale-[1.01]');
+      });
+      input.addEventListener('blur', () => {
+        input.parentElement.classList.remove('scale-[1.01]');
+      });
+    });
+
+    // Mock form submission
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Bid submitted successfully! Your tracking number is REQ-2024-882-BID-01.');
+    });
+  </script>
+</body></html>

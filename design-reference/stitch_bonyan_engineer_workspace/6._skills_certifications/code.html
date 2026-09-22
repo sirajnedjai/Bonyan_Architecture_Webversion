@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Skills &amp; Certifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e9e7ea",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efedef",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "tertiary-container": "#311d01",
+                    "primary": "#000b1b",
+                    "on-primary-fixed": "#081c32",
+                    "on-primary-container": "#788aa4",
+                    "tertiary": "#130800",
+                    "surface-variant": "#e4e2e4",
+                    "outline-variant": "#c4c6cd",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "on-tertiary-fixed": "#2a1800",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "on-surface": "#1b1b1d",
+                    "on-secondary-container": "#795a01",
+                    "surface-tint": "#4e5f78",
+                    "background": "#fbf9fb",
+                    "on-tertiary-container": "#a3835b",
+                    "inverse-surface": "#303032",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "on-secondary-fixed": "#251a00",
+                    "on-primary-fixed-variant": "#364860",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffddb6",
+                    "primary-container": "#0f2238",
+                    "surface-dim": "#dbd9dc",
+                    "surface-container-highest": "#e4e2e4",
+                    "secondary-fixed": "#ffdf9c",
+                    "surface-bright": "#fbf9fb",
+                    "on-error": "#ffffff",
+                    "outline": "#74777d",
+                    "secondary": "#785a00",
+                    "on-surface-variant": "#44474d",
+                    "on-background": "#1b1b1d",
+                    "surface-container-low": "#f5f3f5",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#b5c8e5",
+                    "surface": "#fbf9fb",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f2f0f2",
+                    "secondary-container": "#ffd577",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width-expanded": "280px",
+                    "container-padding-desktop": "32px",
+                    "top-nav-height": "64px",
+                    "sidebar-width-collapsed": "72px",
+                    "container-padding-mobile": "16px",
+                    "unit": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F8FA; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .license-accent { box-shadow: -4px 0 0 0 #785a00; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full flex items-center justify-between px-container-padding-desktop bg-surface-container-lowest dark:bg-surface-dim z-50 h-top-nav-height border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center gap-gutter">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Bonyan</span>
+<div class="hidden md:flex items-center gap-6 ml-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Tasks</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-lg" href="#">Messages</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="bg-primary-container text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 active:opacity-80 transition-all">+ Project</button>
+<button class="border border-primary-container text-primary-container px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all">+ Task</button>
+</div>
+<div class="flex items-center gap-3 ml-4 border-l pl-4 border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">mail</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">help</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant ml-2 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a senior engineer with a confident expression, wearing business casual attire, against a clean studio background with soft directional lighting. The aesthetic is corporate and trustworthy, using the Bonyan navy and gold color scheme in the lighting accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsxYRF06y128zfCyyg817caClQwFFF5DTz0hEfsyVl433v96pdP_Yg8x4F4HXIXI4RKs_VvARYLIuhtHHYQdE7u1ns3Y4rICVt8SwhSFo7F91KEhguy2DfOM5E3GeHLobgTtm_KVJLZjxD2v8nt70AocfHBXLoajlhBAswx09WgPt8MVvrzJO19OudnpgG-aKfVyA4r3TsFkr_PKIbRr-nDkBQJyG7nozlKEfe2Fj6WQWwz9gG62TY64iiCgWeLLjFwUCcKmSrX7k"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-top-nav-height z-40 bg-primary dark:bg-primary-container w-sidebar-width-expanded border-r border-outline dark:border-outline-variant shadow-md">
+<div class="flex flex-col gap-1 p-4 flex-grow overflow-y-auto custom-scrollbar">
+<div class="flex items-center gap-3 px-4 py-6 mb-2">
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-secondary-fixed leading-none">Bonyan</div>
+<div class="font-label-sm text-label-sm text-primary-fixed-dim mt-1">Engineering Portal</div>
+</div>
+</div>
+<nav class="space-y-1">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span>My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-secondary-fixed font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Skills &amp; Certifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span>Messages</span>
+</a>
+</nav>
+<div class="mt-8 px-4">
+<div class="bg-primary-container rounded-xl p-4 border border-outline/20">
+<p class="font-label-sm text-label-sm text-primary-fixed-dim mb-2 uppercase tracking-widest">Enterprise</p>
+<p class="font-body-sm text-body-sm text-on-primary mb-4">Unlock advanced BIM collaboration tools.</p>
+<button class="w-full bg-secondary-container text-on-secondary-container py-2 rounded-lg font-label-md text-label-md hover:bg-secondary-fixed transition-all">Upgrade Plan</button>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline/20 bg-primary/50">
+<a class="flex items-center gap-3 px-4 py-2 font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 font-label-md text-label-md text-primary-fixed-dim hover:text-primary-fixed transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width-expanded mt-top-nav-height p-gutter min-h-screen">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Skills &amp; Certifications</h1>
+<nav class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm uppercase mt-1">
+<span>DASHBOARD</span>
+<span>/</span>
+<span class="text-secondary font-bold">PROFESSIONAL PROFILE</span>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant px-4 py-2.5 rounded-lg font-label-md text-label-md text-primary hover:bg-surface-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                    Upload Certificate
+                </button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add New Skill
+                </button>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Skills and Licenses -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- Professional Licenses -->
+<section>
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-4">Professional Licenses</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- License Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm license-accent relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">PE License</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">California Board for Professional Engineers</p>
+</div>
+<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Active</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>License ID</span>
+<span class="text-primary font-mono">#PE-102938475</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>Issued</span>
+<span class="text-primary">Jan 2018</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>Expires</span>
+<span class="text-primary">Dec 2026</span>
+</div>
+</div>
+<div class="mt-6 flex justify-end gap-2">
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-on-surface-variant">visibility</span></button>
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-on-surface-variant">share</span></button>
+</div>
+</div>
+<!-- License Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm license-accent relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">SE License</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Structural Engineering Association</p>
+</div>
+<span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Expiring Soon</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>License ID</span>
+<span class="text-primary font-mono">#SE-9921-X</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>Issued</span>
+<span class="text-primary">Mar 2020</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+<span>Expires</span>
+<span class="text-error font-bold">Aug 2024</span>
+</div>
+</div>
+<div class="mt-6 flex justify-end gap-2">
+<button class="text-secondary font-label-md text-label-md px-3 py-1 hover:underline">Renew Now</button>
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-on-surface-variant">visibility</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Skills Grid -->
+<section>
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-4">Technical Proficiency</h2>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+<!-- Category: Structural -->
+<div class="p-6">
+<h4 class="font-label-md text-label-md text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">domain</span>
+                                    Structural Engineering
+                                </h4>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>Reinforced Concrete</span>
+<span class="text-secondary font-bold">Expert</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 95%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">12 Years Experience</p>
+</div>
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>Steel Structures</span>
+<span class="text-secondary font-bold">Expert</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 88%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">10 Years Experience</p>
+</div>
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>Seismic Analysis</span>
+<span class="text-secondary font-bold">Advanced</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 72%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">6 Years Experience</p>
+</div>
+</div>
+</div>
+<!-- Category: Software -->
+<div class="p-6">
+<h4 class="font-label-md text-label-md text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">computer</span>
+                                    Software Proficiency
+                                </h4>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>Autodesk Revit (BIM)</span>
+<span class="text-secondary font-bold">Expert</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 92%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">8 Years Experience</p>
+</div>
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>AutoCAD 3D</span>
+<span class="text-secondary font-bold">Expert</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 98%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">15 Years Experience</p>
+</div>
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>SAP2000 / ETABS</span>
+<span class="text-secondary font-bold">Advanced</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 78%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">9 Years Experience</p>
+</div>
+</div>
+</div>
+<!-- Category: PM -->
+<div class="p-6">
+<h4 class="font-label-md text-label-md text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+                                    Project Management
+                                </h4>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>Budget Planning</span>
+<span class="text-secondary font-bold">Advanced</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 80%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">7 Years Experience</p>
+</div>
+<div>
+<div class="flex justify-between text-on-surface font-body-sm text-body-sm mb-1.5">
+<span>Risk Management</span>
+<span class="text-secondary font-bold">Advanced</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 75%;"></div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">5 Years Experience</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-dashed border-outline-variant flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-secondary">add_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Add Domain Skill</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Training Courses Table -->
+<section>
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-4">Professional Development</h2>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Course Name</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Provider</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Completion Date</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Credits</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="font-body-md text-body-md text-primary font-semibold">Advanced Seismic Retrofitting Techniques</div>
+<div class="text-[12px] text-on-surface-variant">Structural Engineering Inst.</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">ASCE</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">May 12, 2024</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-primary font-bold text-right">4.5 CEUs</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="font-body-md text-body-md text-primary font-semibold">BIM Level 3 Collaboration Workflows</div>
+<div class="text-[12px] text-on-surface-variant">Digital Construction Academy</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">Autodesk Authorized</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">Feb 28, 2024</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-primary font-bold text-right">6.0 CEUs</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="font-body-md text-body-md text-primary font-semibold">Sustainability in Urban Design</div>
+<div class="text-[12px] text-on-surface-variant">Global Sustainability Forum</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">USGBC</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">Nov 15, 2023</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-primary font-bold text-right">3.0 CEUs</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 border-t border-outline-variant bg-surface-container-low flex justify-center">
+<button class="font-label-md text-label-md text-secondary hover:text-primary transition-all">View All Completed Courses</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Certifications Gallery -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Industry Certifications</h2>
+<span class="text-secondary font-label-sm text-label-sm font-bold">5 Total</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Cert 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-4 hover:shadow-md transition-all group">
+<div class="relative w-full aspect-video rounded-lg overflow-hidden bg-surface-container mb-4">
+<img class="w-full h-full object-cover" data-alt="A premium looking Project Management Professional (PMP) certificate displayed elegantly on a clean, dark wood desk. The certificate has gold foil seals and high-quality serif typography. The lighting is soft and professional, emphasizing the achievement and prestige associated with the Bonyan brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ5qcJMDDJ7zl37oUbHZcVdospt7K5Rbpcr0wUHiJG_Ng2yKYuRdZb9zh8ZC8Q9E6uRA6vNQxof04IfWRjo8UqGp5OcAipd1zuR208l6Mec8QdGvOgudSbdm7zXHNC-bw6hFlRAbU3VbDLrJBlVst2cIG6a8IGcdJCMVubVla-cQWNzi_5TC7gYci4fp6ImSf567L1nExAu0XewBFQI82-pTSYMAbf7twnBmmjVjIJi7Acc7djlwXsDfU9ZgbLbOmWRqoj86im3Ao"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-white cursor-pointer hover:scale-110">fullscreen</span>
+<span class="material-symbols-outlined text-white cursor-pointer hover:scale-110">download</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">PMP Certification</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-3">Project Management Institute</p>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+<div class="text-[12px]">
+<span class="text-on-surface-variant">Issued:</span>
+<span class="text-primary font-semibold ml-1">Aug 2022</span>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Cert 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-4 hover:shadow-md transition-all group">
+<div class="relative w-full aspect-video rounded-lg overflow-hidden bg-surface-container mb-4">
+<img class="w-full h-full object-cover" data-alt="A LEED Green Associate certificate with a minimalist design, featuring a green leaf emblem and clean modern fonts. The background is a crisp architectural office setting with soft focus on drawing boards. The image uses a high-key lighting style to maintain the clean corporate look of the Bonyan dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRET94TtAFE28erAqmRKslfMxCTTv-q2d1Exh0oyxMGDcawX9Y3c0p8eMKNLLfwAK99549h8R1ESmxrGfH4k5pyzvCkUe3-Kec0Y1v2zUg9N23qy8vilUHZQ1Zg1jh36AfTgm7PKjDMqEI1P6lnQxPY2OOl7WYfN_lVn9pekqD8pNyY0_qxnES4IpIjkTxgqHwbRUxSgRMwEHdQ7hywa1OGDKNcNYIfXVOtQtrkhl8y2FiQFNCBi-9cSOYfDzKkJjLp9OaSsSX5oA"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-white cursor-pointer hover:scale-110">fullscreen</span>
+<span class="material-symbols-outlined text-white cursor-pointer hover:scale-110">download</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">LEED Green Associate</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-3">U.S. Green Building Council</p>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+<div class="text-[12px]">
+<span class="text-on-surface-variant">Issued:</span>
+<span class="text-primary font-semibold ml-1">Jan 2023</span>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Cert 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-4 hover:shadow-md transition-all group">
+<div class="relative w-full aspect-video rounded-lg overflow-hidden bg-surface-container mb-4">
+<img class="w-full h-full object-cover" data-alt="A BIM Specialist professional certification with high-tech graphic elements like 3D model wireframes in the background. The certificate is presented in a premium display case with glass reflections. The color palette matches the Bonyan navy and gold theme, signifying excellence in modern engineering software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTdlafje-iLpyYpe0YKYQpDtDv4OImoJwkaIq5yRuCzhcV7SCO5oyFyGLnnIWgQp8RDSRKIEPWL1r3PcAm0a6B4ZTXRwbIKS8cPEqeGLlDwybc1PVE2k9-ft-TQ_oC7QzdWEKKtTl-nmdG2u0I6clJWkFIinT7msTRfiOaRIW2tl64sqe9zVmPfi35KOa0GVSdtCPXIyiDgLbmKVXk9p4odNtLt3gORAtNLy43G7MJHPupcYstRP4mbnvj1tGPX53TJ03pmHMFtZU"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-white cursor-pointer hover:scale-110">fullscreen</span>
+<span class="material-symbols-outlined text-white cursor-pointer hover:scale-110">download</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">BIM Specialist</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-3">Autodesk Professional</p>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+<div class="text-[12px]">
+<span class="text-on-surface-variant">Issued:</span>
+<span class="text-primary font-semibold ml-1">Oct 2021</span>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-xl border-2 border-dashed border-outline-variant text-on-surface-variant font-label-md text-label-md flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-secondary text-[32px]">add_a_photo</span>
+                            Upload Additional Credentials
+                        </button>
+</div>
+</section>
+<!-- Skill Breakdown (Visualization) -->
+<section class="bg-primary text-on-primary rounded-xl p-6 shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-label-md text-label-md text-secondary-fixed uppercase tracking-widest mb-6">Experience Map</h3>
+<div class="space-y-6">
+<div class="flex items-end justify-between gap-1 h-32 px-4">
+<div class="w-full bg-secondary-container/20 relative group">
+<div class="absolute bottom-0 w-full bg-secondary-fixed" style="height: 85%;"></div>
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-white text-primary text-[10px] px-2 py-1 rounded">2024</div>
+</div>
+<div class="w-full bg-secondary-container/20 relative group">
+<div class="absolute bottom-0 w-full bg-secondary-fixed" style="height: 70%;"></div>
+</div>
+<div class="w-full bg-secondary-container/20 relative group">
+<div class="absolute bottom-0 w-full bg-secondary-fixed" style="height: 95%;"></div>
+</div>
+<div class="w-full bg-secondary-container/20 relative group">
+<div class="absolute bottom-0 w-full bg-secondary-fixed" style="height: 60%;"></div>
+</div>
+<div class="w-full bg-secondary-container/20 relative group">
+<div class="absolute bottom-0 w-full bg-secondary-fixed" style="height: 40%;"></div>
+</div>
+<div class="w-full bg-secondary-container/20 relative group">
+<div class="absolute bottom-0 w-full bg-secondary-fixed" style="height: 75%;"></div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] text-primary-fixed-dim font-bold uppercase tracking-tighter">
+<span>Str</span>
+<span>Bim</span>
+<span>Pm</span>
+<span>Lgl</span>
+<span>Env</span>
+<span>Geo</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm mt-6 text-primary-fixed-dim leading-relaxed">
+                            Your skill growth is <span class="text-secondary-fixed font-bold">12% higher</span> than average for senior structural roles this quarter.
+                        </p>
+</div>
+<!-- Abstract Background Pattern -->
+<div class="absolute -right-16 -bottom-16 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+</section>
+</div>
+</div>
+</main>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('.license-accent').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-lg');
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-lg');
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

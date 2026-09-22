@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Document Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#ffd577",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#b5c8e5",
+                    "surface-container-low": "#edf4ff",
+                    "on-background": "#051d30",
+                    "text-primary": "#2F343D",
+                    "secondary": "#785a00",
+                    "background-subtle": "#F7F8FA",
+                    "outline": "#74777d",
+                    "secondary-fixed": "#ffdf9c",
+                    "surface-container-highest": "#cfe5ff",
+                    "on-primary-fixed-variant": "#364860",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-tint": "#4e5f78",
+                    "background": "#f7f9ff",
+                    "on-secondary-container": "#795a01",
+                    "on-surface": "#051d30",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "surface-variant": "#cfe5ff",
+                    "surface-white": "#FFFFFF",
+                    "on-primary-fixed": "#081c32",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "inverse-on-surface": "#e8f1ff",
+                    "surface": "#f7f9ff",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#44474d",
+                    "surface-bright": "#f7f9ff",
+                    "status-warning": "#B47818",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#c6dcf7",
+                    "primary-container": "#0f2238",
+                    "tertiary-fixed": "#ffddb6",
+                    "status-success": "#2D8A39",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#a3835b",
+                    "inverse-surface": "#1d3246",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-tertiary-fixed": "#2a1800",
+                    "outline-variant": "#c4c6cd",
+                    "tertiary": "#130800",
+                    "on-primary-container": "#788aa4",
+                    "primary": "#000b1b",
+                    "tertiary-container": "#311d01",
+                    "text-secondary": "#5E738A",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#e3efff",
+                    "border-light": "#E1E4E8",
+                    "surface-container-high": "#d9eaff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max-width": "1440px",
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .active-gold-indicator {
+            position: relative;
+        }
+        .active-gold-indicator::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #785a00;
+            border-radius: 0 4px 4px 0;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c4c6cd;
+            border-radius: 10px;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 12px rgba(15, 34, 56, 0.05);
+        }
+        .premium-border {
+            border-top: 2px solid #785a00;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary text-on-primary shadow-md">
+<div class="flex items-center gap-gutter">
+<span class="font-display-lg text-display-lg font-bold text-on-primary tracking-tight">Bonyan</span>
+<div class="hidden md:flex items-center gap-6 ml-8">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-primary-container text-sm">search</span>
+<input class="bg-primary-container text-on-primary border-none rounded-lg pl-10 pr-4 py-2 w-64 text-sm focus:ring-1 focus:ring-secondary-fixed" placeholder="Search documents..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors">mail</button>
+<button class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors">notifications</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior structural engineer in a minimalist office setting, soft natural lighting, high-end corporate photography style, wearing professional attire with a calm and confident expression. Background includes subtle architectural models." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZpj_6U7g7hdx1HkXaWE-0i689tROhR3MQ0cjvgrn2d0gew_OzNdJUPf7Tp8G5gQnSGk0Ka_SVH_B3UBSM44gKzrwT0YHCl22L4KCEJwUvsQ_lhgzqt6SKmHUIfB8dr9cT4-x_N9y_qAUqWICQFOinmleNm7rfFuQY0safN_TdF3TRJQHAvWEisTcw87vXpuBO4LVPf9xdPEirmkr7y8vio10YHCS0dtr2T1b_AzmztefLGi_K3uFQTSetgGu1WU3LAgDuryRgnq5"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-gutter border-r border-border-light bg-surface fixed left-0 top-16 h-full w-[260px] z-40">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="text-xs text-text-secondary">Engineering Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md text-label-md">My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">Create Request</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low active-gold-indicator" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] overflow-y-auto custom-scrollbar bg-background-subtle p-margin-desktop">
+<!-- Context Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Document Repository</h1>
+<nav class="flex text-sm text-text-secondary mt-1">
+<a class="hover:text-primary transition-colors" href="#">Workspace</a>
+<span class="mx-2">/</span>
+<span class="text-primary font-bold">Documents</span>
+</nav>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md flex items-center gap-2 hover:bg-primary-container transition-all active:scale-95 shadow-lg">
+<span class="material-symbols-outlined text-xl">upload</span>
+                    Upload New
+                </button>
+</div>
+<!-- Recent Files Bento Grid -->
+<section class="mb-10">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">history</span>
+                    Recent Files
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Recent File Card 1 -->
+<div class="bg-surface-white p-4 rounded-xl border border-border-light card-shadow hover:border-secondary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-red-50 text-red-600 rounded-lg">
+<span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+</div>
+<button class="text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="font-headline-sm text-sm text-primary truncate mb-1">Structural_Plan_V2.pdf</p>
+<p class="text-xs text-text-secondary">Project: Burj Al Salam</p>
+<div class="mt-4 pt-4 border-t border-border-light flex justify-between items-center">
+<span class="text-xs text-text-secondary">2.4 MB</span>
+<span class="text-[10px] uppercase font-bold text-secondary">Modified 2h ago</span>
+</div>
+</div>
+<!-- Recent File Card 2 -->
+<div class="bg-surface-white p-4 rounded-xl border border-border-light card-shadow hover:border-secondary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined text-2xl">architecture</span>
+</div>
+<button class="text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="font-headline-sm text-sm text-primary truncate mb-1">Foundation_Layout.dwg</p>
+<p class="text-xs text-text-secondary">Project: Marina Oasis</p>
+<div class="mt-4 pt-4 border-t border-border-light flex justify-between items-center">
+<span class="text-xs text-text-secondary">15.8 MB</span>
+<span class="text-[10px] uppercase font-bold text-secondary">Modified 5h ago</span>
+</div>
+</div>
+<!-- Recent File Card 3 -->
+<div class="bg-surface-white p-4 rounded-xl border border-border-light card-shadow hover:border-secondary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-green-50 text-green-600 rounded-lg">
+<span class="material-symbols-outlined text-2xl">description</span>
+</div>
+<button class="text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="font-headline-sm text-sm text-primary truncate mb-1">Permit_Approval_A102.docx</p>
+<p class="text-xs text-text-secondary">Project: Sky Tower</p>
+<div class="mt-4 pt-4 border-t border-border-light flex justify-between items-center">
+<span class="text-xs text-text-secondary">1.2 MB</span>
+<span class="text-[10px] uppercase font-bold text-secondary">Modified yesterday</span>
+</div>
+</div>
+<!-- Recent File Card 4 -->
+<div class="bg-surface-white p-4 rounded-xl border border-border-light card-shadow hover:border-secondary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-50 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined text-2xl">payments</span>
+</div>
+<button class="text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<p class="font-headline-sm text-sm text-primary truncate mb-1">Site_Invoice_Nov.pdf</p>
+<p class="text-xs text-text-secondary">Project: Downtown Hub</p>
+<div class="mt-4 pt-4 border-t border-border-light flex justify-between items-center">
+<span class="text-xs text-text-secondary">850 KB</span>
+<span class="text-[10px] uppercase font-bold text-secondary">Modified 2 days ago</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Filters and Search -->
+<div class="flex flex-col lg:flex-row gap-gutter items-center justify-between mb-6">
+<div class="flex overflow-x-auto w-full lg:w-auto gap-2 pb-2 lg:pb-0 scroll-smooth custom-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full font-label-md bg-secondary text-on-secondary shadow-sm">All Documents</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full font-label-md text-text-secondary hover:bg-surface-container transition-colors">Structural Plans</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full font-label-md text-text-secondary hover:bg-surface-container transition-colors">Permits</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full font-label-md text-text-secondary hover:bg-surface-container transition-colors">Reports</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full font-label-md text-text-secondary hover:bg-surface-container transition-colors">Invoices</button>
+</div>
+<div class="flex items-center gap-4 w-full lg:w-auto">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">filter_list</span>
+<input class="w-full bg-surface-white border border-border-light rounded-lg pl-10 pr-4 py-2 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Filter by name or project..." type="text"/>
+</div>
+<button class="p-2 border border-border-light rounded-lg bg-surface-white text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+</div>
+</div>
+<!-- Documents Detailed Table -->
+<div class="bg-surface-white rounded-xl border border-border-light premium-border card-shadow overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-border-light">
+<tr>
+<th class="px-6 py-4 font-label-md text-primary">Name</th>
+<th class="px-6 py-4 font-label-md text-primary">Related Project</th>
+<th class="px-6 py-4 font-label-md text-primary">Date Uploaded</th>
+<th class="px-6 py-4 font-label-md text-primary">Size</th>
+<th class="px-6 py-4 font-label-md text-primary">Status</th>
+<th class="px-6 py-4 font-label-md text-primary text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light">
+<!-- Row 1 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+<span class="font-bold text-primary">Load_Bearing_Calc_R1.pdf</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Burj Al Salam Residential</td>
+<td class="px-6 py-4 text-text-secondary">Nov 24, 2023</td>
+<td class="px-6 py-4 text-text-secondary">3.8 MB</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-status-success/10 text-status-success">Approved</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors" title="Download"><span class="material-symbols-outlined text-xl">download</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors" title="Share"><span class="material-symbols-outlined text-xl">share</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors text-error" title="Delete"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500">architecture</span>
+<span class="font-bold text-primary">Site_Survey_Data.dwg</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Marina Oasis Plaza</td>
+<td class="px-6 py-4 text-text-secondary">Oct 12, 2023</td>
+<td class="px-6 py-4 text-text-secondary">24.5 MB</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-status-warning/10 text-status-warning">Under Review</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">download</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">share</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors text-error"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600">description</span>
+<span class="font-bold text-primary">Material_Testing_Report.docx</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Sky Tower Office</td>
+<td class="px-6 py-4 text-text-secondary">Sep 05, 2023</td>
+<td class="px-6 py-4 text-text-secondary">1.1 MB</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-status-success/10 text-status-success">Finalized</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">download</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">share</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors text-error"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+<span class="font-bold text-primary">Permit_B77_Signed.pdf</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Downtown Hub</td>
+<td class="px-6 py-4 text-text-secondary">Aug 20, 2023</td>
+<td class="px-6 py-4 text-text-secondary">4.2 MB</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-status-success/10 text-status-success">Approved</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">download</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">share</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors text-error"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-amber-600">receipt_long</span>
+<span class="font-bold text-primary">Concrete_Supply_Invoice_09.pdf</span>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Marina Oasis Plaza</td>
+<td class="px-6 py-4 text-text-secondary">Nov 10, 2023</td>
+<td class="px-6 py-4 text-text-secondary">0.9 MB</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-surface-container-highest text-primary">Pending Payment</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">download</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-xl">share</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded transition-colors text-error"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-lowest border-t border-border-light flex justify-between items-center">
+<p class="text-sm text-text-secondary">Showing 1 to 5 of 248 documents</p>
+<div class="flex items-center gap-2">
+<button class="p-2 text-text-secondary hover:text-primary disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="h-8 w-8 rounded bg-primary text-on-primary font-label-md">1</button>
+<button class="h-8 w-8 rounded text-text-secondary hover:bg-surface-container-high transition-colors font-label-md">2</button>
+<button class="h-8 w-8 rounded text-text-secondary hover:bg-surface-container-high transition-colors font-label-md">3</button>
+<span class="text-text-secondary">...</span>
+<button class="h-8 w-8 rounded text-text-secondary hover:bg-surface-container-high transition-colors font-label-md">24</button>
+<button class="p-2 text-text-secondary hover:text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-6 px-margin-desktop bg-surface-container-lowest border-t border-border-light flex flex-col md:flex-row justify-between items-center gap-4 z-50">
+<p class="text-text-secondary font-body-md text-body-md">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+<div class="flex items-center gap-8">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+</footer>
+<!-- Overlay Micro-interactions -->
+<script>
+        // Simple search feedback
+        const searchInput = document.querySelectorAll('input[type="text"]');
+        searchInput.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Simple row highlight
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('click', () => {
+                rows.forEach(r => r.classList.remove('bg-surface-container-low'));
+                row.classList.add('bg-surface-container-low');
+            });
+        });
+    </script>
+</body></html>

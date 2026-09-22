@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ticket Detail | Bonyan Engineering OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf9fb;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d3e4ff;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fbf9fb",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#ffd577",
+                        "on-background": "#1b1b1d",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#0f2238",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-primary-container": "#788aa4",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#a3835b",
+                        "surface-dim": "#dbd9dc",
+                        "on-primary-fixed-variant": "#364860",
+                        "surface-container-low": "#f5f3f5",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "secondary-fixed": "#ffdf9c",
+                        "tertiary": "#130800",
+                        "surface-container": "#efedef",
+                        "secondary-fixed-dim": "#eac166",
+                        "outline": "#74777d",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c4c6cd",
+                        "background": "#fbf9fb",
+                        "inverse-primary": "#b5c8e5",
+                        "surface-tint": "#4e5f78",
+                        "tertiary-fixed": "#ffddb6",
+                        "surface-bright": "#fbf9fb",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-secondary-container": "#795a01",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e4e2e4",
+                        "tertiary-container": "#311d01",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "on-surface-variant": "#44474d",
+                        "primary": "#000b1b",
+                        "on-secondary-fixed": "#251a00",
+                        "on-surface": "#1b1b1d",
+                        "on-primary-fixed": "#081c32",
+                        "primary-fixed": "#d3e4ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e4e2e4",
+                        "secondary": "#785a00",
+                        "inverse-on-surface": "#f2f0f2",
+                        "surface-container-high": "#e9e7ea",
+                        "inverse-surface": "#303032"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "16px",
+                        "top-nav-height": "64px",
+                        "sidebar-width-expanded": "280px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "sidebar-width-collapsed": "72px",
+                        "container-padding-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Top Bar Navigation (Shared Component Integration) -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-container-padding-desktop h-top-nav-height bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<span class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Dashboard</span>
+<span class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Projects</span>
+<span class="font-label-md text-label-md text-secondary font-bold cursor-pointer">Support</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-high px-4 py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant scale-75">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Search tickets..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">help</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline ml-2 cursor-pointer active:opacity-80">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior structural engineer wearing high-end business attire, looking directly into the camera with a confident expression. The lighting is sophisticated and warm, set against a blurred modern architectural office background with navy blue and gold accents. High contrast and premium detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkkKLnRkF-u2_CZkz49mHj9frxkcac84dvBdP27LkXmDqhagh39D7isuc9qE_AekGIpat1Tks9_JiQux0iat2RVRq3WgTv6oqU9zM3lOtCDN4SpKGmcjQ-uFs700DKppsDptvAz5v_Esh6x9UXGWcczTvyQxTbCpJ5f5QkkClkqMmU0EqV0nXtmwBNzePreHc27XRvVF8b3Rp3zgwwj4mbwObbP3aONx-LgVqzwdhAjIg-uxTdTFQqOBXigD-5NgdC0JQumN6G824"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation (Shared Component Integration) -->
+<aside class="fixed left-0 top-0 bottom-0 z-40 flex flex-col py-8 bg-primary-container w-sidebar-width-expanded shadow-md">
+<div class="px-6 mb-10">
+<h2 class="font-headline-sm text-headline-sm text-secondary-fixed-dim">Bonyan</h2>
+<p class="font-label-sm text-label-sm text-on-primary-container/60">Engineering OS</p>
+</div>
+<nav class="flex-1 flex flex-col">
+<div class="group flex items-center px-6 py-4 gap-4 text-on-primary-container/70 hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="group flex items-center px-6 py-4 gap-4 text-on-primary-container/70 hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md text-label-md">Projects</span>
+</div>
+<div class="group flex items-center px-6 py-4 gap-4 border-l-4 border-secondary-container text-secondary-container bg-surface-container-highest/10 cursor-pointer">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-md text-label-md">Support Tickets</span>
+</div>
+<div class="group flex items-center px-6 py-4 gap-4 text-on-primary-container/70 hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</div>
+<div class="group flex items-center px-6 py-4 gap-4 text-on-primary-container/70 hover:bg-surface-container-highest/5 hover:text-on-primary-container transition-all cursor-pointer">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Directory</span>
+</div>
+</nav>
+<div class="px-6 pb-6">
+<button class="w-full bg-secondary text-primary font-bold py-3 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 duration-150 shadow-lg">
+<span class="material-symbols-outlined">add</span>
+                New Ticket
+            </button>
+</div>
+<div class="mt-auto px-6 space-y-4 border-t border-on-primary-container/10 pt-6">
+<div class="flex items-center gap-4 text-on-primary-container/70 hover:text-on-primary-container cursor-pointer transition-colors">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+<div class="flex items-center gap-4 text-on-primary-container/70 hover:text-on-primary-container cursor-pointer transition-colors">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-label-md text-label-md">Archive</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width-expanded mt-top-nav-height min-h-screen flex flex-col p-8">
+<!-- Ticket Header Area -->
+<div class="flex flex-col lg:flex-row justify-between items-start gap-6 mb-8 border-b border-outline-variant pb-6">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-surface-container-highest px-2 py-0.5 rounded font-label-md text-label-md text-on-surface-variant">#TK-88421</span>
+<span class="flex items-center gap-1 text-on-tertiary-container bg-secondary-container/20 px-3 py-1 rounded-full text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span>
+                        In Progress
+                    </span>
+<span class="text-error bg-error-container px-3 py-1 rounded-full text-label-sm font-bold">Urgent</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary">BIM Model Sync Failure - Sector 7A</h1>
+<p class="text-body-md text-on-surface-variant mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">category</span>
+                    Technical Support / Infrastructure Models
+                </p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 border border-outline px-5 py-2.5 rounded-lg font-label-md text-label-md text-primary hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                    Export PDF
+                </button>
+<button class="flex items-center gap-2 border border-outline px-5 py-2.5 rounded-lg font-label-md text-label-md text-primary hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">priority_high</span>
+                    Escalate
+                </button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md text-label-md hover:bg-primary-fixed-variant transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                    Mark as Resolved
+                </button>
+</div>
+</div>
+<div class="flex flex-col xl:flex-row gap-8 flex-1">
+<!-- Center Column: Description & Conversation -->
+<div class="flex-1 flex flex-col gap-8 min-w-0">
+<!-- Ticket Description Card -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary">Technical Breakdown</h3>
+<span class="material-symbols-outlined text-outline-variant cursor-pointer hover:text-primary">edit</span>
+</div>
+<div class="prose prose-sm max-w-none text-on-surface-variant font-body-md leading-relaxed">
+<p>During the synchronization of the Revit master model for Sector 7A, the system returns a 'Critical Database Mismatch' error (Error Code: RX-904). This prevents field engineers from accessing updated structural annotations in the cloud viewer.</p>
+<ul class="list-disc pl-5 mt-4 space-y-2">
+<li>Affects 14 concurrent users in the MEP discipline.</li>
+<li>Last successful sync recorded at 04:12 GMT on Tuesday.</li>
+<li>Internal server logs indicate a timeout at the PostgreSQL interface during geometry hashing.</li>
+</ul>
+</div>
+</section>
+<!-- Conversation Thread -->
+<section class="flex flex-col gap-6 flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-primary">Activity &amp; Conversation</h3>
+<div class="flex bg-surface-container-high rounded-lg p-1">
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md bg-white shadow-sm text-primary">Public</button>
+<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-primary">Internal Notes</button>
+</div>
+</div>
+<!-- Thread -->
+<div class="space-y-6">
+<!-- System Update -->
+<div class="flex justify-center">
+<div class="bg-surface-container px-4 py-1.5 rounded-full border border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">history</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Ticket assigned to <strong>Marcus Sterling</strong> (Level 2 Engineer) • 2 hours ago</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male support specialist with short dark hair and glasses, wearing a professional polo shirt. He has a friendly and helpful expression. High-resolution photography in a brightly lit modern office environment with subtle blue branding elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNMbpLwpojwDk4X2x7xy9yYvDDzPRXFPiyYbLhmO-YbkuLPHzXH1fIVzw7XGtcntgtRKOCYZRFoO_XrhlmgRvAIxIKbRzk5v78NGkIw5EP71DVezfc1DewS759b47bQYT5no2AP8c3-GrYxipr3qwPXGAzKi1t12VYM8xUT1nIAdC1NWBu9VVixbJewwy9An-ffyg8TTX_7zosKNrWGn5kyjATY5tNsLA5O4f3nq8Svrh6vrSdmTVwi8IX5Cq6_eJUTd6tFF_nwDA"/>
+</div>
+<div class="flex-1">
+<div class="bg-white p-5 rounded-xl rounded-tl-none border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-primary">Marcus Sterling (Support Specialist)</span>
+<span class="text-label-sm font-label-sm text-outline">1 hour ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Hello Team, I've analyzed the logs for the RX-904 error. It seems to be a conflict between the local Revit cache and the central coordination server. Can you please confirm the version of the cloud-connector plugin currently installed on the Sector 7A workstations?</p>
+</div>
+</div>
+</div>
+<!-- System Update -->
+<div class="flex justify-center">
+<div class="bg-surface-container px-4 py-1.5 rounded-full border border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">star</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Priority increased to <strong>Urgent</strong> by Project Lead • 45 mins ago</span>
+</div>
+</div>
+<!-- Engineering Response -->
+<div class="flex gap-4 flex-row-reverse">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A portrait of a female field engineer wearing a white hard hat and a professional safety vest over a navy shirt. She is outdoors at a construction site with cranes and skeletal building structures in the background, bathed in golden hour sunlight. High-quality realistic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZdwfgMXeZIGu90JyOAKq8_qkgoQaYjKCqnoMEVYMTLEa9hpJSrq-WICmM7raxYpQk8WJkkK8aH0EUfIsCCUw_igxtfjbL1-m1GQkXhUfU-m8oBNctxR5ouVgA-cKRJCtGgq-9YWd1Brzmqrb5s-Q8ZZJ4jEqtScXULjVm49cOXwpu6XR3um6mqjM3JjuMeZfUi2L5-0XpUWO4KzeS_VUuVCr1sGiH5Bp5PgHwZfGj_fBU9c17nyfjHZPiVj30yRxPyxXbggVKBDc"/>
+</div>
+<div class="flex-1">
+<div class="bg-primary-container p-5 rounded-xl rounded-tr-none border border-primary text-on-primary shadow-lg">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-secondary-fixed">Sarah Chen (Lead Engineer)</span>
+<span class="text-label-sm font-label-sm text-on-primary-container/60">30 mins ago</span>
+</div>
+<p class="text-body-md">Thanks, Marcus. All stations in the Sector 7A trailer are running v2.4.1. Attached is a screenshot of the sync console output right before the crash. I've also uploaded the full dump file to the assets rail.</p>
+<div class="mt-4 rounded-lg overflow-hidden border border-on-primary-container/20 group cursor-pointer relative">
+<img class="w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A screenshot of a complex engineering software interface showing a sync error log in a dark-mode UI. Red error text flashes across a console window displaying Revit sync data. The overall aesthetic is technical, sharp, and high-density information display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIDGz5iLoerCIwguntrUUgR7a579FcVtur8naSe6ARl8mECXxrcwODN4sEUv2Axo2T4a-B37lzORt1YGJvokTRfkuCTyZ4puZ0xazm7vU5h4Pfe5qlA58oQwVc3j7zeiWa6ofkxFKZ6d1txJBuVM-kGDHhvAiOd1NdaHNm_SAf9JRXQmk8r1LxzpJ7iTau2KGuwWHavVu9t2OYxrvgVJiM-FjXNOq3YTSFnR7Nf5I4-XoxylIlldike6J_3VHZ6EFnXDVd6EWTODg"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/40">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Internal Note Section -->
+<div class="bg-secondary-container/10 border border-secondary-container/30 p-4 rounded-xl relative">
+<div class="absolute -top-3 left-4 bg-secondary-container px-2 py-0.5 rounded text-[10px] font-bold text-on-secondary-container uppercase tracking-wider">Internal Note</div>
+<div class="flex gap-3 mt-1">
+<span class="material-symbols-outlined text-secondary-container">lock</span>
+<div>
+<p class="text-body-sm text-on-tertiary-container font-medium italic">"Note to engineering team: Check the load balancer at the Riyadh data center. We saw similar latencies on the Sector 4 projects last month." — Dev-Ops Team</p>
+<span class="text-label-sm text-on-tertiary-container/60 block mt-1">Today at 10:45 AM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Sidebar: Details Rail -->
+<aside class="w-full xl:w-80 flex flex-col gap-6">
+<!-- SLA Countdown -->
+<div class="bg-white border border-outline-variant p-5 rounded-xl shadow-sm">
+<h4 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-4">SLA Resolution</h4>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-md text-headline-md text-primary">02:14:45</span>
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 75%"></div>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-2 text-right">75% of target time elapsed</p>
+</div>
+<!-- Assignment Metadata -->
+<div class="bg-white border border-outline-variant p-5 rounded-xl shadow-sm">
+<h4 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-4">Ticket Details</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-label-sm font-medium text-on-surface-variant">Created:</span>
+<span class="text-label-sm text-primary">Oct 24, 2023 | 09:12</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-label-sm font-medium text-on-surface-variant">Last Updated:</span>
+<span class="text-label-sm text-primary">12 mins ago</span>
+</div>
+<div class="border-t border-outline-variant pt-4">
+<span class="text-label-sm font-medium text-on-surface-variant block mb-2">Assigned Specialist:</span>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male support specialist with short dark hair and glasses, wearing a professional polo shirt. He has a friendly and helpful expression. High-resolution photography in a brightly lit modern office environment with subtle blue branding elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnJBUKNfkiPbPWdEWCVoOvrSpdXwYnrn2wkoMTdr93FWxDVlXrWIBpFi1qpFPaCltpJMY_g3Geqzg4N6-joPh40qEjaILdkDzfxReXGI2l2GAy9EktUgwnSJzptHj0vXAGw_qnP0pHaHlXPOWFc0Vup0l3GY2RZydkEo-wnJH2saHyePEOQnUHNDCp2SPZ2TkYmqYB32kEQQ9R9W_cCofx1hZiy_br6424mvvDHq0hdBlIFthIaLC0l9oE6PraywZeACCKbjbpISc"/>
+</div>
+<div>
+<p class="text-label-sm font-bold text-primary">Marcus Sterling</p>
+<p class="text-[10px] text-outline">Tier 2 Technical Specialist</p>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-4">
+<span class="text-label-sm font-medium text-on-surface-variant block mb-2">Reporter:</span>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a female field engineer wearing a white hard hat and a professional safety vest over a navy shirt. She is outdoors at a construction site with cranes and skeletal building structures in the background, bathed in golden hour sunlight. High-quality realistic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmXmxMy5_IhQJhqqKpFugQboe4HhEy3y5Ru3E7XvmFRuUn7kMLyBQEgc7iyVQ_MzZhGVDPiZH2CwdGfSitdhO4LsfugZcPCdDfO_TLElqgLl6PLG68weP0264ZbPsLV7Brp8OumqpQ6J5enBGSJunQDrZW9c0FUCJ4_aIJ0-SKcgVOQG68XvXBfBsPIiFn0psFrxKCPgPT3WvCM6ybXxEDb5Ih6bCH1_l6ErFQCszac3gucdZ8JO06e_lNFkBU3fY4UCVsRS1I2dY"/>
+</div>
+<div>
+<p class="text-label-sm font-bold text-primary">Sarah Chen</p>
+<p class="text-[10px] text-outline">Project Lead • Ar-Riyadh</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Assets -->
+<div class="bg-white border border-outline-variant p-5 rounded-xl shadow-sm">
+<h4 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-4">Related Assets</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-primary-fixed-variant group-hover:text-primary">database</span>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-sm font-bold text-primary truncate">Sector-7A_Master.rvt</p>
+<p class="text-[10px] text-outline">BIM Model • 452MB</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline opacity-0 group-hover:opacity-100">download</span>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-primary-fixed-variant group-hover:text-primary">description</span>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-sm font-bold text-primary truncate">error_log_20231024.txt</p>
+<p class="text-[10px] text-outline">System Log • 12KB</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline opacity-0 group-hover:opacity-100">download</span>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-primary-fixed-variant group-hover:text-primary">folder_open</span>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-sm font-bold text-primary truncate">Project Root / Infrastructure</p>
+<p class="text-[10px] text-outline">Directory Link</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline opacity-0 group-hover:opacity-100">open_in_new</span>
+</div>
+</div>
+<button class="w-full mt-4 flex items-center justify-center gap-2 text-label-sm font-bold text-secondary-container bg-primary-container py-2 rounded-lg hover:bg-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">attach_file</span>
+                        Attach New Asset
+                    </button>
+</div>
+</aside>
+</div>
+<!-- Action Bar (Floating Footer) -->
+<div class="sticky bottom-8 left-0 right-0 z-30 mt-8">
+<div class="max-w-4xl mx-auto glass-panel p-4 rounded-2xl shadow-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-secondary-fixed-dim border border-secondary-container/20">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-high border-none rounded-xl px-4 py-3 text-body-sm focus:ring-2 focus:ring-secondary/50" placeholder="Type a reply or use '@' to mention a teammate..." type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2 text-outline">
+<button class="material-symbols-outlined hover:text-primary transition-colors">mood</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors">attach_file</button>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-highest text-primary font-bold px-4 py-3 rounded-xl font-label-md text-label-md hover:bg-outline-variant transition-all">
+                        Add Note
+                    </button>
+<button class="bg-primary text-on-primary font-bold px-6 py-3 rounded-xl font-label-md text-label-md flex items-center gap-2 hover:shadow-lg active:scale-95 transition-all">
+                        Send Reply
+                        <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation (Bottom Nav Bar Integration) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-outline-variant flex items-center justify-around z-50">
+<button class="flex flex-col items-center gap-1 text-outline">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Dash</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-outline">
+<span class="material-symbols-outlined">architecture</span>
+<span class="text-[10px] font-bold">Projects</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="text-[10px] font-bold">Support</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-outline">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for the reply input focus
+        const replyInput = document.querySelector('input[type="text"]');
+        const actionContainer = replyInput?.parentElement?.parentElement;
+        
+        replyInput?.addEventListener('focus', () => {
+            actionContainer.classList.add('ring-2', 'ring-secondary-container/30', 'border-secondary-container');
+        });
+        
+        replyInput?.addEventListener('blur', () => {
+            actionContainer.classList.remove('ring-2', 'ring-secondary-container/30', 'border-secondary-container');
+        });
+
+        // Simple SLA timer simulation
+        let timeInSeconds = (2 * 3600) + (14 * 60) + 45;
+        const timerElement = document.querySelector('.font-headline-md.text-primary');
+
+        setInterval(() => {
+            if (timeInSeconds > 0) {
+                timeInSeconds--;
+                const hours = Math.floor(timeInSeconds / 3600);
+                const minutes = Math.floor((timeInSeconds % 3600) / 60);
+                const seconds = timeInSeconds % 60;
+                if (timerElement) {
+                    timerElement.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                }
+            }
+        }, 1000);
+    </script>
+</body></html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Project Request | Bonyan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#cfe5ff",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "on-primary-fixed-variant": "#364860",
+                    "secondary": "#785a00",
+                    "status-success": "#2D8A39",
+                    "on-surface-variant": "#44474d",
+                    "surface-container": "#e3efff",
+                    "tertiary-fixed": "#ffddb6",
+                    "on-secondary-fixed": "#251a00",
+                    "on-surface": "#051d30",
+                    "surface-tint": "#4e5f78",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0f2238",
+                    "text-primary": "#2F343D",
+                    "background-subtle": "#F7F8FA",
+                    "secondary-fixed": "#ffdf9c",
+                    "primary": "#000b1b",
+                    "secondary-container": "#ffd577",
+                    "outline-variant": "#c4c6cd",
+                    "inverse-primary": "#b5c8e5",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#eac166",
+                    "tertiary-container": "#311d01",
+                    "status-warning": "#B47818",
+                    "surface-container-low": "#edf4ff",
+                    "outline": "#74777d",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#e8f1ff",
+                    "on-tertiary-fixed": "#2a1800",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "on-background": "#051d30",
+                    "tertiary": "#130800",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#a3835b",
+                    "on-primary-container": "#788aa4",
+                    "inverse-surface": "#1d3246",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#081c32",
+                    "on-secondary-container": "#795a01",
+                    "background": "#f7f9ff",
+                    "surface-bright": "#f7f9ff",
+                    "text-secondary": "#5E738A",
+                    "primary-fixed": "#d3e4ff",
+                    "surface-white": "#FFFFFF",
+                    "surface-container-high": "#d9eaff",
+                    "surface": "#f7f9ff",
+                    "surface-variant": "#cfe5ff",
+                    "border-light": "#E1E4E8",
+                    "surface-dim": "#c6dcf7",
+                    "on-error": "#ffffff",
+                    "bonyan-gold": "#C8A24A",
+                    "bonyan-navy": "#0F2238"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max-width": "1440px",
+                    "margin-desktop": "32px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f7f9ff;
+            color: #051d30;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stepper-line {
+            height: 2px;
+            flex-grow: 1;
+            background-color: #E1E4E8;
+            margin: 0 12px;
+            position: relative;
+            top: 16px;
+        }
+        .stepper-line.active {
+            background-color: #C8A24A;
+        }
+        .gold-glow:focus {
+            outline: none;
+            border-color: #C8A24A;
+            box-shadow: 0 0 0 3px rgba(200, 162, 74, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-primary fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 shadow-md">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-headline-md font-bold text-on-primary">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-primary-container hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+<button class="p-2 text-on-primary-container hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, professional headshot of a senior project manager in an architectural firm, wearing a dark navy suit. The lighting is soft and natural, against a blurred high-end office background with blueprints and structural models visible. The overall aesthetic is executive, polished, and fits a premium corporate SaaS design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABvk-tr-ux4qoZNRAnVv_ozDDQ6NJK1Mqno3RSt3N4SqR8B6iT8fa5aIq_N8GvBO5R__reflLlNhSVzdl0GTIdDV90W57_aHHqHseXKMRI8e8Is4rRs4KnG4905ggtCTxdiCptXsqEgvARTYxWq0ozHmEbA2RVqiSHl69GftHVXKiFpxmCDe6bhHSgcVpgrs73M4sFiEKcljnHWLSHAILfsc8TBz0lxQyqypZ0Del6R1xChjj1I8nTSMxOqgFLwgrKlWEJrsRbdd2R"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-gutter border-r border-border-light bg-surface fixed left-0 top-16 h-full w-[260px] z-40">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="font-label-md text-label-md text-text-secondary">Engineering Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-label-md text-label-md">My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-md text-label-md">Create Request</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<div class="pt-4 mt-4 border-t border-border-light">
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[260px] transition-all duration-300 min-h-full pb-16">
+<div class="max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8 text-body-md font-body-md">
+<a class="text-text-secondary hover:text-primary" href="#">Dashboard</a>
+<span class="text-text-secondary">/</span>
+<a class="text-text-secondary hover:text-primary" href="#">My Projects</a>
+<span class="text-text-secondary">/</span>
+<span class="text-primary font-bold">New Project Request</span>
+</nav>
+<!-- Page Header -->
+<header class="mb-10">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Create Project Request</h1>
+<p class="font-body-lg text-body-lg text-text-secondary">Submit your engineering and architectural requirements to our network of experts.</p>
+</header>
+<!-- Stepper -->
+<div class="flex items-center justify-between mb-12 relative">
+<!-- Step 1 -->
+<div class="flex flex-col items-center z-10">
+<div class="w-8 h-8 rounded-full bg-bonyan-gold text-white flex items-center justify-center font-bold text-sm shadow-lg ring-4 ring-white">1</div>
+<span class="mt-2 font-label-md text-label-md text-primary font-bold">Project Info</span>
+</div>
+<div class="stepper-line active"></div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-text-secondary flex items-center justify-center font-bold text-sm">2</div>
+<span class="mt-2 font-label-md text-label-md text-text-secondary">Technical Specs</span>
+</div>
+<div class="stepper-line"></div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-text-secondary flex items-center justify-center font-bold text-sm">3</div>
+<span class="mt-2 font-label-md text-label-md text-text-secondary">Budget &amp; Timeline</span>
+</div>
+<div class="stepper-line"></div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-text-secondary flex items-center justify-center font-bold text-sm">4</div>
+<span class="mt-2 font-label-md text-label-md text-text-secondary">Review</span>
+</div>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-white border border-border-light rounded-xl shadow-[0px_4px_12px_rgba(15,34,56,0.05)] overflow-hidden">
+<div class="border-t-4 border-bonyan-gold"></div>
+<form class="p-8 space-y-8">
+<!-- Project Title -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary uppercase tracking-wider" for="project-title">Project Title</label>
+<input class="w-full px-4 py-3 rounded-lg border border-border-light gold-glow text-body-md font-body-md bg-white" id="project-title" placeholder="e.g. Al-Hamra Luxury Residential Tower" type="text"/>
+<p class="text-label-md text-text-secondary">Give your project a distinctive and professional name.</p>
+</div>
+<!-- Project Category -->
+<div class="space-y-4">
+<label class="block font-label-md text-label-md text-primary uppercase tracking-wider">Category Selection</label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<label class="relative flex flex-col p-4 border border-border-light rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<input checked="" class="sr-only" name="category" type="radio"/>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-bonyan-gold" data-icon="architecture">architecture</span>
+<span class="font-label-md text-label-md text-primary">Architectural</span>
+</div>
+<p class="text-[11px] text-text-secondary leading-tight">Design, blueprints, and spatial planning for new structures.</p>
+<div class="absolute inset-0 border-2 border-bonyan-gold rounded-lg opacity-0 group-has-[:checked]:opacity-100 pointer-events-none"></div>
+</label>
+<label class="relative flex flex-col p-4 border border-border-light rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<input class="sr-only" name="category" type="radio"/>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-bonyan-gold" data-icon="engineering">engineering</span>
+<span class="font-label-md text-label-md text-primary">Structural</span>
+</div>
+<p class="text-[11px] text-text-secondary leading-tight">Load-bearing analysis, seismic design, and structural safety.</p>
+<div class="absolute inset-0 border-2 border-bonyan-gold rounded-lg opacity-0 group-has-[:checked]:opacity-100 pointer-events-none"></div>
+</label>
+<label class="relative flex flex-col p-4 border border-border-light rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors group">
+<input class="sr-only" name="category" type="radio"/>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-bonyan-gold" data-icon="handyman">handyman</span>
+<span class="font-label-md text-label-md text-primary">MEP</span>
+</div>
+<p class="text-[11px] text-text-secondary leading-tight">Mechanical, electrical, and plumbing infrastructure planning.</p>
+<div class="absolute inset-0 border-2 border-bonyan-gold rounded-lg opacity-0 group-has-[:checked]:opacity-100 pointer-events-none"></div>
+</label>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary uppercase tracking-wider" for="description">Project Description</label>
+<textarea class="w-full px-4 py-3 rounded-lg border border-border-light gold-glow text-body-md font-body-md bg-white resize-none" id="description" placeholder="Outline the project scope, objectives, and any specific constraints..." rows="5"></textarea>
+<p class="text-label-md text-text-secondary">Provide as much detail as possible to help our engineers understand your vision.</p>
+</div>
+<!-- Location -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-primary uppercase tracking-wider" for="location">Project Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-text-secondary text-[20px]" data-icon="location_on">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-border-light gold-glow text-body-md font-body-md bg-white" id="location" placeholder="Street address, City, or Coordinates" type="text"/>
+</div>
+</div>
+<!-- Map Preview Placeholder -->
+<div class="w-full h-48 bg-surface-container rounded-lg relative overflow-hidden border border-border-light group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A clean, minimalist satellite map view of a modern urban development area in Riyadh, Saudi Arabia. The map shows organized city blocks, green spaces, and high-contrast street lines in a corporate-blue and grey color palette, reflecting a high-end engineering SaaS interface. No text or labels are visible." data-location="Riyadh" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAsWmVvt5jOgU38jnQD9n2vVMHmTJnELsq7tiuzOdI3jWTdbK3jUGQ5tXI28b-9zp5PnBgP3INNtmRLXw5z4MYalhtdXDGwMWNjbfFj51IzYCMEoFdY5ru3oFjFWvFRaG30MzbtR-URiXt1qrW3aoKwjMtenLYnM8SR9ABRoLOA1lK8RsavJjZmw23xTl4oz6d2HV0peaQmo3sTTGUKBm3ecKgEc9Z6JeTgqGa8FkcxqDQj0cymSXsJf13qja2VXV4w4rhhKUTyARgt')"></div>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<div class="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="map">map</span>
+<span class="font-label-md text-label-md text-primary">Expand Map Preview</span>
+</div>
+</div>
+</div>
+</form>
+<!-- Form Actions -->
+<div class="px-8 py-6 bg-surface-container-lowest border-t border-border-light flex justify-between items-center">
+<button class="px-6 py-2.5 rounded-lg border border-border-light font-label-md text-label-md text-text-secondary hover:bg-surface-container-low transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+                            Save Draft
+                        </button>
+<div class="flex items-center gap-4">
+<button class="px-8 py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-all flex items-center gap-2 shadow-sm group" type="button">
+                                Next Step
+                                <span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Guidance Note -->
+<div class="mt-8 p-6 bg-surface-container-low rounded-xl border border-border-light flex gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary font-bold mb-1">Expert Assistance Available</h4>
+<p class="font-body-md text-body-md text-text-secondary">Unsure about technical details? You can skip specific technical fields in the next step and our senior architects will help refine the scope after submission.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center border-t border-border-light bg-surface-container-lowest z-50">
+<div class="flex flex-col items-center md:items-start mb-6 md:mb-0">
+<span class="font-headline-sm text-headline-sm text-primary mb-2">Bonyan</span>
+<p class="font-body-md text-body-md text-text-secondary">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+</footer>
+<!-- Interactive Logic -->
+<script>
+        // Simple micro-interactions for the form
+        document.querySelectorAll('input, textarea, select').forEach(element => {
+            element.addEventListener('focus', () => {
+                element.parentElement.querySelector('label')?.classList.add('text-bonyan-gold');
+            });
+            element.addEventListener('blur', () => {
+                element.parentElement.querySelector('label')?.classList.remove('text-bonyan-gold');
+            });
+        });
+
+        // Sticky header transparency effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body></html>

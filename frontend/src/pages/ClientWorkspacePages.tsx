@@ -1,0 +1,13 @@
+import { ClientProjectsWorkspacePage } from './client/ClientProjectsWorkspacePage';
+import { ClientProjectRequestsWorkspacePage } from './client/ClientProjectRequestsWorkspacePage';
+import { ClientOfficesWorkspacePage } from './client/ClientOfficesWorkspacePage';
+import { ClientEngineersWorkspacePage } from './client/ClientEngineersWorkspacePage';
+import { ClientContractsWorkspacePage } from './client/ClientContractsWorkspacePage';
+import { ClientFinancialWorkspacePage } from './client/ClientFinancialWorkspacePage';
+import { ClientSupportWorkspacePage } from './client/ClientSupportWorkspacePage';
+import { ClientProfileWorkspacePage } from './client/ClientProfileWorkspacePage';
+export { ClientSettingsPage } from './client/ClientSettingsPage';
+export const ClientProjectsPage = ClientProjectsWorkspacePage;
+export const ClientProfilePage=ClientProfileWorkspacePage;
+export const ClientRequestsPage = ClientProjectRequestsWorkspacePage;export const ClientMarketplacePage=({engineers=false}:{engineers?:boolean})=>engineers?<ClientEngineersWorkspacePage/>:<ClientOfficesWorkspacePage/>;export const ClientContractsPage=ClientContractsWorkspacePage;export const ClientFinancialPage=ClientFinancialWorkspacePage;
+export const ClientSupportPage=ClientSupportWorkspacePage;

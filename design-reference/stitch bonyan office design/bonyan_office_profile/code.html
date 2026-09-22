@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Office Profile | Bonyan AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fb;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#34495e",
+                      "surface-container-high": "#e7e8ea",
+                      "error": "#ba1a1a",
+                      "on-surface": "#191c1e",
+                      "on-primary-fixed-variant": "#364860",
+                      "outline-variant": "#c4c6cd",
+                      "on-secondary-container": "#795a01",
+                      "surface-container-highest": "#e1e2e4",
+                      "secondary-fixed": "#ffdf9c",
+                      "surface-variant": "#e1e2e4",
+                      "inverse-primary": "#b5c8e5",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#788aa4",
+                      "primary-container": "#0f2238",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9fb",
+                      "on-primary-fixed": "#081c32",
+                      "surface-bright": "#f8f9fb",
+                      "on-secondary-fixed-variant": "#5b4300",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-tint": "#4e5f78",
+                      "surface-dim": "#d9dadc",
+                      "surface-container": "#edeef0",
+                      "inverse-surface": "#2e3132",
+                      "primary": "#000b1b",
+                      "on-tertiary-fixed": "#051d30",
+                      "on-surface-variant": "#44474d",
+                      "on-tertiary-container": "#768ba3",
+                      "surface": "#f8f9fb",
+                      "on-error-container": "#93000a",
+                      "on-background": "#191c1e",
+                      "secondary-fixed-dim": "#eac166",
+                      "secondary-container": "#ffd577",
+                      "tertiary": "#000c19",
+                      "primary-fixed": "#d3e4ff",
+                      "primary-fixed-dim": "#b5c8e5",
+                      "tertiary-fixed-dim": "#b3c9e2",
+                      "tertiary-container": "#0c2337",
+                      "outline": "#74777d",
+                      "inverse-on-surface": "#f0f1f3",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#251a00",
+                      "tertiary-fixed": "#cfe5ff",
+                      "secondary": "#785a00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "sidebar-collapsed": "72px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "base": "4px",
+                      "2xl": "48px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "sidebar-width": "260px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Component Mapping -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-primary-container text-on-primary-container py-lg flex flex-col z-50">
+<div class="px-lg mb-2xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-container dark:text-primary-fixed">Bonyan AI</h1>
+<p class="text-label-sm opacity-60">Architectural Intelligence</p>
+</div>
+<nav class="flex-1 overflow-y-auto space-y-xs px-md">
+<!-- Active State Logic: Office Profile -->
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-primary text-secondary-container border-l-4 border-secondary-container font-bold" href="#">
+<span class="material-symbols-outlined">business</span>
+<span class="font-label-md text-label-md">Office Profile</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span class="font-label-md text-label-md">Engineers</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<div class="h-px bg-on-primary-container opacity-10 my-md"></div>
+<a class="flex items-center gap-md px-md py-sm transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<button class="w-full bg-secondary text-on-secondary font-bold py-md rounded-lg flex items-center justify-center gap-sm Active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">add</span>
+<span>Quick Create</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] min-h-screen">
+<!-- TopAppBar Component Mapping -->
+<header class="sticky top-0 z-40 w-full bg-surface border-b border-outline-variant px-lg py-md flex justify-between items-center">
+<div class="flex items-center gap-lg">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="Search projects or documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">mail</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">notifications</button>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="font-label-sm text-on-surface font-bold">Ammar Al-Fahad</p>
+<p class="text-label-sm text-on-surface-variant">Senior Architect</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-primary-fixed overflow-hidden ring-2 ring-outline-variant">
+<img class="h-full w-full object-cover" data-alt="A professional headshot of a middle-aged male architect with a short beard, wearing a tailored charcoal suit and a light blue dress shirt. He is smiling confidently against a minimalist, high-end office background with soft bokeh lighting. The overall mood is authoritative, corporate, and trustworthy, reflecting a premium Bonyan AI professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAECADZ2gT9EQ_IxQo14yqZ8UTLRGmqcfPlkXjLb6d7zwUpKxananjc2-nVj67IGHaCdCT9CS6YSgtgxn_mAoqLGD8kYvOkMTuxs7FdsNawvY_d9TcUJshn97EoOfRoGUdHOR9v5tsXDxfEFbLBZlFNei8kU4F5MQs5-mv5NCz3I-smqvImAvg41XI1TbtiRZFenWW72gEC_lWawP76KwbZPDw5PqwbL1P7MGuXc-ydPpl6pk571tqU3QS_Zr5EOQ4We3GQ8HREFo2I"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Profile Page Content -->
+<div class="p-lg max-w-container-max mx-auto space-y-lg">
+<!-- Hero Cover Section -->
+<section class="relative h-[320px] rounded-xl overflow-hidden shadow-sm group">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent z-10"></div>
+<div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A wide-angle, cinematic architectural photograph of a breathtaking modern skyscraper's lobby, featuring soaring glass ceilings, polished limestone floors, and intricate geometric wooden paneling. The space is bathed in warm, natural afternoon sunlight, creating dramatic long shadows. The style is sophisticated, corporate, and minimalist, emphasizing structural precision and high-end design for Bonyan Architectural Intelligence." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAk572LaZllfAeRMX8cZ69rcrjMVAdnonD-o74ejEbjHmTBdSClsV0jrWpAy27IeFC1qZ2_XmPJaJoKVMNQuVKyiN0oqFUASR7LeArzw5W4BTGU8qzmZr7SFGYgNQoBkLjCqMB1xsdfNL8omzog4NaKnG1WoIeUezuJQLnJB358x1Va4yn_37_d0YsWbLL430UXbPH-kUs4Er5Es9BpxJSJyvTF0afvy2AWJ52U4OKgXFpUqv-OoKHkt9TxE3OtOSa61OBPG8MscTl4')">
+</div>
+<div class="absolute bottom-lg left-lg z-20 flex items-end gap-xl">
+<div class="h-32 w-32 rounded-xl bg-white p-sm shadow-lg">
+<div class="h-full w-full bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-secondary-container">domain</span>
+</div>
+</div>
+<div class="mb-sm text-white">
+<h2 class="font-display-lg text-display-lg">Bonyan Design Studio</h2>
+<p class="font-headline-sm text-headline-sm opacity-90">International Architectural Excellence</p>
+</div>
+</div>
+</section>
+<div class="bento-grid">
+<!-- Info Grid Section -->
+<div class="col-span-8 space-y-lg">
+<div class="glass-card rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-center mb-lg border-b border-outline-variant pb-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Office Overview</h3>
+<button class="text-primary font-label-md hover:underline flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit Details
+                            </button>
+</div>
+<div class="grid grid-cols-2 gap-xl">
+<div class="space-y-md">
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Headquarters</p>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<p class="text-body-lg font-medium">14th Floor, Crystal Tower, King Fahd Road,<br/>Riyadh 12212, Saudi Arabia</p>
+</div>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Founded Date</p>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">event_available</span>
+<p class="text-body-lg font-medium">March 12, 2008</p>
+</div>
+</div>
+</div>
+<div class="space-y-md">
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">License Status</p>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<div class="bg-secondary-container text-secondary px-md py-xs rounded-full font-label-sm">
+                                            SA-ARCH-2008-0592 (GOLD)
+                                        </div>
+</div>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Specialization</p>
+<p class="text-body-lg font-medium">Sustainable Urbanism, High-Rise Residential, Modular Healthcare Design</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Portfolio Section -->
+<div class="space-y-md">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-primary">Project Portfolio</h3>
+<a class="text-primary font-label-md flex items-center gap-sm hover:underline" href="#">
+                                View Full Portfolio <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<!-- Project Card 1 -->
+<div class="group bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An architectural rendering of a futuristic, sustainable commercial complex featuring vertical gardens and glass facades. The building uses innovative solar-shading structures and is set in a vibrant city plaza with pedestrians and lush landscaping. The lighting is early morning gold hour, highlighting the textures of wood and steel. High-end, precise, and professional aesthetic for Bonyan Architectural Intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0x-3lcfKIlGUmPilmHqx9O5RvI7XOF8IHqxCVGHjKo3nKMXR-iWRLsQocZo86ZhSbCcBoTRDAhWnCh7hLQTrDhDNmtdV8vPOlx7B2UkkGoWW3yS3C1P6weyd-rVLnGW-Gj7czJ1lpr-aKUujC3O5TaBS00AOAwHw0Il4vg2MpXMy11rzrnD7OyDh__sVPvgAkV01fdYAoPMQYLW3acg8gyhyS8iAx0ecr9rJbvlTTr-1lzvNPGGC4bTeRexQYXhrjCFODqdq8LJL5"/>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-sm text-headline-sm text-primary">The Al-Majd Towers</h4>
+<span class="text-label-sm bg-surface-container-high px-sm py-[2px] rounded text-on-surface-variant">Completed 2023</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-md">A dual-tower mixed-use development featuring world-class LEED Platinum certification and innovative kinetic facades.</p>
+<div class="flex items-center gap-md">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full ring-2 ring-surface bg-primary-fixed"></div>
+<div class="h-6 w-6 rounded-full ring-2 ring-surface bg-secondary-fixed"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">8 Engineers Assigned</span>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A photograph of a completed high-end luxury villa project in a desert landscape. The architecture features clean, white cubic volumes, floor-to-ceiling glass, and a large infinity pool reflecting the deep blue sky. The landscaping consists of architectural palms and minimalist stone paths. The mood is tranquil, exclusive, and structurally perfect, shot during sunset with warm interior lights glowing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwxKjetAIxKiV862rK188FYlgO7_DlfwidGRe8ZUQhX6_XKT4Gqc2sOVoJ-uqYbvsD2AE0GfuaAhxBJkSA8BaUazswpj7Xj0YzDW4PW6aOnox8iLiTCXBKMZgj1JMszjc28aZQw6rkPqTYZYrMm__tYstOlUbnK5IwaSkHS-TxQXWuZR6WifZRbZy3_duP0BvdrEdJ1itBxrOzKI5SJwkJvpnlSMTUcbOR8BNYyBVKomiAdu3Rd_W3gGBsZJWyyK2f0m5jo2d-vOjV"/>
+</div>
+<div class="p-md">
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-sm text-headline-sm text-primary">Desert Oasis Villa</h4>
+<span class="text-label-sm bg-secondary-container px-sm py-[2px] rounded text-secondary">In Construction</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-md">Residential luxury focused on biophilic integration and advanced thermal management in harsh climates.</p>
+<div class="flex items-center gap-md">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full ring-2 ring-surface bg-tertiary-fixed"></div>
+<div class="h-6 w-6 rounded-full ring-2 ring-surface bg-primary-fixed"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">4 Engineers Assigned</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Content -->
+<div class="col-span-4 space-y-lg">
+<!-- Verification Status Panel -->
+<div class="bg-primary-container text-white rounded-xl p-lg shadow-md relative overflow-hidden">
+<div class="absolute -right-8 -top-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]">verified_user</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-md mb-md">
+<div class="bg-secondary p-sm rounded-full">
+<span class="material-symbols-outlined text-white fill-icon">verified</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm">Verified Prime Vendor</h4>
+</div>
+<p class="text-body-md opacity-80 mb-lg">Bonyan Design Studio has passed all 12 architectural security and compliance audits for the 2024-2025 fiscal year.</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-label-sm">
+<span>Verification Score</span>
+<span class="text-secondary font-bold">98/100</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[98%]"></div>
+</div>
+</div>
+<button class="w-full mt-lg border border-white/30 py-sm rounded-lg font-label-md hover:bg-white hover:text-primary-container transition-colors">
+                                View Compliance Certificate
+                            </button>
+</div>
+</div>
+<!-- Primary Contacts -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-lg">Primary Contacts</h4>
+<div class="space-y-lg">
+<div class="flex items-center gap-md">
+<div class="h-12 w-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="A portrait of a senior female engineer in her 40s, with short black hair and glasses, wearing a smart navy blazer and a white silk blouse. She is holding a digital tablet in a high-tech office environment. The image is bright, professional, and sophisticated, following the Bonyan AI aesthetic of architectural leadership and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZMUh2CvgV6_tJpgsmXeJKsZGXnnYbX1O3luO0ITkq5Z9cEE7NsVN7bH5XOnKaJdDb_Sl3nSw_iLIrADV3LeaRbQNdC3wXzk1laJdpAt5SR-MFuuDPDwtVtJ1cDkOZp3vjOnZWwdRpreo2W552m8yTiVJKxUDSufqv-ihNzbYXQpM8fRQsBprHoP-U4b8xa0oNScm6vmwokF80an-0bN90lBLpNUOXQ_WVC_yL8P6AmuehDTrwFTlHc_5Eq5MOTsTjRo7LOfZUtyse"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface font-bold">Eng. Sarah Mansour</p>
+<p class="text-label-sm text-on-surface-variant">Director of Operations</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:text-secondary">chat</button>
+</div>
+<div class="flex items-center gap-md">
+<div class="h-12 w-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="A professional portrait of a young male architect in his 30s, dressed in a minimalist light grey turtleneck. He has a thoughtful expression, set against an architectural blueprint background. The lighting is soft and even, highlighting a modern, clean, and high-end professional look. The color palette is composed of neutrals and cool tones consistent with Bonyan AI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzdvFvn0triYcspeuZdONv6XIC2mmmH3dhnBcTImbNJl7JZCG6BsOd6Qw_L-8NRBPmDnP-dO7XDlRre5AqVxnIAvQ5-sUiT1p9TiWJjHZXD2Ifsl3RamNSeUHoK3G17ydpG9GTvqWtw1hFLcytM9-4OvoBhJRbnI64a6jOa824Mm5TBdOx1K3US3N8bO0fG7zozMeIpU72UxCwXS5ULPPH2ZClTSUCXc7bUmlnGiuxQqxxIXS_ay__KI4LoABoiqjAtPFuXZovsnUk"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface font-bold">Khalid Bin Ahmed</p>
+<p class="text-label-sm text-on-surface-variant">Head of Design</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:text-secondary">chat</button>
+</div>
+</div>
+<button class="w-full mt-lg bg-surface-container-low text-primary border border-outline-variant py-md rounded-lg font-label-md hover:bg-surface-container-high transition-colors flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">group_add</span> Manage Team
+                        </button>
+</div>
+<!-- Stats Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="grid grid-cols-2 gap-lg text-center">
+<div>
+<p class="text-display-lg text-primary leading-tight">142</p>
+<p class="text-label-sm text-on-surface-variant uppercase">Projects</p>
+</div>
+<div>
+<p class="text-display-lg text-secondary leading-tight">28</p>
+<p class="text-label-sm text-on-surface-variant uppercase">Awards</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Component Mapping -->
+<footer class="w-full bg-background border-t border-outline-variant py-lg px-xl mt-2xl flex flex-row justify-between items-center text-on-surface-variant">
+<div class="flex items-center gap-lg">
+<span class="font-label-md text-label-md font-bold text-primary">Bonyan AI</span>
+<p class="font-label-sm text-label-sm">© 2024 Bonyan Architectural Intelligence. All rights reserved.</p>
+</div>
+<div class="flex gap-xl font-label-sm text-label-sm">
+<a class="hover:text-primary underline transition-opacity duration-200" href="#">Terms of Service</a>
+<a class="hover:text-primary underline transition-opacity duration-200" href="#">Privacy Policy</a>
+<a class="hover:text-primary underline transition-opacity duration-200" href="#">Contact Support</a>
+</div>
+</footer>
+</main>
+<!-- Micro-interaction for sidebar tabs -->
+<script>
+        document.querySelectorAll('aside nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Not preventing default so links work, but providing feedback
+                console.log('Navigating to:', this.innerText);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9ff",
+                    "status-warning": "#B47818",
+                    "on-error": "#ffffff",
+                    "status-success": "#2D8A39",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffddb6",
+                    "surface-dim": "#c6dcf7",
+                    "primary-container": "#011327",
+                    "surface": "#f7f9ff",
+                    "inverse-on-surface": "#e8f1ff",
+                    "on-surface-variant": "#44474d",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#788aa4",
+                    "tertiary": "#130800",
+                    "outline-variant": "#c4c6cd",
+                    "on-tertiary-fixed": "#2a1800",
+                    "surface-container-high": "#d9eaff",
+                    "text-secondary": "#5E738A",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#e3efff",
+                    "border-light": "#E1E4E8",
+                    "primary": "#000b1b",
+                    "tertiary-container": "#311d01",
+                    "on-tertiary-container": "#a3835b",
+                    "inverse-surface": "#1d3246",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "surface-container-highest": "#cfe5ff",
+                    "secondary-fixed": "#ffdf9c",
+                    "outline": "#74777d",
+                    "inverse-primary": "#b5c8e5",
+                    "secondary-container": "#ffd577",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#785a00",
+                    "background-subtle": "#F7F8FA",
+                    "text-primary": "#2F343D",
+                    "on-background": "#051d30",
+                    "surface-container-low": "#edf4ff",
+                    "surface-variant": "#cfe5ff",
+                    "surface-white": "#FFFFFF",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "on-primary-fixed": "#081c32",
+                    "surface-tint": "#4e5f78",
+                    "background": "#f7f9ff",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "on-secondary-fixed": "#251a00",
+                    "on-primary-fixed-variant": "#364860",
+                    "on-surface": "#051d30",
+                    "on-secondary-container": "#795a01"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "container-max-width": "1440px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-gold-indicator {
+            box-shadow: inset 4px 0 0 0 #C8A24A;
+        }
+        .bonyan-card-shadow {
+            box-shadow: 0px 4px 12px rgba(15, 34, 56, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f7f9ff;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary shadow-md">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-display-lg font-bold text-on-primary">Bonyan</span>
+<div class="hidden md:flex items-center bg-white/10 rounded-lg px-3 py-1.5 w-80">
+<span class="material-symbols-outlined text-on-primary/60 mr-2">search</span>
+<input class="bg-transparent border-none text-on-primary placeholder-on-primary/50 focus:ring-0 w-full font-body-md" type="text" value="Commercial Tower"/>
+</div>
+<div class="hidden lg:flex items-center gap-6">
+<a class="font-body-md text-on-primary hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-on-primary hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-on-primary hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-on-primary border-b-2 border-secondary-fixed pb-1" href="#">Projects</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-primary hover:bg-white/10 rounded-full transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-on-primary hover:bg-white/10 rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<img class="w-10 h-10 rounded-full border-2 border-secondary-fixed object-cover" data-alt="A professional headshot of a senior architectural project manager, high-key lighting, corporate minimalist aesthetic, blurred architectural background, wearing professional attire, polished and executive style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKZc67quwuFdZ6wH15uKCJYB5Hd-kqur73C5WOyjbFGvZ1r_GGf1IaFKzQKW2Bx2Q-afcPYEzzkxvi_suF6Qtlj2penWS-4u5BJ9Sy94jCOtCt4xOZG69bfxIBk9ss0hy9dNzoLKIjn_0CuOAElCIlj0PQl-hg6KrvA5KOS2z7gFX_1yGKodjpbHfuZSCzOe8PFw1BH9vXBM7GI5AschahDb5LzticUoEg6r5w7pXSWOQ7QrT3twy5jbDwGwxjAMqDyu9e5Er5gRdp"/>
+</div>
+</nav>
+<!-- Sidebar & Main Content Wrapper -->
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="flex flex-col py-gutter border-r border-border-light fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] bg-surface hidden md:flex">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="text-text-secondary font-label-md uppercase tracking-wider mt-1">Engineering Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center px-6 py-3 text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low transition-all" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">architecture</span>
+<span class="font-label-md">My Projects</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3">add_circle</span>
+<span class="font-label-md">Create Request</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3">stars</span>
+<span class="font-label-md">Favorites</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="font-label-md">Documents</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+<span class="font-label-md">Payments</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mr-3">contact_support</span>
+<span class="font-label-md">Support</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[260px] bg-background-subtle p-margin-desktop min-w-0">
+<!-- Search Header -->
+<div class="mb-8">
+<nav class="flex items-center gap-2 text-text-secondary font-body-md mb-4">
+<a href="#">Bonyan</a>
+<span>/</span>
+<span class="text-primary font-semibold">Search Results</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">124 results for 'Commercial Tower'</h1>
+<p class="text-text-secondary font-body-md mt-1">Found across projects, engineering offices, and certified consultants.</p>
+</div>
+<div class="flex items-center gap-2 bg-white p-1 rounded-lg shadow-sm border border-border-light">
+<button class="px-4 py-2 bg-primary text-on-primary rounded-md font-label-md transition-all">All Results</button>
+<button class="px-4 py-2 text-text-secondary hover:bg-surface-container-low rounded-md font-label-md transition-all">Projects</button>
+<button class="px-4 py-2 text-text-secondary hover:bg-surface-container-low rounded-md font-label-md transition-all">Offices</button>
+<button class="px-4 py-2 text-text-secondary hover:bg-surface-container-low rounded-md font-label-md transition-all">Engineers</button>
+</div>
+</div>
+</div>
+<!-- Content Layout: Sidebar Filter + Results Grid -->
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Sidebar Filter Panel -->
+<aside class="w-full lg:w-72 shrink-0 space-y-gutter">
+<div class="bg-white rounded-xl border border-border-light p-6 bonyan-card-shadow">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm text-primary">Filters</h3>
+<button class="text-secondary font-label-md hover:underline">Clear all</button>
+</div>
+<!-- Category -->
+<div class="mb-6">
+<button class="flex items-center justify-between w-full mb-3 text-primary font-semibold" onclick="toggleFilter('cat')">
+<span class="font-label-md uppercase tracking-wider">Category</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<div class="space-y-2" id="filter-cat">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-border-light text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="font-body-md text-text-primary group-hover:text-primary transition-colors">Architectural</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-border-light text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="font-body-md text-text-primary group-hover:text-primary transition-colors">Structural</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-border-light text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="font-body-md text-text-primary group-hover:text-primary transition-colors">MEP Engineering</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-border-light text-secondary focus:ring-secondary/20" type="checkbox"/>
+<span class="font-body-md text-text-primary group-hover:text-primary transition-colors">Civil</span>
+</label>
+</div>
+</div>
+<!-- Location -->
+<div class="mb-6">
+<button class="flex items-center justify-between w-full mb-3 text-primary font-semibold" onclick="toggleFilter('loc')">
+<span class="font-label-md uppercase tracking-wider">Location</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<div class="space-y-2" id="filter-loc">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-base">location_on</span>
+<input class="w-full pl-9 pr-3 py-2 bg-background-subtle border border-border-light rounded-lg text-body-md focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none" placeholder="Search city..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Budget Range -->
+<div class="mb-6">
+<button class="flex items-center justify-between w-full mb-3 text-primary font-semibold">
+<span class="font-label-md uppercase tracking-wider">Budget Range</span>
+</button>
+<div class="px-2">
+<input class="w-full h-1.5 bg-border-light rounded-lg appearance-none cursor-pointer accent-secondary" max="10000000" min="100000" step="50000" type="range"/>
+<div class="flex justify-between mt-3 text-text-secondary font-label-md">
+<span>$100k</span>
+<span>$10M+</span>
+</div>
+</div>
+</div>
+<!-- Rating -->
+<div>
+<button class="flex items-center justify-between w-full mb-3 text-primary font-semibold">
+<span class="font-label-md uppercase tracking-wider">Rating</span>
+</button>
+<div class="space-y-2">
+<button class="flex items-center gap-2 w-full hover:bg-surface-container-low p-1 rounded transition-colors">
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<span class="font-body-md text-text-secondary">& Up</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Results Main Area -->
+<div class="flex-1 space-y-gutter">
+<!-- Sorting & Layout Controls -->
+<div class="flex items-center justify-between">
+<span class="text-text-secondary font-body-md">Showing 1-12 of 124 items</span>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="font-label-md">Sort by:</span>
+<select class="bg-transparent border-none text-primary font-semibold focus:ring-0 cursor-pointer">
+<option>Relevance</option>
+<option>Newest First</option>
+<option>Budget (High to Low)</option>
+<option>Rating</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Mixed Results Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Project Card (Premium) -->
+<div class="group bg-white rounded-xl overflow-hidden bonyan-card-shadow border border-border-light border-t-2 border-t-secondary transition-all hover:-translate-y-1">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An expansive aerial view of a futuristic commercial tower construction site during sunset. The structure features sleek glass and steel with geometric facade patterns. Warm golden lighting reflects off the glass surfaces, emphasizing a high-end architectural vision for a corporate hub in a modern metropolis." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNIf__8na-9-ExP_qJ8WxH3DSCxx8O8nweSC8Ad9qXullaD4G0ywk5cI1vW56owQokAv5bwGg4DAqr4oJgbwwNtfbjyMy8G2FSAlJemvo49HYLay8xC3Md5juAoprmxO-B_vQbktrOSWf3A3bOHJJ3XAO2Jbj6Vx13rzkj0L5rZKR1cpIHd6REa3NxXEx-zG3RoNonfP3cjYCAMkqE66Oy66bIJpNOydZvKlvh6mMEjBLOOuTSYr1GnQADEc0Uj7cRKDVAQkYv3CoC"/>
+<div class="absolute top-4 right-4 bg-secondary/90 backdrop-blur-md text-white px-3 py-1 rounded-full font-label-md">
+                                    Premium Project
+                                </div>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors">Skyline Commercial Tower</h4>
+<div class="flex items-center gap-1.5 px-2 py-0.5 bg-status-success/10 text-status-success rounded border border-status-success/20 font-label-md">
+<span class="w-1.5 h-1.5 bg-status-success rounded-full"></span>
+                                        Planning
+                                    </div>
+</div>
+<p class="text-text-secondary font-body-md mb-4 line-clamp-2">A 45-story sustainable office complex featuring vertical gardens and smart building systems.</p>
+<div class="flex items-center justify-between pt-4 border-t border-border-light">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded border border-border-light" data-alt="A minimalist logo for a high-end architectural firm, featuring abstract geometric lines and professional typography in charcoal gray and gold accents on a white square background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnlNXAFr_MYh4WoAZx90ETEFVNOUEQcp2WzUHQM4g3-Tc8oOvKUrikvAZBX5g6B_cK-Gq0YTUxdPKZR30hbjGtDgv1QP_CcLARleEQ2qZV6uUIUbJ4-ClX6lMvnfMFkqaGE3hIwarOTcm2f4NSoDs5Bco6cflkNQww8gyn_p2F2YBB0rTt4SgLuXBwp8n4KIV5oQFg3QD1cOjBYqoTO1ASaBHjzIjAq1c76EC8cgERWIzP9Ys7h12BJgNZH9lkXmwostJrrCddCMml"/>
+<span class="font-label-md text-text-primary">Apex Architects Ltd.</span>
+</div>
+<span class="font-label-md text-primary font-bold">$12.5M est.</span>
+</div>
+</div>
+</div>
+<!-- Office Card -->
+<div class="group bg-white rounded-xl p-6 bonyan-card-shadow border border-border-light transition-all hover:border-secondary/30">
+<div class="flex gap-4 mb-6">
+<div class="w-16 h-16 rounded-lg bg-surface-container flex items-center justify-center shrink-0 border border-border-light">
+<img class="w-10 h-10 object-contain" data-alt="Logo of a structural engineering firm featuring a bold monogram 'V' inside a hexagonal frame, styled with metallic blue and silver finishes, evoking stability and modern engineering precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVOXweioCjbs1KhWCwxMtQ2UomF1XrosKvztX9oJ4_u1ze-_5hUE-Yqtpw1SnSZsciuFaHIMFmiJvlQ_By-tO4zJp9nOaHduDlRuOypXQodw_Pq_uzsGFiK_B_Yd5Ot_J6uI411Hvd439LummAx8stXvSn4T4gCoJCwnrFryH73TcOe6H2rLt65Hr8mvITm0rpxxGs_cx6Iu8UUS6y3ACROqL5aUDhHA3-zUW7ad3Euod9RR0XOVKJ6KifI1UZY5ubtGIgZvACt0Bk"/>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Vanguard Structural Engineers</h4>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-text-secondary font-label-md">(48 reviews)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 bg-surface-container-low text-primary border border-border-light rounded font-label-md">High-Rise</span>
+<span class="px-2 py-1 bg-surface-container-low text-primary border border-border-light rounded font-label-md">Steel Frame</span>
+<span class="px-2 py-1 bg-surface-container-low text-primary border border-border-light rounded font-label-md">Sustainable</span>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-border-light">
+<span class="text-text-secondary font-body-md"><span class="font-bold text-primary">12</span> active projects</span>
+<button class="text-secondary font-semibold font-label-md flex items-center gap-1 hover:gap-2 transition-all">
+                                    View Profile <span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Engineer Card -->
+<div class="group bg-white rounded-xl p-6 bonyan-card-shadow border border-border-light transition-all hover:border-secondary/30">
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img class="w-14 h-14 rounded-full object-cover" data-alt="A portrait of a senior female structural engineer in her late 40s, wearing professional attire and a safety helmet resting on the desk. Background is a blurred architectural blueprint office. Cinematic soft lighting, confident and authoritative presence, modern professional style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvgtXpJx7p5twcKac8VUb15HkEFDCWPE46mMgDZJt1-0BOjS3sFP9Jh6ogGolCQpJob3H5DfMUVtTN8phoQOwhBhRKF2UZXBJ4kVX7QllELqjA76vkJfdh7ohc30xBsmIdKi8c31alLPTFNHKvBuYA_upMtJSXgfp-FK-M0O8YlKI_gYmiADMOerc8Ovnlj7eqruhMplY58Cv1SMboV27YwgKrZmVx6b6Ex_9r8ftXsgIP43roeKdas0-UHgkwLjzeArP-u66mLkYg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-status-success border-2 border-white rounded-full"></span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Sarah J. Miller</h4>
+<span class="px-1.5 py-0.5 bg-secondary-container/20 text-on-secondary-container rounded text-[10px] font-bold border border-secondary-container/40">PE, PhD</span>
+</div>
+<p class="text-text-secondary font-body-md">Senior Structural Specialist</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-border-light mb-6">
+<div class="flex justify-between text-body-md mb-2">
+<span class="text-text-secondary">Availability</span>
+<span class="text-status-success font-semibold">Available Now</span>
+</div>
+<div class="w-full bg-border-light h-1 rounded-full">
+<div class="bg-status-success w-full h-full rounded-full"></div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container transition-colors">Request Consult</button>
+<button class="px-3 py-2 border border-border-light rounded-lg text-primary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-base">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group bg-white rounded-xl overflow-hidden bonyan-card-shadow border border-border-light transition-all hover:-translate-y-1">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A photo of a modern commercial district at twilight with a focus on a glass-clad mixed-use building. The architectural style is minimalist with clean lines and internal warm lighting. Reflective surfaces show the urban environment, captured in a sleek, corporate professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr-4oa9ePXEZoFp5sCFu9E-Fp0vHn5HjglaA7Z3POHRYQh1hWQrAC2kdAe5Bs7PWiHkpmEnnuruF6cM-7mh8rLkIxI8a5oYf3bMJcRwIfmCfROTNS5GdFfFv6EGRy8DonEIaLwtIupmhYKLb1Sgco2gdoV4yNv2IC2DN-6Itwr8Bffhaky-BVOii7oNs8OIf9NtqNQsC1L4iYijMm-u6tALMCZ1o6cIIJkYCD3CEWMMCiEgJ7QxpQYQYZ-oRacASqStaECUVj0ZAzv"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors">Meridian Business Center</h4>
+<div class="flex items-center gap-1.5 px-2 py-0.5 bg-status-warning/10 text-status-warning rounded border border-status-warning/20 font-label-md">
+<span class="w-1.5 h-1.5 bg-status-warning rounded-full"></span>
+                                        Bidding
+                                    </div>
+</div>
+<p class="text-text-secondary font-body-md mb-4 line-clamp-2">A LEED-certified three-tower complex designed for tech-focused corporate tenants.</p>
+<div class="flex items-center justify-between pt-4 border-t border-border-light">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center">
+<span class="text-[10px] text-white font-bold">M</span>
+</div>
+<span class="font-label-md text-text-primary">Matrix Engineering</span>
+</div>
+<span class="font-label-md text-primary font-bold">$8.2M est.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-center gap-2 py-8">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light text-text-secondary hover:bg-white transition-all disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold shadow-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light text-primary hover:bg-white transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light text-primary hover:bg-white transition-all">3</button>
+<span class="text-text-secondary px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light text-primary hover:bg-white transition-all">11</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light text-primary hover:bg-white transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-border-light ml-0 md:ml-0 relative z-40">
+<div class="flex items-center gap-6 mb-4 md:mb-0">
+<span class="font-headline-sm text-headline-sm text-primary">Bonyan</span>
+<p class="text-text-secondary font-body-md">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-text-secondary font-label-md hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="text-text-secondary font-label-md hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="text-text-secondary font-label-md hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="text-text-secondary font-label-md hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+</footer>
+<script>
+        function toggleFilter(id) {
+            const el = document.getElementById('filter-' + id);
+            const icon = el.previousElementSibling.querySelector('.material-symbols-outlined');
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                el.classList.add('hidden');
+                icon.style.transform = 'rotate(-90deg)';
+            }
+        }
+
+        // Floating Action Button logic for Dashboard-like feel
+        const fab = document.createElement('button');
+        fab.className = "fixed bottom-8 right-8 w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-50 group";
+        fab.innerHTML = '<span class="material-symbols-outlined text-2xl" style="font-variation-settings: \'FILL\' 1;">add</span><span class="absolute right-full mr-4 bg-primary text-white px-3 py-1.5 rounded-lg text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Start New Request</span>';
+        document.body.appendChild(fab);
+    </script>
+</body></html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security Settings | Bonyan Engineering SaaS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#cfe5ff",
+                        "surface-bright": "#f7f9ff",
+                        "surface-container": "#e3efff",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9ff",
+                        "status-warning": "#B47818",
+                        "surface-tint": "#4e5f78",
+                        "secondary-container": "#ffd577",
+                        "tertiary": "#130800",
+                        "on-primary-fixed-variant": "#364860",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "outline-variant": "#c4c6cd",
+                        "inverse-surface": "#1d3246",
+                        "background-subtle": "#F7F8FA",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary": "#ffffff",
+                        "border-light": "#E1E4E8",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "surface-container-low": "#edf4ff",
+                        "secondary-fixed-dim": "#eac166",
+                        "secondary": "#785a00",
+                        "on-primary-container": "#788aa4",
+                        "surface-white": "#FFFFFF",
+                        "on-secondary-container": "#795a01",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#000b1b",
+                        "on-background": "#051d30",
+                        "on-surface": "#051d30",
+                        "background": "#f7f9ff",
+                        "surface-container-high": "#d9eaff",
+                        "on-primary-fixed": "#081c32",
+                        "inverse-primary": "#b5c8e5",
+                        "tertiary-fixed": "#ffddb6",
+                        "on-error-container": "#93000a",
+                        "outline": "#74777d",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#e8f1ff",
+                        "tertiary-container": "#311d01",
+                        "primary-fixed": "#d3e4ff",
+                        "text-secondary": "#5E738A",
+                        "text-primary": "#2F343D",
+                        "on-surface-variant": "#44474d",
+                        "status-success": "#2D8A39",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#cfe5ff",
+                        "secondary-fixed": "#ffdf9c",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#a3835b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#c6dcf7",
+                        "primary-container": "#0f2238",
+                        "brand-gold": "#C8A24A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max-width": "1440px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F8FA; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .premium-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .premium-card:hover { transform: translateY(-2px); box-shadow: 0px 12px 32px rgba(15, 34, 56, 0.08); }
+        .gold-border-top { border-top: 2px solid #C8A24A; }
+    </style>
+</head>
+<body class="bg-background-subtle">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary text-on-primary shadow-md">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-[24px] font-bold text-on-primary">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-primary-container scale-75">search</span>
+<input class="bg-primary-container border-none rounded-lg pl-10 pr-4 py-1.5 text-body-md w-64 focus:ring-1 focus:ring-secondary-fixed text-on-primary" placeholder="Search project..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-primary-container hover:text-on-primary transition-colors">mail</button>
+<button class="material-symbols-outlined text-on-primary-container hover:text-on-primary transition-colors">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional corporate headshot of a senior structural engineer in a high-end office environment, with soft cinematic lighting and a blurred background of architectural blueprints. The aesthetic is clean and modern, following the Bonyan brand's professional and authoritative tone with deep blue and white accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFZ6NSh7wm41t-MdVgw52I2toO77rcWr9YmUEE2Xyw27xpVBhk-MPiORlwl67bEir2i4n-DVPq5Ns-2kBnwD-LNZXuu5RyqtZ1jkzv5gphirydmundlvWk8OTXPBJvgjZh_Na_cUrKSPJ85_VgV0gxgy2qJGwzgo37gB9c6vDIlITXFKylzPqzLp6_Bi55MK5iTZ5GLE-qfzu1JxGdREVUgZWK9sheH6Eu2s4zxGZTIjiOjKKuLWOMPQZEwXPFbmXgqYUtxJbx0L2H"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-16 h-full w-[260px] flex flex-col py-gutter border-r border-border-light bg-surface hidden md:flex">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="font-label-md text-label-md text-text-secondary opacity-70">Engineering Portal</p>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md text-label-md">My Projects</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">Create Request</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[260px] pt-24 pb-12 px-margin-desktop min-h-screen">
+<div class="max-w-[1000px] mx-auto space-y-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-label-md mb-6">
+<a class="text-text-secondary hover:text-primary" href="#">Platform</a>
+<span class="text-text-secondary">/</span>
+<span class="text-primary font-bold">Security Settings</span>
+</nav>
+<header>
+<h1 class="font-headline-lg text-headline-lg text-primary">Security &amp; Access</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Manage your account security credentials and monitor active sessions across your engineering workspace.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Primary Security Forms -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Password Change Section -->
+<section class="bg-surface-white rounded-xl shadow-[0px_4px_12px_rgba(15,34,56,0.05)] border border-border-light p-gutter premium-card">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-brand-gold">lock</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Password Change</h3>
+</div>
+<form class="space-y-4">
+<div class="grid grid-cols-1 gap-4">
+<div>
+<label class="font-label-md text-label-md text-text-secondary block mb-1.5">Current Password</label>
+<input class="w-full h-11 px-4 border border-border-light rounded-lg focus:ring-2 focus:ring-secondary-fixed/30 focus:border-brand-gold outline-none text-body-md transition-all" type="password"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="font-label-md text-label-md text-text-secondary block mb-1.5">New Password</label>
+<input class="w-full h-11 px-4 border border-border-light rounded-lg focus:ring-2 focus:ring-secondary-fixed/30 focus:border-brand-gold outline-none text-body-md transition-all" type="password"/>
+</div>
+<div>
+<label class="font-label-md text-label-md text-text-secondary block mb-1.5">Confirm New Password</label>
+<input class="w-full h-11 px-4 border border-border-light rounded-lg focus:ring-2 focus:ring-secondary-fixed/30 focus:border-brand-gold outline-none text-body-md transition-all" type="password"/>
+</div>
+</div>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-primary-container transition-all shadow-sm" type="submit">Update Password</button>
+</div>
+</form>
+</section>
+<!-- Login Activity Table -->
+<section class="bg-surface-white rounded-xl shadow-[0px_4px_12px_rgba(15,34,56,0.05)] border border-border-light overflow-hidden premium-card">
+<div class="p-gutter border-b border-border-light flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-brand-gold">history</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Login Activity</h3>
+</div>
+<button class="text-label-md text-secondary hover:underline">See all activity</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-bright border-b border-border-light">
+<th class="px-gutter py-3 font-label-md text-label-md text-text-secondary">DEVICE</th>
+<th class="px-gutter py-3 font-label-md text-label-md text-text-secondary">LOCATION</th>
+<th class="px-gutter py-3 font-label-md text-label-md text-text-secondary">TIME</th>
+<th class="px-gutter py-3 font-label-md text-label-md text-text-secondary text-right">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light">
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary">laptop_mac</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">MacBook Pro 16"</p>
+<p class="text-[11px] text-text-secondary">Chrome on macOS Ventura</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4 font-body-md text-body-md text-text-secondary">Dubai, UAE</td>
+<td class="px-gutter py-4 font-body-md text-body-md text-text-secondary">2 mins ago</td>
+<td class="px-gutter py-4 text-right">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-[#2D8A391A] text-status-success font-label-md text-[10px] uppercase">Active Now</span>
+</td>
+</tr>
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary">smartphone</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">iPhone 15 Pro</p>
+<p class="text-[11px] text-text-secondary">Bonyan App (iOS)</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4 font-body-md text-body-md text-text-secondary">Abu Dhabi, UAE</td>
+<td class="px-gutter py-4 font-body-md text-body-md text-text-secondary">6 hours ago</td>
+<td class="px-gutter py-4 text-right">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-container-highest text-text-secondary font-label-md text-[10px] uppercase">Expired</span>
+</td>
+</tr>
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-gutter py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary">desktop_windows</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">Windows Workstation</p>
+<p class="text-[11px] text-text-secondary">Edge on Windows 11</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-4 font-body-md text-body-md text-text-secondary">London, UK</td>
+<td class="px-gutter py-4 font-body-md text-body-md text-text-secondary">Oct 24, 14:22</td>
+<td class="px-gutter py-4 text-right">
+<button class="text-error font-label-md text-[11px] hover:underline">Revoke</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column: Premium Toggles & Details -->
+<div class="space-y-8">
+<!-- 2FA Premium Toggle Card -->
+<section class="bg-surface-white rounded-xl shadow-[0px_4px_12px_rgba(15,34,56,0.05)] border border-border-light p-6 premium-card gold-border-top overflow-hidden relative">
+<!-- Premium Gold Backdrop Effect -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/10 blur-3xl -z-0"></div>
+<div class="relative z-10">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 bg-secondary-container/20 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-brand-gold" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-[10px] uppercase">Premium Feature</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Two-Factor Auth</h3>
+<p class="font-body-md text-body-md text-text-secondary mb-6 leading-relaxed">Secure your engineering data with an extra layer of protection using your mobile authenticator app.</p>
+<div class="flex items-center justify-between p-4 bg-surface-container-low border border-secondary-container/50 rounded-xl">
+<span class="font-label-md text-label-md text-primary">Enable 2FA Protection</span>
+<!-- Custom Styled Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-gold"></div>
+</label>
+</div>
+<ul class="mt-6 space-y-3">
+<li class="flex gap-3 text-body-md text-text-secondary items-start">
+<span class="material-symbols-outlined text-status-success scale-75">check_circle</span>
+<span>Authenticator app support</span>
+</li>
+<li class="flex gap-3 text-body-md text-text-secondary items-start">
+<span class="material-symbols-outlined text-status-success scale-75">check_circle</span>
+<span>Backup recovery codes</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Security Score Widget -->
+<section class="bg-primary text-on-primary rounded-xl p-6 shadow-md relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">security</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-primary-container uppercase tracking-widest mb-4">Security Strength</h4>
+<div class="flex items-end gap-2 mb-2">
+<span class="font-display-lg text-[40px] font-bold">84%</span>
+<span class="font-body-md text-body-md text-secondary-fixed mb-2">Strong</span>
+</div>
+<div class="w-full bg-primary-container h-2 rounded-full mb-6">
+<div class="bg-brand-gold h-full rounded-full" style="width: 84%"></div>
+</div>
+<button class="w-full border border-on-primary-container text-on-primary-container font-label-md text-label-md py-2.5 rounded-lg hover:bg-on-primary hover:text-primary transition-all">Complete Audit</button>
+</section>
+</div>
+</div>
+<!-- Danger Zone Section -->
+<section class="mt-12 pt-8 border-t border-border-light">
+<div class="bg-[#FFF5F5] border border-error/20 rounded-xl p-gutter flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-error">Deactivate Account</h3>
+<p class="font-body-md text-body-md text-text-secondary">This action will immediately disable access to all project workspaces and shared documents. This is irreversible.</p>
+</div>
+<button class="px-6 py-3 border border-error text-error hover:bg-error hover:text-on-error font-label-md text-label-md rounded-lg transition-all">Deactivate Account</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-border-light gap-6">
+<div class="flex flex-col gap-2">
+<span class="font-headline-sm text-headline-sm text-primary">Bonyan</span>
+<p class="font-body-md text-body-md text-text-secondary">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<nav class="flex gap-8">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Platform</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Credentials</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Terms</a>
+</nav>
+</footer>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-surface border-t border-border-light flex justify-around items-center px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-md">Overview</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined">architecture</span>
+<span class="text-[10px] font-label-md">Projects</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-[10px] font-label-md font-bold">Settings</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-secondary">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[10px] font-label-md">Files</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for form focus states
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

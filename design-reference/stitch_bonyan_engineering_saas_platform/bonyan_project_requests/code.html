@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Requests | Bonyan AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#768ba3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#795a01",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-container": "#edeef0",
+                    "surface-bright": "#f8f9fb",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-low": "#f2f4f6",
+                    "primary": "#000b1b",
+                    "tertiary-container": "#0c2337",
+                    "on-surface": "#191c1e",
+                    "on-surface-variant": "#44474d",
+                    "on-primary-fixed": "#081c32",
+                    "on-primary-fixed-variant": "#364860",
+                    "secondary-fixed-dim": "#eac166",
+                    "inverse-primary": "#b5c8e5",
+                    "secondary": "#785a00",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#ffd577",
+                    "outline": "#74777d",
+                    "on-tertiary-fixed-variant": "#34495e",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#4e5f78",
+                    "on-primary-container": "#788aa4",
+                    "secondary-fixed": "#ffdf9c",
+                    "surface-dim": "#d9dadc",
+                    "inverse-surface": "#2e3132",
+                    "outline-variant": "#c4c6cd",
+                    "on-background": "#191c1e",
+                    "tertiary": "#000c19",
+                    "tertiary-fixed": "#cfe5ff",
+                    "primary-container": "#0f2238",
+                    "on-tertiary-fixed": "#051d30",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed-dim": "#b3c9e2",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e1e2e4",
+                    "surface-container-high": "#e7e8ea",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-collapsed": "72px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "sidebar-width": "260px",
+                    "container-max": "1440px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sidebar-item-active {
+            border-left: 4px solid #ffd577;
+            background: rgba(255, 213, 119, 0.05);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e1e2e4; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c4c6cd; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Side Navigation Bar -->
+<nav class="bg-primary-container dark:bg-primary-container font-label-md text-label-md docked fixed left-0 top-0 h-screen w-sidebar-width flex flex-col h-full py-lg shadow-sm z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-container dark:text-primary-fixed">Bonyan AI</h1>
+<p class="text-[10px] tracking-[0.2em] uppercase opacity-60 text-on-primary-container">Architectural Intelligence</p>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1 px-sm">
+<!-- Navigation Items derived from JSON -->
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="business">business</span>
+<span>Office Profile</span>
+</a>
+<!-- Active State: Project Requests -->
+<a class="flex items-center px-md py-sm space-x-md text-secondary-container dark:text-secondary-fixed border-l-4 border-secondary-container font-bold bg-primary/20 transition-colors rounded-r-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_late">assignment_late</span>
+<span>Project Requests</span>
+</a>
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="engineering">engineering</span>
+<span>Engineers</span>
+</a>
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>Projects</span>
+</a>
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Clients</span>
+</a>
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Calendar</span>
+</a>
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span>Messages</span>
+</a>
+<a class="flex items-center px-md py-sm space-x-md text-on-primary-container dark:text-on-primary-fixed-variant opacity-80 hover:bg-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+</div>
+<div class="mt-auto px-lg pt-md border-t border-on-primary-container/10">
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-md rounded-xl shadow-lg flex items-center justify-center gap-sm hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Quick Create
+            </button>
+</div>
+</nav>
+<!-- Main Content Shell -->
+<div class="ml-sidebar-width min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface dark:bg-surface-dim font-label-md text-label-md docked full-width top-0 sticky border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-lg py-md max-w-container-max z-40">
+<div class="flex items-center gap-xl w-1/2">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-xl pr-md py-sm text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search inquiries, clients, or locations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-md text-on-surface-variant">
+<button class="p-xs hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-xs hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-sm group cursor-pointer">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-on-surface leading-tight">Sarah Al-Mansour</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Project Director</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-outline-variant group-hover:border-secondary transition-colors" data-alt="A professional headshot of a Middle Eastern female project director in a modern minimalist office, high-end photography, soft corporate lighting, professional and authoritative mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXAF4kZ2jsP4swyb_3C750c3H9qlCoaHeKQ_Q8-KpD4i1aI8YbdRbpqkP1Y7RvslN8zaHtHorzqAxaQkoS7CGU39Y-mqEJT6WjtmclpRjymNC3DWsKxAgbgmuvorAA_rN1c1vFtT-ri1hlFTwPoA5ec0CyCPdj_LVcKfgEO81tSkEFaq0IbdQPCkQJt8C1UOFhH6ykUKsqXA6FP_mvZRI3Qxzd1lspMImTM1F7rn75fi2BHxwhC6EvXHTkYy2CHgGwtW8s3lwpO7dV"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-lg max-w-container-max w-full mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Project Requests</h2>
+<p class="text-body-md text-on-surface-variant mt-xs">Manage and review incoming architectural and engineering inquiries.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-sm px-md py-sm border border-outline-variant rounded-lg text-label-md font-bold hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-sm px-md py-sm border border-outline-variant rounded-lg text-label-md font-bold hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Export List
+                    </button>
+</div>
+</div>
+<!-- Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-2xl">
+<div class="bg-primary-container p-lg rounded-xl shadow-sm border border-outline-variant/10 text-on-primary flex flex-col justify-between group hover:shadow-md transition-all">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="inbox">inbox</span>
+<span class="text-label-sm px-sm py-base bg-secondary/20 text-secondary-fixed rounded-full">+12%</span>
+</div>
+<div class="mt-xl">
+<p class="text-on-primary-container opacity-70 font-label-md">New Requests</p>
+<p class="text-display-lg font-display-lg leading-none mt-xs">24</p>
+</div>
+</div>
+<div class="bg-surface p-lg rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between hover:border-secondary transition-colors">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" data-icon="visibility">visibility</span>
+<span class="text-label-sm px-sm py-base bg-surface-container-highest text-on-surface-variant rounded-full">Weekly</span>
+</div>
+<div class="mt-xl">
+<p class="text-on-surface-variant font-label-md">In Review</p>
+<p class="text-headline-lg font-headline-lg text-primary leading-none mt-xs">15</p>
+</div>
+</div>
+<div class="bg-surface p-lg rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between hover:border-secondary transition-colors">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+<span class="text-label-sm px-sm py-base bg-surface-container-highest text-on-surface-variant rounded-full">Verified</span>
+</div>
+<div class="mt-xl">
+<p class="text-on-surface-variant font-label-md">Shortlisted</p>
+<p class="text-headline-lg font-headline-lg text-primary leading-none mt-xs">08</p>
+</div>
+</div>
+<div class="bg-surface p-lg rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between relative overflow-hidden group">
+
+<div class="flex justify-between items-start relative">
+<span class="material-symbols-outlined text-error" data-icon="priority_high">priority_high</span>
+</div>
+<div class="mt-xl relative">
+<p class="text-on-surface-variant font-label-md">Urgent Action</p>
+<p class="text-headline-lg font-headline-lg text-error leading-none mt-xs">03</p>
+</div>
+</div>
+</div>
+<!-- Request Table Section -->
+<div class="bg-surface rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Incoming Inquiries</h3>
+<div class="flex gap-md">
+<button class="text-label-md text-secondary font-bold flex items-center gap-xs">
+                            Recent First <span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/50">
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Project &amp; Client</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Metadata</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Budget Range</th>
+<th class="px-lg py-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined" data-icon="apartment">apartment</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Luxury Residential Tower</p>
+<p class="text-body-md text-on-surface-variant">Al-Amal Developers</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-base rounded-full bg-error/10 text-error text-label-sm font-bold uppercase tracking-tighter">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-2 animate-pulse"></span>
+                                        Urgent
+                                    </span>
+</td>
+<td class="px-lg py-lg">
+<div class="text-body-md">
+<div class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                                            Riyadh, KSA
+                                        </div>
+<div class="text-on-surface-variant text-[12px] mt-xs">Structural, HVAC, Interior</div>
+</div>
+</td>
+<td class="px-lg py-lg">
+<p class="font-bold text-on-surface">$2.5M - $4.0M</p>
+<p class="text-label-sm text-on-surface-variant">Estimated Fee</p>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-sm">
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Decline">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg text-label-md font-bold hover:bg-primary-container transition-all active:scale-95 shadow-sm">
+                                            Review
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group bg-surface-container-lowest">
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Logistics Hub Extension</p>
+<p class="text-body-md text-on-surface-variant">Global Port Services</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-base rounded-full bg-secondary/10 text-secondary text-label-sm font-bold uppercase tracking-tighter">
+                                        New
+                                    </span>
+</td>
+<td class="px-lg py-lg">
+<div class="text-body-md">
+<div class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                                            Jeddah, KSA
+                                        </div>
+<div class="text-on-surface-variant text-[12px] mt-xs">Industrial Engineering</div>
+</div>
+</td>
+<td class="px-lg py-lg">
+<p class="font-bold text-on-surface">$800k - $1.2M</p>
+<p class="text-label-sm text-on-surface-variant">Design Only</p>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-sm">
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Decline">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg text-label-md font-bold hover:bg-primary-container transition-all active:scale-95 shadow-sm">
+                                            Review
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Modernist Museum</p>
+<p class="text-body-md text-on-surface-variant">Ministry of Culture</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-base rounded-full bg-outline-variant/20 text-on-surface-variant text-label-sm font-bold uppercase tracking-tighter">
+                                        Expiring
+                                    </span>
+</td>
+<td class="px-lg py-lg">
+<div class="text-body-md">
+<div class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                                            NEOM, KSA
+                                        </div>
+<div class="text-on-surface-variant text-[12px] mt-xs">Eco-friendly Design</div>
+</div>
+</td>
+<td class="px-lg py-lg">
+<p class="font-bold text-on-surface">$12M - $18M</p>
+<p class="text-label-sm text-on-surface-variant">Full Tender</p>
+</td>
+<td class="px-lg py-lg text-right">
+<div class="flex justify-end gap-sm">
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Decline">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg text-label-md font-bold hover:bg-primary-container transition-all active:scale-95 shadow-sm">
+                                            Review
+                                        </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-md border-t border-outline-variant flex justify-between items-center bg-surface-container-low">
+<p class="text-label-sm text-on-surface-variant">Showing 1-3 of 24 requests</p>
+<div class="flex gap-xs">
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-xs border border-outline-variant rounded bg-primary text-on-primary">1</button>
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container-high transition-colors">2</button>
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container-high transition-colors">3</button>
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Information / Recently Viewed Side Panel Suggestion -->
+<div class="mt-2xl grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<div class="lg:col-span-2 bg-surface p-lg rounded-xl border border-outline-variant">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-md">Regional Demand Heatmap</h4>
+<div class="h-64 bg-surface-container-low rounded-lg relative flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-50" data-location="Saudi Arabia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBOY_b0aJ9U1iHXMmXBTl9K32aPsQkuB2lxG1t86H7cTNU6EUZ_olvvFCT__psJOk2quth6WHGNY0YN4YEqnTChyvVeA3jvkrt7OIbVbEd5H4XfMePvaQPi-MfRh2pQrVZkwqUtvKQRodgu-Z5x7uw0MzEcPJKTMR4j9CqYvmHmsK6YWh74yUdMJLzT4tGyOE4ftf_3DIiw9VSDREVjP3kP7T-X8ejZpqqtCbd4fQcz0hAUz2VdgcO50Tr0uH_xFritMyOJhT7HpC6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-lg text-center">
+<span class="material-symbols-outlined text-secondary text-display-lg" data-icon="map">map</span>
+<p class="text-body-md text-on-surface-variant mt-md max-w-sm">Visualization of inquiry density. High volume detected in Riyadh Central and Western Province.</p>
+</div>
+</div>
+</div>
+<div class="bg-tertiary-container p-lg rounded-xl border border-outline-variant/10 text-on-tertiary">
+<h4 class="font-headline-sm text-headline-sm text-tertiary-fixed mb-md">Specialization Focus</h4>
+<div class="space-y-md">
+<div class="flex justify-between items-center">
+<span class="text-body-md opacity-80">Sustainable Architecture</span>
+<span class="text-label-md font-bold text-secondary-fixed">45%</span>
+</div>
+<div class="w-full bg-primary/30 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed h-full w-[45%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-md opacity-80">Industrial Systems</span>
+<span class="text-label-md font-bold text-secondary-fixed">30%</span>
+</div>
+<div class="w-full bg-primary/30 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed h-full w-[30%]"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-md opacity-80">Urban Planning</span>
+<span class="text-label-md font-bold text-secondary-fixed">25%</span>
+</div>
+<div class="w-full bg-primary/30 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed h-full w-[25%]"></div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-on-tertiary-container/30">
+<p class="text-label-sm italic opacity-60">Insight: Demand for LEED-certified designs has increased by 15% this quarter.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-background dark:bg-background font-label-sm text-label-sm full-width py-lg px-xl border-t border-outline-variant flex flex-row justify-between items-center ml-sidebar-width w-full">
+<div class="flex items-center gap-lg">
+<p class="font-bold text-primary">Bonyan AI</p>
+<p class="text-on-surface-variant">© 2024 Bonyan Architectural Intelligence. All rights reserved.</p>
+</div>
+<div class="flex gap-xl text-on-surface-variant">
+<a class="hover:text-primary dark:hover:text-primary-fixed underline transition-opacity duration-200" href="#">Terms of Service</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed underline transition-opacity duration-200" href="#">Privacy Policy</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed underline transition-opacity duration-200" href="#">Contact Support</a>
+</div>
+</footer>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple search highlight simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        });
+
+        // Button hover animation enhancement
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.98)');
+            btn.addEventListener('mouseup', () => btn.style.transform = 'scale(1)');
+            btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>

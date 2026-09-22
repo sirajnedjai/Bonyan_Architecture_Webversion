@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Identity Verification | Bonyan Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#ffdf9c",
+                        "on-primary-fixed-variant": "#364860",
+                        "status-success": "#2D8A39",
+                        "surface-variant": "#cfe5ff",
+                        "inverse-primary": "#b5c8e5",
+                        "background": "#f7f9ff",
+                        "primary": "#000b1b",
+                        "on-surface-variant": "#44474d",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "inverse-on-surface": "#e8f1ff",
+                        "border-light": "#E1E4E8",
+                        "surface-dim": "#c6dcf7",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#788aa4",
+                        "surface-container": "#e3efff",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "surface": "#f7f9ff",
+                        "primary-fixed": "#d3e4ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#eac166",
+                        "secondary": "#785a00",
+                        "outline-variant": "#c4c6cd",
+                        "surface-white": "#FFFFFF",
+                        "outline": "#74777d",
+                        "on-surface": "#051d30",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#051d30",
+                        "surface-bright": "#f7f9ff",
+                        "tertiary-fixed": "#ffddb6",
+                        "secondary-container": "#ffd577",
+                        "on-secondary-container": "#795a01",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#130800",
+                        "surface-tint": "#4e5f78",
+                        "text-secondary": "#5E738A",
+                        "primary-container": "#0f2238",
+                        "on-error-container": "#93000a",
+                        "text-primary": "#2F343D",
+                        "on-primary-fixed": "#081c32",
+                        "background-subtle": "#F7F8FA",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#311d01",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "surface-container-highest": "#cfe5ff",
+                        "on-tertiary-container": "#a3835b",
+                        "status-warning": "#B47818",
+                        "surface-container-high": "#d9eaff",
+                        "inverse-surface": "#1d3246",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#251a00",
+                        "surface-container-low": "#edf4ff",
+                        "brand-gold": "#C8A24A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "container-max-width": "1440px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active {
+            @apply border-brand-gold text-brand-gold;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 228, 232, 0.5);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(200, 162, 74, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary dark:bg-primary shadow-md">
+<div class="flex items-center gap-gutter">
+<span class="font-display-lg text-headline-md font-bold text-on-primary">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-primary p-2 hover:bg-white/10 rounded-full transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="text-on-primary p-2 hover:bg-white/10 rounded-full transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden border border-white/20">
+<img class="w-full h-full object-cover" data-alt="A professional close-up headshot of a senior project engineer in a modern office setting. The lighting is soft and cinematic, with a blurred architectural blueprint in the background. The aesthetic is clean, professional, and corporate, emphasizing trust and expertise in the AEC industry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh1ZFuPitjY7j5lZki0ZUjMRyn3zOk_0iy07580-7doSa6VN-nA-4qouau9QIVHN7aTjfEgoXdyn9TzRkA-BfjB54zzB3HQdxyf8rgT9DDzM0NEKqHZMd4QmiVeIhObMXhDwONOQOy_BxggqtxIeqQ3cdHBtPKtTj38lLOhdarc6l4i0KQpv5XHpof807-DdM3pcP0Fic34jDOKWAqN2KxD_Sd-e4UE9Nlex2Sad-nkSVS3L-hqDtd1P-1rOLQ4pHv5kApPGeMe_Ez"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-24 pb-12 px-margin-mobile md:px-margin-desktop max-w-[1200px] mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-12 text-center md:text-left">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Verification Portal</h1>
+<p class="font-body-lg text-body-lg text-text-secondary">Complete your profile to unlock full platform access and project management tools.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Sidebar Progress (Desktop) / Stepper -->
+<aside class="lg:col-span-3 space-y-6">
+<div class="bg-surface-white rounded-xl p-6 shadow-[0px_4px_12px_rgba(15,34,56,0.05)] border border-border-light relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-brand-gold"></div>
+<div class="space-y-8 relative">
+<!-- Step 1 -->
+<div class="flex items-center gap-4 group">
+<div class="w-8 h-8 rounded-full flex items-center justify-center bg-primary text-on-primary font-bold text-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div>
+<p class="font-label-md text-label-md uppercase tracking-wider text-primary">Step 1</p>
+<p class="font-headline-sm text-sm font-semibold text-primary">Identity</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-brand-gold text-brand-gold font-bold text-sm">
+                                2
+                            </div>
+<div>
+<p class="font-label-md text-label-md uppercase tracking-wider text-brand-gold">Step 2</p>
+<p class="font-headline-sm text-sm font-semibold text-primary">Documents</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-center gap-4 opacity-50">
+<div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-outline text-outline font-bold text-sm">
+                                3
+                            </div>
+<div>
+<p class="font-label-md text-label-md uppercase tracking-wider text-text-secondary">Step 3</p>
+<p class="font-headline-sm text-sm font-semibold text-text-secondary">Selfie Check</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex items-center gap-4 opacity-50">
+<div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-outline text-outline font-bold text-sm">
+                                4
+                            </div>
+<div>
+<p class="font-label-md text-label-md uppercase tracking-wider text-text-secondary">Step 4</p>
+<p class="font-headline-sm text-sm font-semibold text-text-secondary">Finish</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust Badge Card -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-6 shadow-md border border-primary">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-brand-gold">gpp_good</span>
+<p class="font-headline-sm text-base text-white">Bank-Grade Security</p>
+</div>
+<p class="text-xs text-on-primary-container leading-relaxed mb-4">
+                        Your data is encrypted using AES-256 standards. Bonyan complies with global data protection regulations to ensure your privacy.
+                    </p>
+<div class="flex gap-2">
+<div class="h-8 w-12 bg-white/10 rounded flex items-center justify-center text-[10px] font-bold">GDPR</div>
+<div class="h-8 w-12 bg-white/10 rounded flex items-center justify-center text-[10px] font-bold">ISO</div>
+<div class="h-8 w-12 bg-white/10 rounded flex items-center justify-center text-[10px] font-bold">SSL</div>
+</div>
+</div>
+</aside>
+<!-- Main Form Area -->
+<div class="lg:col-span-9 space-y-gutter">
+<!-- Document Upload Section -->
+<section class="bg-surface-white rounded-xl p-gutter shadow-[0px_4px_12px_rgba(15,34,56,0.05)] border border-border-light">
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-primary">Verify Government ID</h2>
+<p class="font-body-md text-body-md text-text-secondary">Please provide a clear photo of your official identification document.</p>
+</div>
+<!-- ID Type Selector -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+<button class="flex flex-col items-center p-4 rounded-xl border-2 border-brand-gold bg-surface-container-low transition-all duration-200">
+<span class="material-symbols-outlined text-3xl mb-2 text-brand-gold">badge</span>
+<span class="font-label-md text-primary">Passport</span>
+</button>
+<button class="flex flex-col items-center p-4 rounded-xl border border-border-light hover:border-brand-gold/50 transition-all duration-200">
+<span class="material-symbols-outlined text-3xl mb-2 text-text-secondary">credit_card</span>
+<span class="font-label-md text-primary">National ID</span>
+</button>
+<button class="flex flex-col items-center p-4 rounded-xl border border-border-light hover:border-brand-gold/50 transition-all duration-200">
+<span class="material-symbols-outlined text-3xl mb-2 text-text-secondary">drive_eta</span>
+<span class="font-label-md text-primary">Driver's License</span>
+</button>
+</div>
+<!-- Upload Area -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-4">
+<div class="relative group cursor-pointer border-2 border-dashed border-border-light rounded-xl h-64 flex flex-col items-center justify-center bg-background hover:bg-surface-container-low transition-colors overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-text-secondary mb-3 group-hover:text-brand-gold transition-colors">cloud_upload</span>
+<p class="font-body-md text-primary font-semibold">Upload Front Side</p>
+<p class="font-label-md text-text-secondary">PDF, JPG, or PNG (Max 5MB)</p>
+<div class="absolute inset-0 bg-brand-gold/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="relative group cursor-pointer border-2 border-dashed border-border-light rounded-xl h-64 flex flex-col items-center justify-center bg-background hover:bg-surface-container-low transition-colors overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-text-secondary mb-3 group-hover:text-brand-gold transition-colors">cloud_upload</span>
+<p class="font-body-md text-primary font-semibold">Upload Back Side</p>
+<p class="font-label-md text-text-secondary">PDF, JPG, or PNG (Max 5MB)</p>
+<div class="absolute inset-0 bg-brand-gold/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<!-- Instruction Panel -->
+<div class="bg-background-subtle rounded-xl p-6 border border-border-light h-fit">
+<h3 class="font-headline-sm text-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-gold">info</span>
+                                Upload Guidelines
+                            </h3>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-status-success text-sm mt-1">check_circle</span>
+<p class="text-sm text-text-secondary">Ensure the document is within the frame and not cropped.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-status-success text-sm mt-1">check_circle</span>
+<p class="text-sm text-text-secondary">Use a well-lit environment, avoiding glares or shadows.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-status-success text-sm mt-1">check_circle</span>
+<p class="text-sm text-text-secondary">The text and photos must be sharp and easily readable.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-error text-sm mt-1">cancel</span>
+<p class="text-sm text-text-secondary">Do not use scanned copies or black and white photos.</p>
+</li>
+</ul>
+<div class="mt-6 p-4 bg-white rounded-lg border border-border-light">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-bold text-text-secondary uppercase">Example</span>
+<span class="px-2 py-0.5 rounded-full bg-status-success/10 text-status-success text-[10px] font-bold">IDEAL</span>
+</div>
+<div class="h-24 rounded bg-surface-container-low border border-border-light relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of an official government ID card resting on a dark walnut wood surface. The card is perfectly illuminated with professional studio lighting, showing no glare on its holographic elements. The text and profile picture on the card are sharp and clear, representing a perfect example of a document upload for verification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAygk8RTDb30nT1rztSCZN-DX5jiffFveanXhm1QzsVHS92qrhI2K2rmtqcc31-rCJhiM0_Fb1tKmcrOlV5-gXQ2Ql5UfGIgXivMkrRKrZrQtuiksXXzbBM826ucwy3ReAw1-1-0aFEXlbC-hC3DUtD6BHqEYVn9vB-4DB_sr2VF3VPr2VD7pdMKV7L9Po6sa1UKtlJ1VLxpAsFPuNLWX9D9XaZwmcNykiVDszpv1r6mGdo_Pd0M8w-0rEtXKKrk44OHImPa6x_b8uG"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Selfie Section (Anticipated Next Step) -->
+<section class="bg-surface-white rounded-xl p-gutter shadow-[0px_4px_12px_rgba(15,34,56,0.05)] border border-border-light opacity-50 grayscale pointer-events-none">
+<div class="flex items-start justify-between mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Live Face Match</h2>
+<p class="font-body-md text-body-md text-text-secondary">Complete a quick biometric scan to verify your identity.</p>
+</div>
+<span class="bg-surface-container text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">Locked</span>
+</div>
+<div class="flex flex-col items-center justify-center py-12 border-2 border-dashed border-border-light rounded-xl bg-background">
+<div class="relative w-48 h-48 rounded-full border-4 border-white shadow-lg overflow-hidden flex items-center justify-center bg-primary-container mb-6">
+<span class="material-symbols-outlined text-6xl text-white/20">face</span>
+<!-- Placeholder for Camera View -->
+<div class="absolute inset-0 shimmer"></div>
+</div>
+<p class="font-body-md text-text-secondary">Camera will activate automatically in the next step.</p>
+</div>
+</section>
+<!-- Action Bar -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-4 border-t border-border-light">
+<button class="w-full md:w-auto px-8 py-3 rounded-lg border border-outline text-primary font-semibold hover:bg-surface-container-low transition-all">
+                        Back to Identity
+                    </button>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="w-full md:w-auto px-10 py-3 rounded-lg bg-brand-gold text-white font-bold shadow-lg shadow-brand-gold/20 hover:brightness-110 active:scale-95 transition-all">
+                            Save &amp; Continue
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-border-light mt-auto">
+<div class="flex flex-col items-center md:items-start gap-2 mb-6 md:mb-0">
+<span class="font-headline-sm text-headline-sm text-primary">Bonyan</span>
+<p class="font-body-md text-label-md text-text-secondary text-center md:text-left">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.classList.add('duration-200');
+            });
+        });
+
+        // Simple mock navigation for document types
+        const docButtons = document.querySelectorAll('.md\\:grid-cols-3 button');
+        docButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                docButtons.forEach(b => {
+                    b.classList.remove('border-brand-gold', 'bg-surface-container-low');
+                    b.classList.add('border-border-light');
+                    b.querySelector('.material-symbols-outlined').classList.replace('text-brand-gold', 'text-text-secondary');
+                });
+                btn.classList.add('border-brand-gold', 'bg-surface-container-low');
+                btn.classList.remove('border-border-light');
+                btn.querySelector('.material-symbols-outlined').classList.replace('text-text-secondary', 'text-brand-gold');
+            });
+        });
+    </script>
+</body></html>

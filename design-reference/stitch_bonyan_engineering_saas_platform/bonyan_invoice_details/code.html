@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Invoice #INV-2024-001</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .invoice-card {
+            box-shadow: 0px 4px 12px rgba(15, 34, 56, 0.05);
+            border: 1px solid #E1E4E8;
+        }
+        .premium-border {
+            border-top: 2px solid #785a00;
+        }
+        .status-chip-paid {
+            background-color: rgba(45, 138, 57, 0.1);
+            color: #2D8A39;
+        }
+    </style>
+<!-- Config from System -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "border-light": "#E1E4E8",
+                      "on-tertiary-fixed-variant": "#5b4220",
+                      "on-primary": "#ffffff",
+                      "text-primary": "#2F343D",
+                      "surface-container": "#e3efff",
+                      "secondary-fixed-dim": "#eac166",
+                      "background": "#f7f9ff",
+                      "inverse-primary": "#b5c8e5",
+                      "surface-tint": "#4e5f78",
+                      "surface-bright": "#f7f9ff",
+                      "status-success": "#2D8A39",
+                      "text-secondary": "#5E738A",
+                      "primary-fixed-dim": "#b5c8e5",
+                      "on-secondary-fixed": "#251a00",
+                      "primary-fixed": "#d3e4ff",
+                      "on-error-container": "#93000a",
+                      "secondary": "#785a00",
+                      "surface-container-highest": "#cfe5ff",
+                      "surface-container-high": "#d9eaff",
+                      "secondary-container": "#ffd577",
+                      "surface": "#f7f9ff",
+                      "on-background": "#051d30",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#0f2238",
+                      "background-subtle": "#F7F8FA",
+                      "on-tertiary-fixed": "#2a1800",
+                      "on-primary-container": "#788aa4",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#a3835b",
+                      "surface-dim": "#c6dcf7",
+                      "surface-container-low": "#edf4ff",
+                      "status-warning": "#B47818",
+                      "on-primary-fixed-variant": "#364860",
+                      "tertiary-fixed-dim": "#e5c094",
+                      "secondary-fixed": "#ffdf9c",
+                      "tertiary": "#130800",
+                      "surface-white": "#FFFFFF",
+                      "outline": "#74777d",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c4c6cd",
+                      "on-secondary-container": "#795a01",
+                      "tertiary-fixed": "#ffddb6",
+                      "on-secondary-fixed-variant": "#5b4300",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#cfe5ff",
+                      "tertiary-container": "#311d01",
+                      "on-surface-variant": "#44474d",
+                      "on-surface": "#051d30",
+                      "on-primary-fixed": "#081c32",
+                      "primary": "#000b1b",
+                      "inverse-on-surface": "#e8f1ff",
+                      "inverse-surface": "#1d3246"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "unit": "4px",
+                      "container-max-width": "1440px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary shadow-md">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-display-lg font-bold text-on-primary">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-primary hover:text-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="text-on-primary hover:text-secondary-fixed transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-secondary border-2 border-primary"></span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container border border-outline-variant">
+<img class="h-full w-full object-cover" data-alt="A clean, professional headshot of a senior project manager in a well-lit architectural office setting. The person is wearing a business-casual navy blazer. The background shows blurred architectural blueprints and modern minimalist office furniture, reflecting a high-end SaaS corporate environment for the AEC sector." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaeBE6KSiueStbKgqdVPZo9inoFmrLYJu5RYGSYWB4zfTRAkd4mtjduX6y9YP1B3K4OYvbVfmXETotZgwdVPYf-GOkksiAabMrmgnadK8nEyQHMaqsBA-cCD1yvnP5PbE3U8FltXDz-k2jkgJltV5g325940NylyvmoAQoPdsayJ6cAhNQfPSTmsuTACDAWQpW0z1l8pZzL0mfYMBpBl_xyNLdb5GmjKH6pWBwmJvOxjdoWhWWule-BsB3QGZF6L-VdIIQDHQsdmIS"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col py-gutter border-r border-border-light bg-surface">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="font-label-md text-label-md text-text-secondary">Engineering Portal</p>
+</div>
+<nav class="flex-1">
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+                My Projects
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+                Create Request
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">stars</span>
+                Favorites
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+                Documents
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Payments
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 font-label-md text-label-md text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[260px] pt-16 min-h-screen">
+<div class="max-w-[1200px] mx-auto p-margin-desktop">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-6 font-body-md text-body-md text-text-secondary">
+<a class="hover:text-primary" href="#">Payments</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Invoices</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-bold text-primary">#INV-2024-001</span>
+</nav>
+<!-- Action Bar -->
+<div class="flex justify-between items-end mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary flex items-center gap-3">
+                        Invoice #INV-2024-001
+                        <span class="status-chip-paid px-3 py-1 rounded-full text-label-md font-bold uppercase tracking-wider">Paid</span>
+</h1>
+<p class="text-text-secondary font-body-md">Issued on June 12, 2024</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-white border border-border-light text-primary font-label-md rounded-lg hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                        Share with Finance
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary font-label-md rounded-lg hover:bg-opacity-90 transition-all shadow-md active:scale-95">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Download Invoice
+                    </button>
+</div>
+</div>
+<!-- Invoice Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Main Invoice Content -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Invoice Header Surface -->
+<div class="invoice-card premium-border bg-surface-white rounded-xl p-8">
+<div class="grid grid-cols-2 gap-12 mb-12">
+<div>
+<label class="font-label-md text-label-md text-text-secondary block mb-2 uppercase tracking-tight">Issued By</label>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Skyline Structural Engineering</h3>
+<p class="font-body-md text-body-md text-text-secondary">Official Engineering Partner</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+                                    452 Innovation Way<br/>
+                                    Design District, DXB 1002<br/>
+                                    United Arab Emirates<br/>
+                                    +971 4 555 0192
+                                </p>
+</div>
+<div>
+<label class="font-label-md text-label-md text-text-secondary block mb-2 uppercase tracking-tight">Bill To</label>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">Al-Futtaim Construction Group</h3>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+                                    Attn: Finance Department - Projects<br/>
+                                    Dubai Festival City Mall, Level 4<br/>
+                                    PO Box 155, Dubai, UAE<br/>
+                                    Tax ID: 100244589200003
+                                </p>
+</div>
+</div>
+<!-- Line Item Table -->
+<div class="mb-8">
+<table class="w-full border-collapse">
+<thead>
+<tr class="border-b border-border-light">
+<th class="text-left py-4 font-label-md text-label-md text-text-secondary uppercase">Service Description</th>
+<th class="text-center py-4 font-label-md text-label-md text-text-secondary uppercase">Units</th>
+<th class="text-right py-4 font-label-md text-label-md text-text-secondary uppercase">Rate</th>
+<th class="text-right py-4 font-label-md text-label-md text-text-secondary uppercase">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-border-light hover:bg-background-subtle transition-colors group">
+<td class="py-6">
+<p class="font-body-md text-body-md font-semibold text-primary">Structural Load Analysis</p>
+<p class="text-label-md text-text-secondary">Seismic and wind resistance simulation for North Tower podium.</p>
+</td>
+<td class="text-center py-6 font-body-md text-text-secondary">1.0 Unit</td>
+<td class="text-right py-6 font-body-md text-text-secondary">$4,500.00</td>
+<td class="text-right py-6 font-body-md font-semibold text-primary">$4,500.00</td>
+</tr>
+<tr class="border-b border-border-light hover:bg-background-subtle transition-colors group">
+<td class="py-6">
+<p class="font-body-md text-body-md font-semibold text-primary">Bi-Weekly Site Visit</p>
+<p class="text-label-md text-text-secondary">Safety and compliance inspection (Phase 2 Concrete Pouring).</p>
+</td>
+<td class="text-center py-6 font-body-md text-text-secondary">4.0 Visits</td>
+<td class="text-right py-6 font-body-md text-text-secondary">$850.00</td>
+<td class="text-right py-6 font-body-md font-semibold text-primary">$3,400.00</td>
+</tr>
+<tr class="border-b border-border-light hover:bg-background-subtle transition-colors group">
+<td class="py-6">
+<p class="font-body-md text-body-md font-semibold text-primary">Technical Drafting (LOD 400)</p>
+<p class="text-label-md text-text-secondary">Updated structural reinforcement details for mezzanine levels.</p>
+</td>
+<td class="text-center py-6 font-body-md text-text-secondary">12.0 Hours</td>
+<td class="text-right py-6 font-body-md text-text-secondary">$125.00</td>
+<td class="text-right py-6 font-body-md font-semibold text-primary">$1,500.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Summary Section -->
+<div class="flex justify-end">
+<div class="w-full max-w-sm space-y-3">
+<div class="flex justify-between font-body-md">
+<span class="text-text-secondary">Subtotal</span>
+<span class="text-primary">$9,400.00</span>
+</div>
+<div class="flex justify-between font-body-md">
+<span class="text-text-secondary">Tax (5% VAT)</span>
+<span class="text-primary">$470.00</span>
+</div>
+<div class="pt-4 border-t border-border-light flex justify-between">
+<span class="font-headline-sm text-headline-sm text-primary">Grand Total</span>
+<span class="font-headline-sm text-headline-sm text-primary">$9,870.00</span>
+</div>
+<div class="mt-6 p-4 bg-surface-container-low rounded-lg border border-surface-container flex items-center gap-3">
+<span class="material-symbols-outlined text-status-success">verified</span>
+<p class="font-label-md text-label-md text-text-secondary">Paid in full via Bank Transfer on June 15, 2024</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Content (Timeline & Info) -->
+<div class="space-y-6">
+<!-- Payment History Card -->
+<div class="invoice-card bg-surface-white rounded-xl p-6">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Payment History</h3>
+<div class="relative space-y-8 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-border-light">
+<!-- Timeline Item -->
+<div class="relative flex gap-4 pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-status-success flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-white">check</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-primary">Payment Confirmed</p>
+<p class="text-label-md text-text-secondary">June 15, 2024 at 10:24 AM</p>
+<div class="mt-2 text-label-md bg-background-subtle border border-border-light p-2 rounded inline-block">
+                                        Ref: TXN-99201-B
+                                    </div>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative flex gap-4 pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-secondary">payment</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-primary">Payment Initiated</p>
+<p class="text-label-md text-text-secondary">June 14, 2024 at 02:45 PM</p>
+<p class="text-label-md text-text-secondary italic">Via Corporate Swift Transfer</p>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative flex gap-4 pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-border-light flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-text-secondary">mail</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-primary">Invoice Issued</p>
+<p class="text-label-md text-text-secondary">June 12, 2024 at 09:00 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Context Card -->
+<div class="invoice-card bg-surface-white rounded-xl p-6 overflow-hidden">
+<div class="relative h-32 -mx-6 -mt-6 mb-6">
+<img class="w-full h-full object-cover" data-alt="A high-altitude drone photograph of a modern skyscraper construction site at sunset. The structural core is visible, surrounded by golden-hour light reflecting off glass panels. Large yellow cranes are positioned around the site, creating a dynamic architectural composition consistent with high-end SaaS engineering portals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCbajtTM7BgiQ57BTalVs8mxxM3_124I6YxXSAyBUeYSQjx2Fgf8_WtjP3g_LZl5YQ8rzkRKFzLaAKWM7zXFxFJO3DK8NP0Tf4hcpXA0mVIc88fpYZ8vHqZpYYpT2y8PsGMM1xbjtihQIb7tGj3u1kAH9GcL_IOkwlL4SgCWXyqWGrcbOyxr8FQuQnikOKdcAqW_I8GIc4YOdb2nIsyfkNUifU9ltU1ey0qS4dqPHGcwbS86p5bOsx7DK3Ru3td5SYIjuk6YkEbyk0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white">
+<p class="text-label-md uppercase font-bold tracking-widest opacity-80">Linked Project</p>
+<h4 class="font-headline-sm text-headline-sm">Harbor Point North Tower</h4>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-text-secondary uppercase">Project ID</span>
+<span class="font-body-md font-semibold text-primary">PRJ-HPT-004</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-md text-text-secondary uppercase">Category</span>
+<span class="font-body-md font-semibold text-primary">Structural</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-md text-text-secondary uppercase">Lead Engineer</span>
+<span class="font-body-md font-semibold text-primary">S. Al-Maktoum</span>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-border-light font-label-md text-text-secondary rounded hover:text-primary hover:border-primary transition-colors">
+                            View Project Details
+                        </button>
+</div>
+<!-- Help Card -->
+<div class="invoice-card bg-primary-container rounded-xl p-6 text-on-primary">
+<span class="material-symbols-outlined mb-3 text-secondary-fixed">help_outline</span>
+<h4 class="font-headline-sm text-headline-sm mb-2">Need assistance?</h4>
+<p class="font-body-md text-body-md opacity-80 mb-4">Our billing team is available 24/7 for any inquiries regarding this invoice.</p>
+<a class="font-label-md text-secondary-fixed hover:underline flex items-center gap-2" href="#">
+                            Contact Billing Support
+                            <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center border-t border-border-light bg-surface-container-lowest gap-4">
+<div class="flex flex-col md:flex-row items-center gap-6">
+<span class="font-headline-sm text-headline-sm text-primary">Bonyan</span>
+<p class="font-body-md text-body-md text-text-secondary">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<nav class="flex gap-8">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</nav>
+</footer>
+<!-- Interactive Layer: Simple Tooltip/Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple visual feedback for buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => {
+                    btn.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', () => {
+                    btn.style.transform = 'scale(1)';
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'scale(1)';
+                });
+            });
+
+            // Simulate "Share" action
+            const shareBtn = document.querySelector('button:contains("Share")');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', () => {
+                    alert('Sharing link copied to clipboard.');
+                });
+            }
+        });
+
+        // Helper for text matching in button selection
+        window.addEventListener('load', () => {
+             const btns = document.querySelectorAll('button');
+             btns.forEach(btn => {
+                if(btn.textContent.includes('Share with Finance')) {
+                    btn.addEventListener('click', () => {
+                        const originalContent = btn.innerHTML;
+                        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span> Shared';
+                        btn.classList.add('bg-status-success', 'text-white');
+                        setTimeout(() => {
+                            btn.innerHTML = originalContent;
+                            btn.classList.remove('bg-status-success', 'text-white');
+                        }, 2000);
+                    });
+                }
+             });
+        });
+    </script>
+</body></html>

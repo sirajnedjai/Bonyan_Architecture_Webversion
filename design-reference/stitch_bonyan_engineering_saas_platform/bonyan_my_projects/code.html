@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Projects | Bonyan Engineering Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-gold-indicator {
+            position: relative;
+        }
+        .active-gold-indicator::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #C8A24A;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c4c6cd;
+            border-radius: 10px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#cfe5ff",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "on-primary-fixed-variant": "#364860",
+                        "secondary": "#785a00",
+                        "status-success": "#2D8A39",
+                        "on-surface-variant": "#44474d",
+                        "surface-container": "#e3efff",
+                        "tertiary-fixed": "#ffddb6",
+                        "on-secondary-fixed": "#251a00",
+                        "on-surface": "#051d30",
+                        "surface-tint": "#4e5f78",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#0f2238",
+                        "text-primary": "#2F343D",
+                        "background-subtle": "#F7F8FA",
+                        "secondary-fixed": "#ffdf9c",
+                        "primary": "#000b1b",
+                        "secondary-container": "#ffd577",
+                        "outline-variant": "#c4c6cd",
+                        "inverse-primary": "#b5c8e5",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#eac166",
+                        "tertiary-container": "#311d01",
+                        "status-warning": "#B47818",
+                        "surface-container-low": "#edf4ff",
+                        "outline": "#74777d",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#e8f1ff",
+                        "on-tertiary-fixed": "#2a1800",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "on-background": "#051d30",
+                        "tertiary": "#130800",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#a3835b",
+                        "on-primary-container": "#788aa4",
+                        "inverse-surface": "#1d3246",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#081c32",
+                        "on-secondary-container": "#795a01",
+                        "background": "#f7f9ff",
+                        "surface-bright": "#f7f9ff",
+                        "text-secondary": "#5E738A",
+                        "primary-fixed": "#d3e4ff",
+                        "surface-white": "#FFFFFF",
+                        "surface-container-high": "#d9eaff",
+                        "surface": "#f7f9ff",
+                        "surface-variant": "#cfe5ff",
+                        "border-light": "#E1E4E8",
+                        "surface-dim": "#c6dcf7",
+                        "on-error": "#ffffff",
+                        "brand-gold": "#C8A24A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max-width": "1440px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface custom-scrollbar overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary dark:bg-primary text-on-primary shadow-md">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-headline-md font-bold text-on-primary tracking-tight">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-on-primary border-b-2 border-secondary-fixed pb-1" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-primary-container">search</span>
+<input class="bg-primary-container text-on-primary text-sm rounded-full pl-10 pr-4 py-2 border-none focus:ring-1 focus:ring-brand-gold w-64" placeholder="Global search..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-primary-container hover:text-on-primary">mail</button>
+<button class="material-symbols-outlined text-on-primary-container hover:text-on-primary">notifications</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-brand-gold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior executive architect wearing a dark charcoal suit, standing in a brightly lit glass-walled office with blueprints visible in the blurred background. The lighting is soft and cinematic, with a clean corporate light-mode aesthetic, reflecting authoritative leadership and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgq3vLaZRuqkyQnS4YaYYttSB-7iZ2utACZ8JW1I3uOS_Engj3hkQwE_em0sTSahKQ7x5THF7Z5SdVLOjY1vwcSlNEZQbzTox_sZkn7MlOJntthSZvE18FWAN9CSs2sDkbfao-EwkIBo2se2QMIQCV7ujaEugCVlhnvSmeb-1HmJtxmkY6msnF5nnEy-Kx6oSwmQCTwMk7PvWrsfI1o3851f2sMfb0Tbxa1CEOk-6-PliWyX0ozdOk7AU1_IMJzunIKFYCRMJ7iVOp"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-full w-[260px] flex flex-col py-gutter border-r border-border-light bg-surface dark:bg-surface hidden md:flex">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="font-body-md text-text-secondary text-xs">Engineering Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 gap-3" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center px-6 py-3 text-primary font-bold border-l-4 border-brand-gold bg-surface-container-low transition-all duration-200 gap-3 active-gold-indicator" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+<span class="font-label-md">My Projects</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 gap-3" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md">Create Request</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 gap-3" href="#">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-md">Favorites</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 gap-3" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md">Documents</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 gap-3" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md">Payments</span>
+</a>
+<div class="mt-auto pt-4 border-t border-border-light">
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 gap-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 gap-3" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md">Support</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-[260px] pt-16 min-h-screen px-margin-mobile md:px-margin-desktop pb-margin-desktop">
+<!-- Header Content -->
+<div class="max-w-container-max-width mx-auto py-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<nav class="flex items-center gap-2 text-xs text-text-secondary mb-2">
+<span>Platform</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary font-bold">My Projects</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">My Projects</h1>
+<p class="text-text-secondary mt-1">Manage and monitor your ongoing engineering and architectural ventures.</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md flex items-center gap-2 hover:bg-primary-container transition-all active:scale-95 shadow-lg">
+<span class="material-symbols-outlined">add</span>
+                    Create New Project
+                </button>
+</div>
+<!-- Filters & Search -->
+<div class="flex flex-col md:flex-row gap-4 justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-border-light mb-6">
+<div class="flex border-b md:border-b-0 border-border-light w-full md:w-auto">
+<button class="px-4 py-2 border-b-2 border-brand-gold text-primary font-bold text-sm">All</button>
+<button class="px-4 py-2 text-text-secondary hover:text-primary text-sm">Active</button>
+<button class="px-4 py-2 text-text-secondary hover:text-primary text-sm">Pending</button>
+<button class="px-4 py-2 text-text-secondary hover:text-primary text-sm">Completed</button>
+</div>
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background-subtle border border-border-light rounded-lg focus:ring-2 focus:ring-brand-gold focus:border-brand-gold outline-none transition-all text-sm" placeholder="Filter projects by name or ID..." type="text"/>
+</div>
+</div>
+<!-- Project Grid/Table Area -->
+<div class="bg-white rounded-xl shadow-sm border border-border-light overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-border-light">
+<tr>
+<th class="px-6 py-4 font-label-md text-text-secondary uppercase tracking-wider">Project Name</th>
+<th class="px-6 py-4 font-label-md text-text-secondary uppercase tracking-wider">Assigned Office</th>
+<th class="px-6 py-4 font-label-md text-text-secondary uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-md text-text-secondary uppercase tracking-wider">Progress</th>
+<th class="px-6 py-4 font-label-md text-text-secondary uppercase tracking-wider">Deadline</th>
+<th class="px-6 py-4 font-label-md text-text-secondary uppercase tracking-wider"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light">
+<!-- Row 1 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-border-light">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<div class="font-bold text-primary">Skyline Residential Tower</div>
+<div class="text-xs text-text-secondary">PRJ-2024-001</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold text-secondary">LD</div>
+<span class="text-sm text-text-primary">London Design Studio</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-status-success/10 text-status-success border border-status-success/20">In Progress</span>
+</td>
+<td class="px-6 py-5">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-text-secondary">68%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-brand-gold w-[68%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-text-primary">Oct 24, 2024</div>
+<div class="text-[10px] text-status-warning font-bold">12 Days Left</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-outline group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-border-light">
+<span class="material-symbols-outlined">foundation</span>
+</div>
+<div>
+<div class="font-bold text-primary">Bridge Expansion Phase II</div>
+<div class="text-xs text-text-secondary">PRJ-2024-042</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-primary">DX</div>
+<span class="text-sm text-text-primary">Dubai Structural Hub</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-status-warning/10 text-status-warning border border-status-warning/20">Under Review</span>
+</td>
+<td class="px-6 py-5">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-text-secondary">45%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-brand-gold w-[45%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-text-primary">Dec 15, 2024</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-outline group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-border-light">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<div>
+<div class="font-bold text-primary">Green Valley Eco-Resort</div>
+<div class="text-xs text-text-secondary">PRJ-2023-118</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold text-secondary">NY</div>
+<span class="text-sm text-text-primary">New York Arch Lab</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-primary-container text-on-primary-container border border-primary-container/20">Completed</span>
+</td>
+<td class="px-6 py-5">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-text-secondary">100%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-status-success w-[100%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-text-primary">Aug 02, 2024</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-outline group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-background-subtle transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-border-light">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">factory</span>
+</div>
+<div>
+<div class="font-bold text-primary">Industrial Hub Expansion</div>
+<div class="text-xs text-text-secondary">PRJ-2024-089</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-[10px] font-bold text-primary">GR</div>
+<span class="text-sm text-text-primary">Global Rail & Infra</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-error/10 text-error border border-error/20">Pending Action</span>
+</td>
+<td class="px-6 py-5">
+<div class="w-full max-w-[120px]">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-text-secondary">12%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-brand-gold w-[12%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-text-primary">Jan 30, 2025</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-outline group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-bright flex justify-between items-center border-t border-border-light">
+<span class="text-xs text-text-secondary">Showing 1 to 4 of 24 projects</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-border-light hover:bg-background-subtle transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-border-light hover:bg-background-subtle transition-colors text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-border-light hover:bg-background-subtle transition-colors text-xs">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-border-light hover:bg-background-subtle transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Featured Content -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 bg-primary rounded-2xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60" data-alt="A wide panoramic aerial view of a futuristic smart city under construction, featuring sleek glass skyscrapers, green rooftop gardens, and advanced scaffolding. The scene is bathed in the golden hour sun, highlighting the architectural precision and massive scale. The aesthetic is clean, sophisticated, and high-tech corporate modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA78ade35PMebw-r3O4hV7UFF7dqPz0c7qEoIAYBKxGJ8k2RXu41-s5nt0Odl0FG_oLOE4SMolE5rI5oqMthvIZ-OVRRjD4KlGUA4fqQl4sixlD1qmdNcykzMyvkoWRlggcT3wvhWwRVm0bbEhRPGaeLOQI4X-s99lSgh0t5tOlbiQg5eNxRVm373kN8V6mKYD1t7ut8vfo-KR1LaecUaCHkhXXO-hhHSBmPwekG5_cd5DqEbCEaZDhNd3Hrb9WMh2LJvuNlWTOp7OJ"/>
+<div class="relative z-20 p-8 flex flex-col h-full justify-between min-h-[300px]">
+<div>
+<span class="text-brand-gold font-label-md uppercase tracking-widest mb-4 block">Premium Partnership</span>
+<h3 class="text-white font-headline-lg text-headline-lg max-w-md">Unlock Full Structural Analysis for Your Entire Portfolio</h3>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-brand-gold text-primary px-6 py-2 rounded-lg font-bold text-sm hover:brightness-110 transition-all">Upgrade Now</button>
+<button class="text-white font-bold text-sm hover:underline decoration-brand-gold underline-offset-4">Learn More</button>
+</div>
+</div>
+</div>
+<div class="bg-white p-8 rounded-2xl border border-border-light shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-xl mb-6">
+<span class="material-symbols-outlined text-brand-gold">trending_up</span>
+</div>
+<h4 class="text-primary font-headline-sm mb-2">Portfolio Growth</h4>
+<p class="text-text-secondary text-sm">Your project volume has increased by 18% compared to last quarter.</p>
+</div>
+<div class="mt-6">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-3xl font-bold text-primary">24</span>
+<span class="text-xs text-text-secondary ml-1">Total Projects</span>
+</div>
+<div class="text-status-success flex items-center gap-1 text-sm font-bold">
+<span class="material-symbols-outlined">arrow_upward</span>
+                                +3 New
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="md:ml-[260px] w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6 border-t border-border-light bg-surface-container-lowest">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm text-primary">Bonyan</span>
+<span class="text-text-secondary text-xs">© 2024 Bonyan Engineering SaaS. All rights reserved.</span>
+</div>
+<div class="flex gap-8">
+<a class="text-text-secondary hover:text-primary transition-colors font-label-md" href="#">Platform</a>
+<a class="text-text-secondary hover:text-primary transition-colors font-label-md" href="#">Credentials</a>
+<a class="text-text-secondary hover:text-primary transition-colors font-label-md" href="#">Privacy</a>
+<a class="text-text-secondary hover:text-primary transition-colors font-label-md" href="#">Terms</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions and simple dashboard state simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.flex.border-b button');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('border-brand-gold', 'text-primary', 'font-bold');
+                        b.classList.add('text-text-secondary');
+                    });
+                    btn.classList.add('border-brand-gold', 'text-primary', 'font-bold');
+                    btn.classList.remove('text-text-secondary');
+                });
+            });
+
+            // Action menu simple toggle simulation
+            const actionButtons = document.querySelectorAll('table button');
+            actionButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    console.log('Action menu clicked for project');
+                    // In a real app, a dropdown would show here
+                });
+            });
+        });
+    </script>
+</body></html>

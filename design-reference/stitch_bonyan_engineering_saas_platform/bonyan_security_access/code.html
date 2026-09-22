@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security Configuration | Bonyan AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fb;
+        }
+        .sidebar-active {
+            border-left: 4px solid #ffd577;
+            font-weight: 700;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8e4;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#788aa4",
+                      "on-primary-fixed": "#081c32",
+                      "on-tertiary-fixed-variant": "#34495e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e1e2e4",
+                      "outline": "#74777d",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "primary": "#000b1b",
+                      "surface-container": "#edeef0",
+                      "primary-fixed": "#d3e4ff",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#b5c8e5",
+                      "inverse-surface": "#2e3132",
+                      "inverse-primary": "#b5c8e5",
+                      "on-secondary-container": "#795a01",
+                      "secondary": "#785a00",
+                      "inverse-on-surface": "#f0f1f3",
+                      "surface": "#f8f9fb",
+                      "on-surface": "#191c1e",
+                      "on-background": "#191c1e",
+                      "secondary-fixed-dim": "#eac166",
+                      "on-surface-variant": "#44474d",
+                      "tertiary": "#000c19",
+                      "background": "#f8f9fb",
+                      "tertiary-fixed-dim": "#b3c9e2",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d9dadc",
+                      "surface-bright": "#f8f9fb",
+                      "on-secondary-fixed": "#251a00",
+                      "on-primary-fixed-variant": "#364860",
+                      "secondary-fixed": "#ffdf9c",
+                      "outline-variant": "#c4c6cd",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#5b4300",
+                      "surface-tint": "#4e5f78",
+                      "tertiary-fixed": "#cfe5ff",
+                      "secondary-container": "#ffd577",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e7e8ea",
+                      "surface-container-highest": "#e1e2e4",
+                      "tertiary-container": "#0c2337",
+                      "primary-container": "#0f2238",
+                      "on-tertiary-fixed": "#051d30",
+                      "on-tertiary-container": "#768ba3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "sidebar-width": "260px",
+                      "container-max": "1440px",
+                      "sidebar-collapsed": "72px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "2xl": "48px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-primary-container flex flex-col py-lg shadow-sm z-50">
+<div class="px-lg mb-2xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-container">Bonyan AI</h1>
+<p class="text-on-primary-container opacity-60 font-label-sm text-label-sm uppercase tracking-widest">Architectural Intelligence</p>
+</div>
+<nav class="flex-1 space-y-xs overflow-y-auto px-sm">
+<!-- Render tabs based on JSON logic -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:bg-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:bg-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">business</span> Office Profile
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:bg-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">engineering</span> Engineers
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:bg-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">account_tree</span> Projects
+            </a>
+<div class="py-sm"></div>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary-container border-l-4 border-secondary-container font-bold font-label-md text-label-md bg-primary/20" href="#">
+<span class="material-symbols-outlined">security</span> Security
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-primary-container opacity-80 hover:bg-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="px-lg mt-auto">
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-md px-lg rounded-xl active:scale-95 transition-transform font-label-md text-label-md">
+                Quick Create
+            </button>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="ml-sidebar-width min-h-screen flex flex-col">
+<!-- TOP NAV BAR -->
+<header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-lg py-md flex justify-between items-center w-full">
+<div class="flex items-center gap-xl w-1/2">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-2xl pr-md py-sm text-body-md focus:ring-2 focus:ring-secondary" placeholder="Search security logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="text-on-surface-variant hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute -top-1 -right-1 bg-error w-2 h-2 rounded-full"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-white font-bold text-xs">
+                    JD
+                </div>
+</div>
+</header>
+<!-- CANVAS -->
+<div class="p-lg max-w-container-max w-full mx-auto space-y-lg">
+<!-- Header Section -->
+<div class="flex justify-between items-end pb-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Security Configuration</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Manage your office authentication and monitor account integrity.</p>
+</div>
+<div class="flex gap-sm items-center bg-secondary-container/10 px-md py-sm rounded-lg border border-secondary-container/20">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-secondary font-label-md text-label-md font-bold">Overall Health: Strong</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Password Management Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg flex flex-col">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary">lock_reset</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Password</h3>
+</div>
+<div class="space-y-md flex-1">
+<p class="text-on-surface-variant text-body-md">Last changed: <span class="font-bold text-on-surface">14 days ago</span></p>
+<div class="space-y-sm pt-sm">
+<label class="block font-label-sm text-label-sm uppercase text-on-surface-variant">Current Password</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm text-body-md opacity-60" disabled="" type="password" value="••••••••••••"/>
+</div>
+<button class="mt-lg w-full border border-primary text-primary font-bold py-sm rounded-lg hover:bg-primary-container hover:text-white transition-all text-label-md font-label-md">
+                            Change Password
+                        </button>
+</div>
+</div>
+<!-- 2FA Status Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+<div class="flex items-center justify-between mb-lg border-b border-outline-variant pb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">security</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Two-Factor Authentication</h3>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-md py-xs rounded-full font-label-sm text-label-sm">Active &amp; Secure</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md text-primary font-bold">Authentication App</h4>
+<p class="text-body-md text-on-surface-variant">Google Authenticator is currently your primary method for generating verification codes.</p>
+<button class="text-secondary font-bold text-label-md font-label-md flex items-center gap-xs hover:underline">
+                                Configure New App <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md text-primary font-bold">Backup Codes</h4>
+<p class="text-body-md text-on-surface-variant">You have 8 remaining single-use backup codes for emergency account recovery.</p>
+<button class="bg-primary text-white px-lg py-sm rounded-lg font-bold text-label-md font-label-md hover:opacity-90 transition-opacity">
+                                View Codes
+                            </button>
+</div>
+</div>
+</div>
+<!-- Session Management -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="p-lg border-b border-outline-variant bg-surface-container-low/30">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">devices</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Active Sessions</h3>
+</div>
+<button class="text-error font-bold text-label-sm text-label-sm hover:bg-error-container/20 px-md py-sm rounded-lg transition-colors">
+                                Log Out All Other Devices
+                            </button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Session Row -->
+<div class="p-md flex items-center justify-between hover:bg-surface transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary-fixed-dim rounded-full flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">MacBook Pro 16" — San Francisco, CA</p>
+<p class="text-body-md text-on-surface-variant">Chrome · Active Now <span class="ml-sm text-secondary font-bold text-xs uppercase">Current Device</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">more_vert</span>
+</div>
+<!-- Session Row -->
+<div class="p-md flex items-center justify-between hover:bg-surface transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">iPhone 15 Pro — San Francisco, CA</p>
+<p class="text-body-md text-on-surface-variant">Mobile App · Last active: 4 hours ago</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+<!-- Session Row -->
+<div class="p-md flex items-center justify-between hover:bg-surface transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">desktop_windows</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">Office Workstation — London, UK</p>
+<p class="text-body-md text-on-surface-variant">Firefox · Last active: Jan 24, 2024</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Login Audit Log -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col h-full">
+<div class="p-lg border-b border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">history</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Security Audit Log</h3>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[360px] p-md space-y-md">
+<!-- Log Item -->
+<div class="flex gap-md border-l-2 border-secondary pl-md py-xs">
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">Successful login from New Device</p>
+<p class="text-label-sm text-on-surface-variant">10:45 AM · IP: 192.168.1.45</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+</div>
+<!-- Log Item -->
+<div class="flex gap-md border-l-2 border-error pl-md py-xs">
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">Failed Login Attempt</p>
+<p class="text-label-sm text-on-surface-variant">Yesterday · IP: 104.22.1.201</p>
+</div>
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+</div>
+<!-- Log Item -->
+<div class="flex gap-md border-l-2 border-outline-variant pl-md py-xs">
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">2FA Settings Modified</p>
+<p class="text-label-sm text-on-surface-variant">Jan 22 · Primary method updated</p>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">edit</span>
+</div>
+<!-- Log Item -->
+<div class="flex gap-md border-l-2 border-outline-variant pl-md py-xs">
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">Password Changed Successfully</p>
+<p class="text-label-sm text-on-surface-variant">Jan 14 · System enforced</p>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">lock</span>
+</div>
+</div>
+<div class="p-md bg-surface-container-low border-t border-outline-variant">
+<button class="w-full text-center text-primary font-bold text-label-md font-label-md hover:underline">
+                            Download Full Security Report (CSV)
+                        </button>
+</div>
+</div>
+<!-- Large Aesthetic Content -->
+<div class="col-span-12 relative h-64 rounded-2xl overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A sophisticated, minimalist architectural visualization of a high-tech data center interior. The space is filled with sleek, vertical server racks glowing with subtle deep blue LEDs. Soft, natural light streams in from geometric ceiling windows, creating long cinematic shadows on the polished concrete floor. The aesthetic is clean, corporate, and highly professional, reflecting Bonyan AI's commitment to security and technological excellence." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4pTtHF2mRmP3NmmM0-7gCxv86ubjAtnf1mw4uBapi5uHNljkFCLiXJ6YYhK077OruS-ji_oljUu2vmS6vD7pIqplPjcBBGSyHGCXIf5tAG9Ag0J2ybLZiWlsYayEulTKmJg7M36WeKpACC4Wc6WqTo4lKgc6gQncES_QbaviYjqrjsYyinHCLQ6j_YHowLYClnVQD29CVU4eVicmuSQoD9UMEyw36l4fAHUJzf7gZz6Or2hfQCU2za5lKSqBrVCrhEE3TlhyiquJX')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center px-2xl">
+<div class="max-w-xl text-white">
+<h4 class="font-headline-lg text-headline-lg mb-sm">Enterprise-Grade Protection</h4>
+<p class="font-body-lg text-body-lg opacity-80">Bonyan AI uses military-grade encryption and adaptive intelligence to keep your architectural projects and client data safe from emerging threats.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer class="mt-auto border-t border-outline-variant py-lg px-xl flex flex-row justify-between items-center bg-background">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Bonyan Architectural Intelligence. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Contact Support</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions and UI state management
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 150);
+            });
+        });
+
+        // Simulating session termination interaction
+        function terminateSession(element) {
+            if(confirm('Are you sure you want to terminate this session?')) {
+                const row = element.closest('.p-md');
+                row.style.opacity = '0';
+                setTimeout(() => {
+                    row.remove();
+                }, 300);
+            }
+        }
+    </script>
+</body></html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan AI - Office Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#788aa4",
+                    "on-primary-fixed": "#081c32",
+                    "on-tertiary-fixed-variant": "#34495e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e2e4",
+                    "outline": "#74777d",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "primary": "#000b1b",
+                    "surface-container": "#edeef0",
+                    "primary-fixed": "#d3e4ff",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "inverse-surface": "#2e3132",
+                    "inverse-primary": "#b5c8e5",
+                    "on-secondary-container": "#795a01",
+                    "secondary": "#785a00",
+                    "inverse-on-surface": "#f0f1f3",
+                    "surface": "#f8f9fb",
+                    "on-surface": "#191c1e",
+                    "on-background": "#191c1e",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-surface-variant": "#44474d",
+                    "tertiary": "#000c19",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed-dim": "#b3c9e2",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d9dadc",
+                    "surface-bright": "#f8f9fb",
+                    "on-secondary-fixed": "#251a00",
+                    "on-primary-fixed-variant": "#364860",
+                    "secondary-fixed": "#ffdf9c",
+                    "outline-variant": "#c4c6cd",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "surface-tint": "#4e5f78",
+                    "tertiary-fixed": "#cfe5ff",
+                    "secondary-container": "#ffd577",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e7e8ea",
+                    "surface-container-highest": "#e1e2e4",
+                    "tertiary-container": "#0c2337",
+                    "primary-container": "#0f2238",
+                    "on-tertiary-fixed": "#051d30",
+                    "on-tertiary-container": "#768ba3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "sidebar-width": "260px",
+                    "container-max": "1440px",
+                    "sidebar-collapsed": "72px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sidebar-item-active { background-color: rgba(255, 213, 119, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border: 1px solid #e1e2e4; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Sidebar Navigation Shell -->
+<aside class="bg-primary-container text-on-primary-container fixed left-0 top-0 h-screen w-sidebar-width flex flex-col py-lg shadow-sm z-50">
+<div class="px-lg mb-2xl">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-container">Bonyan AI</h1>
+<p class="font-label-sm text-label-sm opacity-60">Architectural Intelligence</p>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scrollbar px-md space-y-xs">
+<!-- Rendered from JSON: Settings is Active -->
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary opacity-80 text-on-primary-container" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary opacity-80 text-on-primary-container" href="#">
+<span class="material-symbols-outlined">business</span>
+<span class="font-label-md text-label-md">Office Profile</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary opacity-80 text-on-primary-container" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span class="font-label-md text-label-md">Engineers</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary opacity-80 text-on-primary-container" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<div class="pt-md pb-xs px-md opacity-40 uppercase font-label-sm text-[10px] tracking-widest">System</div>
+<!-- Active State Logic Applied Here -->
+<a class="flex items-center gap-md p-md rounded-lg text-secondary-container border-l-4 border-secondary-container font-bold bg-white/5" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary opacity-80 text-on-primary-container" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-md text-label-md">Security</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg transition-colors hover:bg-primary opacity-80 text-on-primary-container" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<div class="px-lg mt-auto">
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-md rounded-lg flex items-center justify-center gap-sm transition-transform active:scale-95 shadow-lg">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md">Quick Create</span>
+</button>
+</div>
+</aside>
+<!-- Top Bar -->
+<header class="fixed top-0 right-0 left-sidebar-width h-16 bg-surface border-b border-outline-variant flex items-center justify-between px-xl z-40">
+<div class="flex items-center gap-xl">
+<h2 class="font-headline-sm text-headline-sm font-black text-primary">Office Settings</h2>
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-md py-xs border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-label-md text-label-md w-64" placeholder="Search settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="text-on-surface-variant hover:text-secondary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold text-primary">Eng. Sarah Chen</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Principal Architect</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-secondary-container object-cover" data-alt="A professional high-resolution headshot of a female architect in a sleek, modern office setting. She is wearing stylish glasses and a minimalist charcoal blazer. The background features blurred architectural blueprints and soft, natural high-key lighting that emphasizes a clean, corporate modern aesthetic with deep blue and gold undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0uhGb9Nl61RfctjMFfYMsyeW2QMW8iO4PPvXcEngVo3fJAQhoaJnlmNhi_hOWTMRV2_IiUl07oCLueHkKkDCvYmFqNwFkJ7Ub1y_nPvHsyHScFkpVfELZKOYi9InIOLKcclb8Pt4npttC9UHm4c5orPBs0S77x3F9SdBiJooBGJOwSz_i6DCX1uso97q7l79LbKFjhjwClR2NYyUiB0YVxQ1V9S1dW7CeGGVT3mHK6GTsq9bI7mjWmN4VD5CIWAuROy0NdvYdV_2n"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width mt-16 pb-32 min-h-screen">
+<div class="max-w-container-max mx-auto p-xl">
+<!-- Navigation Tabs -->
+<div class="flex gap-xl border-b border-outline-variant mb-xl">
+<button class="pb-md border-b-2 border-secondary text-secondary font-bold font-label-md flex items-center gap-sm">
+<span class="material-symbols-outlined">business</span> Office Identity
+                </button>
+<button class="pb-md border-b-2 border-transparent text-on-surface-variant hover:text-primary font-medium font-label-md flex items-center gap-sm transition-all">
+<span class="material-symbols-outlined">contact_phone</span> Contact Details
+                </button>
+<button class="pb-md border-b-2 border-transparent text-on-surface-variant hover:text-primary font-medium font-label-md flex items-center gap-sm transition-all">
+<span class="material-symbols-outlined">tune</span> Platform Preferences
+                </button>
+<button class="pb-md border-b-2 border-transparent text-on-surface-variant hover:text-primary font-medium font-label-md flex items-center gap-sm transition-all">
+<span class="material-symbols-outlined">hub</span> Integrations
+                </button>
+</div>
+<div class="grid grid-cols-12 gap-lg">
+<!-- Left Column: Primary Forms -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Section: General Office Information -->
+<section class="glass-card rounded-xl p-xl shadow-sm">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">General Office Information</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your firm's public identity and headquarters location.</p>
+</div>
+<span class="material-symbols-outlined text-outline opacity-30 text-3xl">corporate_fare</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Office Name</label>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md" type="text" value="Bonyan Engineering &amp; Partners"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Registration ID</label>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md" type="text" value="BEP-99283-Q"/>
+</div>
+<div class="md:col-span-2 space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Headquarters Address</label>
+<div class="flex gap-sm">
+<input class="flex-1 bg-surface-container border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md" type="text" value="Tower 4, King Fahd Rd, Riyadh, Saudi Arabia"/>
+<button class="bg-primary-container text-white px-md rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+<span class="material-symbols-outlined">map</span>
+</button>
+</div>
+</div>
+<div class="md:col-span-2">
+<div class="h-48 w-full rounded-xl overflow-hidden border border-outline-variant relative group">
+<div class="w-full h-full bg-surface-container flex items-center justify-center" data-location="Riyadh" style="">
+<!-- Map Simulation -->
+<div class="absolute inset-0 bg-cover bg-center opacity-70 grayscale" data-alt="A high-end architectural map visualization of Riyadh's central business district. The map uses a minimalist dark theme with gold accents for major landmarks and architectural projects. The style is sophisticated and technical, reminiscent of an urban planning dashboard with subtle grid lines and clean typography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2642mFD2SN5cU26VUaOAxBBTkigbkX0_FTH8Y1gj_W43084NxyvA7Wsm679baScapb-t5mrTRIpxrUsMA5WbkKiK-tjajgJHvRUgXuzQeg5-yXiprKYwnAk3AKz8yVtLUWD4K1Weu5i8r8yBBBmKvkiXWkL8iAZW9ucnbQFcKvQkt1ekJiCAia30aIfoycf4QhPj9AG7eW1LxyYw3s_mi2UWR-JU-uKNZyE7Jf9_EWg_uzY3QxuNep8I3QULyQLeSHHAb3BZukxaZ')"></div>
+<div class="relative z-10 bg-white/90 px-md py-sm rounded-full shadow-lg border border-secondary-container flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-md font-bold">Riyadh HQ</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Contact Details -->
+<section class="glass-card rounded-xl p-xl shadow-sm">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Contact Details</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Public contact info for clients and partners.</p>
+</div>
+<span class="material-symbols-outlined text-outline opacity-30 text-3xl">contact_support</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Primary Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">mail</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md" type="email" value="contact@bonyan-ai.com"/>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">call</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md" type="tel" value="+966 11 405 0000"/>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Website</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">language</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md" type="url" value="https://bonyan-ai.com"/>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Secondary Office</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">apartment</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md" placeholder="e.g. Dubai Branch" type="text"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Preferences & Logo -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Section: Logo Upload -->
+<section class="glass-card rounded-xl p-xl shadow-sm text-center">
+<h3 class="font-label-md text-label-md text-primary font-bold mb-md">Office Branding</h3>
+<div class="mb-lg">
+<div class="w-32 h-32 mx-auto rounded-xl border-2 border-dashed border-outline-variant flex items-center justify-center bg-surface-container-low relative group cursor-pointer hover:border-secondary-container transition-all">
+<img class="w-24 h-24 object-contain" data-alt="A minimalist architectural brand logo for Bonyan AI, featuring abstract geometric forms of a building spire and a digital network node. The logo is rendered in a prestigious deep blue and gold metallic finish, set against a clean white background. The style is sharp, modern, and conveys engineering precision and technological innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-XkdshFWf-1Yd_kdVqZQvB7-5nSESQ-P0sn6ibxxlyWjjHmRw6JTSPm9Afsmip_-S-eG15zaZCy6LoIJNmPB-p-To4-VSsX5b8cAhT9NUswA4a72XzzWRxpzY1h1dL510Yd5zDY-LbvBv4w1UYtJPiOuOSYQJM-DimZkY7tmn9sUTvm9DfJkAVHEJyvJBmWkT4f63s693Sgc8Rb32EAGj7bWm7OYzL24nJXAVtlORNpkXVS-Zr6wP_z5GmgMRfmKJ2vLAWMvKXm9d"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white text-3xl">upload_file</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-md">Preferred size: 512x512px. <br/>Format: PNG or SVG.</p>
+</div>
+<button class="w-full border border-primary text-primary font-bold py-sm rounded-lg hover:bg-primary-container hover:text-white transition-all">Replace Logo</button>
+</section>
+<!-- Section: Platform Preferences -->
+<section class="glass-card rounded-xl p-xl shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Preferences</h3>
+<div class="space-y-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm">translate</span> System Language
+                                </label>
+<select class="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md appearance-none">
+<option>English (United Kingdom)</option>
+<option>Arabic (Saudi Arabia)</option>
+<option>French (France)</option>
+</select>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm">payments</span> Default Currency
+                                </label>
+<select class="w-full bg-surface-container border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary-container outline-none font-body-md appearance-none">
+<option>SAR - Saudi Riyal</option>
+<option>USD - US Dollar</option>
+<option>EUR - Euro</option>
+</select>
+</div>
+<div class="pt-md border-t border-outline-variant">
+<h4 class="font-label-md text-label-md text-primary font-bold mb-sm">Notification Channels</h4>
+<div class="space-y-md">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md">Email Notifications</span>
+<div class="relative inline-flex items-center">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md">Push Notifications</span>
+<div class="relative inline-flex items-center">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md">SMS Updates</span>
+<div class="relative inline-flex items-center">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Save Footer -->
+<footer class="fixed bottom-0 right-0 left-sidebar-width bg-white/95 backdrop-blur-md border-t border-outline-variant py-md px-xl flex items-center justify-between z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">info</span>
+<span class="font-label-sm text-label-sm">Some changes may require office-wide re-authentication.</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-xl py-sm rounded-lg font-bold font-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Discard</button>
+<button class="bg-secondary-container text-on-secondary-container px-2xl py-sm rounded-lg font-bold font-label-md shadow-lg transition-transform active:scale-95 flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm">save</span>
+                Save Changes
+            </button>
+</div>
+</footer>
+<!-- Universal Footer (Contextual Links) -->
+<div class="ml-sidebar-width w-full py-lg px-xl flex flex-row justify-between items-center text-on-surface-variant font-label-sm text-label-sm border-t border-outline-variant mb-24">
+<p>© 2024 Bonyan Architectural Intelligence. All rights reserved.</p>
+<div class="flex gap-xl">
+<a class="hover:text-primary underline transition-opacity" href="#">Terms of Service</a>
+<a class="hover:text-primary underline transition-opacity" href="#">Privacy Policy</a>
+<a class="hover:text-primary underline transition-opacity" href="#">Contact Support</a>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('change', () => {
+                const footer = document.querySelector('footer');
+                footer.classList.add('border-secondary-container');
+                setTimeout(() => footer.classList.remove('border-secondary-container'), 1000);
+            });
+        });
+
+        // Theme switching logic (Mock)
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+</body></html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan | Projects Showcase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E1E4E8;
+            border-radius: 10px;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1280px) { .masonry-grid { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#795a01",
+                        "on-surface": "#051d30",
+                        "on-secondary-fixed": "#251a00",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "background": "#f7f9ff",
+                        "surface-tint": "#4e5f78",
+                        "on-primary-fixed-variant": "#364860",
+                        "on-primary-fixed": "#081c32",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-white": "#FFFFFF",
+                        "surface-variant": "#cfe5ff",
+                        "text-primary": "#2F343D",
+                        "background-subtle": "#F7F8FA",
+                        "secondary": "#785a00",
+                        "secondary-container": "#ffd577",
+                        "inverse-primary": "#b5c8e5",
+                        "surface-container-highest": "#cfe5ff",
+                        "outline": "#74777d",
+                        "secondary-fixed": "#ffdf9c",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "inverse-surface": "#1d3246",
+                        "on-tertiary-container": "#a3835b",
+                        "error": "#ba1a1a",
+                        "border-light": "#E1E4E8",
+                        "text-secondary": "#5E738A",
+                        "surface-container": "#e3efff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#d9eaff",
+                        "tertiary-container": "#311d01",
+                        "primary": "#000b1b",
+                        "tertiary": "#130800",
+                        "on-primary-container": "#788aa4",
+                        "on-tertiary-fixed": "#2a1800",
+                        "outline-variant": "#c4c6cd",
+                        "on-surface-variant": "#44474d",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#e8f1ff",
+                        "surface": "#f7f9ff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d3e4ff",
+                        "status-success": "#2D8A39",
+                        "primary-container": "#0f2238",
+                        "surface-dim": "#c6dcf7",
+                        "tertiary-fixed": "#ffddb6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "status-warning": "#B47818",
+                        "gold-accent": "#C8A24A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-primary fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 shadow-md">
+<div class="flex items-center gap-8">
+<h1 class="font-display-lg text-[24px] font-bold text-on-primary">Bonyan</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-label-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-label-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-label-md text-on-primary border-b-2 border-secondary-fixed pb-1" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-primary-container">search</span>
+<input class="bg-primary-container text-on-primary border-none rounded-lg pl-10 py-2 w-64 focus:ring-1 focus:ring-secondary-fixed text-body-md" placeholder="Search projects..." type="text"/>
+</div>
+<button class="text-on-primary-container hover:text-on-primary"><span class="material-symbols-outlined">mail</span></button>
+<button class="text-on-primary-container hover:text-on-primary"><span class="material-symbols-outlined">notifications</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior architect in a minimalist workspace. The lighting is soft and neutral, reflecting a high-end corporate aesthetic with a palette of deep blues and greys. The composition is clean and focused, symbolizing leadership and precision in the AEC industry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEmEH2n-NRpYeElgyiL2UCnLNCZCdG3qGpOfwomMNOQ5pautSClZh3sarOhvIoXUsVso1xdv0qtQkE5ZuFbBPa0YBVY6e8_0Q5ZkrSLVghk5GbxmcjO-MuI3yppigXNRlmHI-c8S-9eHasxAes1AkZJHjO3mrxfz5A0Np8051L5aHPwxI6TRXYHgkDLcAXgKsqDM1-ShOEQj6ShOzeBf8rnVD1nf3fPGuV870jZVeN_QRczobnLXlRLCmKG7gdXFShzS-dC1wzRWll"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-12 px-margin-desktop max-w-[1440px] mx-auto min-h-screen">
+<!-- Page Header & Filters -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<nav class="flex items-center gap-2 mb-2 text-text-secondary font-label-md uppercase tracking-wider">
+<span>Platform</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Projects Showcase</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-primary">Global Portfolio</h2>
+<p class="text-text-secondary mt-2 max-w-xl">Explore a curated selection of architectural and engineering masterpieces delivered by Bonyan's top-tier partners across the globe.</p>
+</div>
+<div class="flex items-center gap-3 overflow-x-auto pb-2 custom-scrollbar">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-md shadow-sm transition-all hover:scale-95 duration-150">All Work</button>
+<button class="px-5 py-2 rounded-full bg-white border border-border-light text-text-primary font-label-md hover:border-gold-accent hover:text-gold-accent transition-all hover:scale-95 duration-150">Structural</button>
+<button class="px-5 py-2 rounded-full bg-white border border-border-light text-text-primary font-label-md hover:border-gold-accent hover:text-gold-accent transition-all hover:scale-95 duration-150">Architectural</button>
+<button class="px-5 py-2 rounded-full bg-white border border-border-light text-text-primary font-label-md hover:border-gold-accent hover:text-gold-accent transition-all hover:scale-95 duration-150">MEP</button>
+<button class="px-5 py-2 rounded-full bg-white border border-border-light text-text-primary font-label-md hover:border-gold-accent hover:text-gold-accent transition-all hover:scale-95 duration-150">Industrial</button>
+</div>
+</div>
+</section>
+<!-- Project Masonry Grid -->
+<section class="masonry-grid">
+<!-- Project 1 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-white border border-border-light project-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-[4/5] w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A grand, ultra-modern skyscraper made of glass and steel, soaring into a clear blue sky at sunset. The architectural design features fluid, organic curves that catch the warm golden hour light. The image captures the precision of structural engineering and the elegance of modern urban planning in a high-contrast corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCsbQVpcQeJcyWynulFuaDvkyc0v70ykmnVszFPD7ZG5V2eTkucki2W4Q8yuc1EyRDc6xdee_I6jC79U7GfcJHnd3CLzbusG0zZrFSOVjLGokj59VDrkHQys-BQz8X4TYSL7n1TqfarO3wJBBHGaOPYeOFllTZ1UE640OiKTEtp8cVHt9R1m_Y-1iIdzLRuLL_-S3p5J7us7IYVeIJbJHmUG--JcAYoMs5b7M0NcO72qj3qbvv5EmxnR0EA6MG-r2U5Pls-RtSFrzP"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed/30 text-on-secondary-container text-[10px] font-bold uppercase tracking-tighter">Architectural</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-secondary text-[10px] font-bold uppercase tracking-tighter">High-Rise</span>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Aurelia Corporate Tower</h3>
+<p class="text-text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">business</span>
+                        Nexus Engineering Partners
+                    </p>
+</div>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+<span class="material-symbols-outlined text-white text-[48px]">visibility</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-white border border-border-light border-t-2 border-t-gold-accent project-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-video w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="The interior of a massive industrial warehouse featuring complex exposed steel trusses and state-of-the-art MEP systems. The lighting is crisp and cool, highlighting the industrial-grade pipes and vents. The perspective is from the ground up, emphasizing the structural integrity and scale of the engineering feat in a corporate-modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFihNzI24W3SxZrhJJAwgVJ53J9mF7LDVEfV7FumUzqScRcCYatsUAarSN_zsnKSwRNEVPKRPopLlX3iucST2XG9E9Gs1EmhcrRICu4eB_tJTqoKaNChcSTmT8rZ6yeaTo4xndgVKlDJEteVghXa5HREP9pwDW7iuIvdyRVGDrZKBVxJ-WH0u-4gLfl7aWVmtLCqfV6L_meNf_CxZZYlX1W66Hwqho64lq2tV541kGliHOlUYe6-kjKOgucdq34F1A6Ri71xX8Urj4"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed/30 text-on-secondary-container text-[10px] font-bold uppercase tracking-tighter">Structural</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-secondary text-[10px] font-bold uppercase tracking-tighter">MEP</span>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Logistics Hub Phase IV</h3>
+<p class="text-text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">business</span>
+                        Bonyan Structures Ltd.
+                    </p>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-white border border-border-light project-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist sustainable residential complex with living green walls and integrated solar panels. The design features clean lines and natural wood accents against a backdrop of a lush city park. Soft, natural morning light creates a peaceful, luxury atmosphere, focusing on eco-friendly architectural innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBDYPgW34BNfnwDWjrf8gZBURQ8cMg4PyLe45KMDNnGVeb6dGstcuCXzfXOOqEpx-C6o2AlDoiVHIIkWi0018cMQadugkfAM-m5vwl_MoCLDv1Dm1u7TltOB0gPIAr4AIpLw8UuoHY1wwzp8_sx3vG32svegqAp_nlqUbQ0M6_ePBdMz7zmD9fSpNrWZBu4nzf8hnQuzu5W7D1ETtYCqrWbvjI2RCgyYVnu43yhZ0I68sMFEBXRpyaGFqFaI2yQ2pWdlG3gQQ0oXTl"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed/30 text-on-secondary-container text-[10px] font-bold uppercase tracking-tighter">Architectural</span>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Eco-Vista Residences</h3>
+<p class="text-text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">business</span>
+                        GreenScale Architects
+                    </p>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-white border border-border-light project-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-[16/9] w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A breathtaking view of a modern suspension bridge spanning a deep river canyon at night. The bridge is illuminated by sophisticated blue and white LED systems that highlight the geometric tension of the cables. The atmosphere is quiet and powerful, emphasizing heavy-duty engineering excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl9nRAFZuv49WKzW2HGuG3s-r3LV3g_tE3uoF116QLuOO-UKYpLhM1xbmeS-rIThmAnUuEShPqGEgAAVHmXSu16jaZYCgbWkrHs_V6SoBDrfMyww0TeaL9oYPyAS_5ol01eESzsK8nK7tRtC_knfTzwFsWw68zaNC8UdNfm07o8whODlN9qfVPn371ptyJPAQwUBwYln90mgxHMCMoWDRBJZJj9bL7DqlRgJg3vW-4l57k3VmSZF1tDHw1JB1xcPEswohPGKMbrbOu"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed/30 text-on-secondary-container text-[10px] font-bold uppercase tracking-tighter">Civil Engineering</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-secondary text-[10px] font-bold uppercase tracking-tighter">Structural</span>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Blue Canyon Span</h3>
+<p class="text-text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">business</span>
+                        Tectonic Designs
+                    </p>
+</div>
+</div>
+<!-- Project 5 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-white border border-border-light border-t-2 border-t-gold-accent project-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-[3/4] w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An expansive data center facility with clean, clinical white surfaces and rhythmic orange cooling vents. The lighting is bright and industrial, showcasing the precision and repetitive beauty of technological infrastructure. The style is highly technical and corporate, focusing on high-performance construction." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3REbcvZ9DGpJ6lYWhczH7nilQFvQaN8DajdOJebzaFbmP9YG6qhmxY1kobjZUnQlx2k5WvNP-eitnLRhmrB4bd906vWAqE3qpdDLCixlEszCCPnE46VT0qgRDu6DEf6VB09X7Qi6NX2Iip4bzFwrqilFWGuqKRj9827yuYn_aq8yqzsMr1-5tlXGCic9NbUIA8N3S8OPUoJlGhzJe04tgXOfRU6UoJlzyNuNpAbkydc4TOlojBgHpDFifM-a6emspF3ZqI4No3L8k"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed/30 text-on-secondary-container text-[10px] font-bold uppercase tracking-tighter">MEP</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-secondary text-[10px] font-bold uppercase tracking-tighter">Industrial</span>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Server Core Data Plaza</h3>
+<p class="text-text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">business</span>
+                        InfraBuild Global
+                    </p>
+</div>
+</div>
+<!-- Project 6 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-white border border-border-light project-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-video w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A modern university research lab featuring modular glass partitions and sophisticated overhead utility tracks. The environment is clean, bright, and focused on innovation. The palette is dominated by whites and light greys with subtle blue accents, embodying a premium academic and corporate research aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjAGr1STTexINeSL0llc43dfHf2oUefrVvnynohu9EEmlNzzAMhChpSGjK20xro4p30MpgtIKMXDeEtttASX9D9B3shqaDQ4FYmjHVQPfC41Fe6BeWYuKI6j8ZYSOtbHYIS2JHpVwitvpQzMCRTqUiAbrY3seNrs_DbNFkV_422PsRJ_Ka0e_lQ0m1XBvHF98XH_eXGJQ3s0aYmmgS-LFhPKIucRzihR9F3Hmg4Dvveap6DdxSV_f6AD4srCPoEuiqSOj2dyOjvRo6"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed/30 text-on-secondary-container text-[10px] font-bold uppercase tracking-tighter">Architectural</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-text-secondary text-[10px] font-bold uppercase tracking-tighter">Lab</span>
+</div>
+<h3 class="font-headline-sm text-primary mb-1">Quantum Research Annex</h3>
+<p class="text-text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">business</span>
+                        EduDesign Partners
+                    </p>
+</div>
+</div>
+</section>
+<!-- Pagination / Load More -->
+<div class="mt-16 flex flex-col items-center gap-4">
+<button class="px-8 py-3 bg-white border border-border-light rounded-xl font-headline-sm text-primary flex items-center gap-2 hover:bg-surface-container-low hover:border-gold-accent transition-all duration-200">
+                Show More Projects
+                <span class="material-symbols-outlined">expand_more</span>
+</button>
+<p class="text-text-secondary text-label-md italic">Displaying 6 of 142 completed works</p>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center border-t border-border-light">
+<div class="flex flex-col items-center md:items-start gap-2 mb-8 md:mb-0">
+<h2 class="font-headline-sm text-primary">Bonyan</h2>
+<p class="text-text-secondary font-body-md text-center md:text-left">Engineering the future of construction SaaS.</p>
+</div>
+<div class="flex flex-col items-center md:items-end gap-4">
+<div class="flex gap-8">
+<a class="text-text-secondary hover:text-primary font-label-md transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="text-text-secondary hover:text-primary font-label-md transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="text-text-secondary hover:text-primary font-label-md transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="text-text-secondary hover:text-primary font-label-md transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+<p class="text-text-secondary font-body-md text-sm">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+</footer>
+<!-- Side Navigation Trigger (FAB for Mobile Only) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<script>
+        // Simple Interaction: Filter button toggling
+        const filterButtons = document.querySelectorAll('button.px-5');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('bg-white', 'text-text-primary', 'border', 'border-border-light');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary');
+                btn.classList.remove('bg-white', 'text-text-primary', 'border-border-light');
+            });
+        });
+
+        // Hover tilt effect for cards (Micro-interaction)
+        const cards = document.querySelectorAll('.project-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const dx = x - xc;
+                const dy = y - yc;
+                card.style.transform = `perspective(1000px) rotateY(${dx / 30}deg) rotateX(${-dy / 30}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0)`;
+            });
+        });
+    </script>
+</body></html>

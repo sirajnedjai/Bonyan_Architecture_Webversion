@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Profile Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#cfe5ff",
+                        "surface-bright": "#f7f9ff",
+                        "surface-container": "#e3efff",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9ff",
+                        "status-warning": "#B47818",
+                        "surface-tint": "#4e5f78",
+                        "secondary-container": "#ffd577",
+                        "tertiary": "#130800",
+                        "on-primary-fixed-variant": "#364860",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "outline-variant": "#c4c6cd",
+                        "inverse-surface": "#1d3246",
+                        "background-subtle": "#F7F8FA",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary": "#ffffff",
+                        "border-light": "#E1E4E8",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "surface-container-low": "#edf4ff",
+                        "secondary-fixed-dim": "#eac166",
+                        "secondary": "#785a00",
+                        "on-primary-container": "#788aa4",
+                        "surface-white": "#FFFFFF",
+                        "on-secondary-container": "#795a01",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#000b1b",
+                        "on-background": "#051d30",
+                        "on-surface": "#051d30",
+                        "background": "#f7f9ff",
+                        "surface-container-high": "#d9eaff",
+                        "on-primary-fixed": "#081c32",
+                        "inverse-primary": "#b5c8e5",
+                        "tertiary-fixed": "#ffddb6",
+                        "on-error-container": "#93000a",
+                        "outline": "#74777d",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#e8f1ff",
+                        "tertiary-container": "#311d01",
+                        "primary-fixed": "#d3e4ff",
+                        "text-secondary": "#5E738A",
+                        "text-primary": "#2F343D",
+                        "on-surface-variant": "#44474d",
+                        "status-success": "#2D8A39",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#cfe5ff",
+                        "secondary-fixed": "#ffdf9c",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#a3835b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#c6dcf7",
+                        "primary-container": "#0f2238"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max-width": "1440px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F8FA; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sidebar-active { position: relative; }
+        .sidebar-active::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background-color: #785a00; }
+        .premium-card { border-top: 2px solid #785a00; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary shadow-md">
+<div class="flex items-center gap-margin-desktop">
+<span class="font-display-lg text-display-lg font-bold text-on-primary">Bonyan</span>
+<nav class="hidden md:flex items-center gap-gutter ml-8">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-primary p-2 hover:bg-primary-container rounded-full transition-all">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="text-on-primary p-2 hover:bg-primary-container rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-surface-container-highest overflow-hidden border border-on-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior architect in a modern office setting. The person is wearing a sleek charcoal suit, looking confident and approachable. The lighting is soft and high-key, emphasizing a clean light-mode corporate aesthetic. The background features blurred architectural blueprints and glass partitions, conveying a premium Bonyan Engineering SaaS environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSBsAiBuyuC_h9l857ptg30lI0W5RvL8l2GCqkJKHQ-lSZazDHpVKRhtLoUiZvCZIWDFAdFTea5NY-KHQH8kdSJ-7f7UlgSOoFciGEeQ9HhYPyejezRCmhUrdbHrMzU7_c6-PQn0FQtcMcWVk-q1tOn6cRvTbw28EVie025eLHWxakgF0ik8KorVuAz3NmT5IXTb7NlJLSJKpEijBW-m31mrfuhHmZtxBSio4j15PVFyAQ0mgL9Hn-wlJOwuw4qI-K2FhZtrTRuY4X"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-gutter border-r border-border-light bg-surface fixed left-0 top-16 h-full w-[260px]">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Settings</h2>
+<p class="font-body-md text-body-md text-text-secondary">Account Preferences</p>
+</div>
+<nav class="flex flex-col">
+<a class="sidebar-active flex items-center gap-3 px-6 py-3 text-primary font-bold bg-surface-container-low transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Personal Info</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-md text-label-md">Security</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">tune</span>
+<span class="font-label-md text-label-md">Preferences</span>
+</a>
+<div class="mt-8 pt-8 border-t border-border-light">
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] p-margin-desktop lg:p-12">
+<div class="max-w-4xl mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8">
+<span class="text-text-secondary font-body-md text-body-md">Account</span>
+<span class="material-symbols-outlined text-sm text-text-secondary">chevron_right</span>
+<span class="text-primary font-bold font-body-md text-body-md">Personal Information</span>
+</nav>
+<div class="space-y-gutter">
+<!-- Profile Header Card -->
+<section class="bg-surface-white rounded-xl shadow-[0px_4px_12px_rgba(15,34,56,0.05)] p-gutter premium-card">
+<div class="flex flex-col md:flex-row items-center gap-8">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full border-4 border-secondary overflow-hidden ring-4 ring-secondary/10">
+<img class="w-full h-full object-cover" data-alt="A close-up studio portrait of an engineering executive, dressed in professional business attire. The shot is high-resolution with crisp details, set against a soft-focus architectural studio background. The lighting is bright and professionally executed to fit a corporate Bonyan brand identity, featuring subtle golden warm highlights reflecting off the surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrps9802tM05sgVKgFO4hvZddWRUUiKL4_dWPrTxgvm_wf-pe_RmPbxSmhZBTwcqRuPsnj3p_82BkpV7rNAHhAowkIsWrS61ZlmhMYd3Xm23CXHKnOZ20mgS_75yTuta15m0GhuDcOw1tY1zm80UzyNt7BF6weuHSvFHxcUEVlZYNo-WH-ekJ5SXwwQFHJZOOzuhjP_bbvyOzkOGxbCp8nga8LlDPt5_vE0EhD5gZVdoftRK3trQGnO0_bcCjRe5WmA5TqGeO7E1zm"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary p-2 rounded-full border-2 border-surface-white shadow-lg transform transition hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div class="text-center md:text-left">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-1">Ahmed Al-Farsi</h1>
+<p class="text-text-secondary font-body-lg text-body-lg">Senior Structural Engineer • Dubai, UAE</p>
+<div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                        Verified Professional
+                                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs">business_center</span>
+                                        Premium SaaS Client
+                                    </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Profile Details Form -->
+<section class="bg-surface-white rounded-xl shadow-[0px_4px_12px_rgba(15,34,56,0.05)] p-gutter">
+<div class="flex items-center justify-between mb-8 border-b border-border-light pb-4">
+<h3 class="font-headline-md text-headline-md text-primary">Basic Information</h3>
+<button class="flex items-center gap-2 text-secondary font-bold font-label-md text-label-md hover:underline transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+                                Edit Details
+                            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-text-secondary block px-1">Full Name</label>
+<input class="w-full h-12 bg-background-subtle border-border-light rounded-lg px-4 text-primary font-body-md text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none" readonly="" type="text" value="Ahmed Al-Farsi"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-text-secondary block px-1">Email Address</label>
+<input class="w-full h-12 bg-background-subtle border-border-light rounded-lg px-4 text-primary font-body-md text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none" readonly="" type="email" value="ahmed.farsi@bonyan-eng.com"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-text-secondary block px-1">Phone Number</label>
+<input class="w-full h-12 bg-background-subtle border-border-light rounded-lg px-4 text-primary font-body-md text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none" readonly="" type="tel" value="+971 50 123 4567"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-text-secondary block px-1">Location</label>
+<input class="w-full h-12 bg-background-subtle border-border-light rounded-lg px-4 text-primary font-body-md text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none" readonly="" type="text" value="Dubai, United Arab Emirates"/>
+</div>
+</div>
+</section>
+<!-- Professional & Company Credentials -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<div class="lg:col-span-2 bg-surface-white rounded-xl shadow-[0px_4px_12px_rgba(15,34,56,0.05)] p-gutter">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Company Details</h3>
+<div class="space-y-gutter">
+<div class="flex items-start gap-4 p-4 rounded-lg border border-border-light bg-surface-bright">
+<div class="h-12 w-12 rounded bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary">corporate_fare</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-primary font-body-lg text-body-lg">Al-Farsi Engineering Consultants</p>
+<p class="text-text-secondary font-body-md text-body-md">Trade License: #DXB-99823-C</p>
+<p class="mt-2 inline-flex items-center gap-1 text-status-success font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                            Verified Entity
+                                        </p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-lg border border-border-light">
+<p class="font-label-md text-label-md text-text-secondary mb-1">Position</p>
+<p class="font-body-md text-body-md text-primary font-semibold">Chief Structural Lead</p>
+</div>
+<div class="p-4 rounded-lg border border-border-light">
+<p class="font-label-md text-label-md text-text-secondary mb-1">Team Size</p>
+<p class="font-body-md text-body-md text-primary font-semibold">25-50 Employees</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary-container text-on-primary rounded-xl p-gutter relative overflow-hidden flex flex-col justify-between">
+<!-- Background decoration -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-secondary opacity-20 rounded-full blur-3xl"></div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-primary mb-2">Workspace Status</h3>
+<p class="text-on-primary-container font-body-md text-body-md">Your professional profile is 85% complete. Verify your trade license to unlock full project bidding.</p>
+</div>
+<div class="mt-8 space-y-4">
+<div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[85%]"></div>
+</div>
+<button class="w-full py-3 bg-secondary text-primary font-bold rounded-lg hover:bg-secondary-fixed transition-all active:scale-95 duration-150">
+                                    Complete Verification
+                                </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Action -->
+<div class="mt-gutter flex justify-end gap-4">
+<button class="px-6 py-3 border border-border-light text-text-secondary font-bold rounded-lg hover:bg-surface-container-high transition-all">
+                        Cancel Changes
+                    </button>
+<button class="px-8 py-3 bg-primary text-on-primary font-bold rounded-lg shadow-lg hover:shadow-xl transform transition hover:-translate-y-0.5 active:translate-y-0 active:scale-95">
+                        Save Preferences
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center border-t border-border-light bg-surface-container-lowest mt-12">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-sm text-headline-sm text-primary">Bonyan</span>
+<p class="font-body-md text-body-md text-text-secondary">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<div class="flex gap-gutter mt-6 md:mt-0">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Platform</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Credentials</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Terms</a>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for input hover effects
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'transform 0.2s ease-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

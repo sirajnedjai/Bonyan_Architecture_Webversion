@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan Engineering OS | Messaging</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#eac166",
+                        "primary-fixed": "#d3e4ff",
+                        "tertiary-fixed": "#ffddb6",
+                        "surface-dim": "#dbd9dc",
+                        "surface-tint": "#4e5f78",
+                        "outline-variant": "#c4c6cd",
+                        "on-surface": "#1b1b1d",
+                        "on-tertiary-container": "#a3835b",
+                        "on-surface-variant": "#44474d",
+                        "inverse-surface": "#303032",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "secondary-container": "#ffd577",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-container-low": "#f5f3f5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fbf9fb",
+                        "surface-variant": "#e4e2e4",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-secondary-fixed": "#251a00",
+                        "on-background": "#1b1b1d",
+                        "tertiary": "#130800",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#311d01",
+                        "on-primary-fixed-variant": "#364860",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b5c8e5",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdf9c",
+                        "outline": "#74777d",
+                        "primary-container": "#0f2238",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#795a01",
+                        "on-primary-fixed": "#081c32",
+                        "inverse-on-surface": "#f2f0f2",
+                        "surface": "#fbf9fb",
+                        "surface-container": "#efedef",
+                        "background": "#fbf9fb",
+                        "on-primary-container": "#788aa4",
+                        "on-primary": "#ffffff",
+                        "secondary": "#785a00",
+                        "primary": "#000b1b",
+                        "surface-container-highest": "#e4e2e4",
+                        "surface-container-high": "#e9e7ea",
+                        "primary-fixed-dim": "#b5c8e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "16px",
+                        "top-nav-height": "64px",
+                        "sidebar-width-collapsed": "72px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "sidebar-width-expanded": "280px",
+                        "container-padding-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e4e2e4; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #c4c6cd; }
+        .chat-bubble-received { border-radius: 0 12px 12px 12px; }
+        .chat-bubble-sent { border-radius: 12px 0 12px 12px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 bottom-0 z-40 flex flex-col py-8 bg-primary-container dark:bg-primary shadow-md w-sidebar-width-expanded h-screen transition-all">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-secondary-fixed">Bonyan</h1>
+<p class="font-label-sm text-label-sm text-on-primary-container/60">Engineering OS</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:bg-surface-container-highest/5 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:bg-surface-container-highest/5 transition-all" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-secondary-container text-secondary-container bg-surface-container-highest/10 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:bg-surface-container-highest/5 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:bg-surface-container-highest/5 transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Directory</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-2 border-t border-on-primary-container/10 pt-6">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:bg-surface-container-highest/5 transition-all" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:bg-surface-container-highest/5 transition-all" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-label-md text-label-md">Archive</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Grid -->
+<main class="ml-sidebar-width-expanded flex flex-1 overflow-hidden h-full">
+<!-- Message List Column -->
+<section class="w-80 border-r border-outline-variant bg-surface-bright flex flex-col">
+<div class="p-6 border-b border-outline-variant">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">Messages</h2>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">edit_square</span>
+</button>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-1 focus:ring-primary focus:border-primary outline-none text-body-sm transition-all" placeholder="Search conversations..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Projects Category -->
+<div class="py-4">
+<div class="px-6 mb-2 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Projects</span>
+<span class="material-symbols-outlined text-outline text-lg">expand_more</span>
+</div>
+<!-- Conversation Item: Active -->
+<div class="px-4 mb-1">
+<div class="flex items-center gap-3 p-3 bg-primary/5 border-r-4 border-secondary rounded-lg cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-secondary-fixed shrink-0 relative">
+<span class="material-symbols-outlined">apartment</span>
+<div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-surface-bright rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-sm text-label-md text-primary truncate">Al-Majd Tower</h4>
+<span class="text-[10px] text-outline">12:45 PM</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate font-medium">Eng. Sara: I've uploaded the updated seismic...</p>
+</div>
+</div>
+</div>
+<div class="px-4 mb-1">
+<div class="flex items-center gap-3 p-3 hover:bg-surface-container-high rounded-lg cursor-pointer transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary/40 shrink-0">
+<span class="material-symbols-outlined">train</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-sm text-label-md text-primary truncate">Riyadh Metro</h4>
+<span class="text-[10px] text-outline">Yesterday</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Khalid: Procurement update scheduled...</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Direct Messages Category -->
+<div class="py-4 border-t border-outline-variant/30">
+<div class="px-6 mb-2 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Direct Messages</span>
+<span class="material-symbols-outlined text-outline text-lg">add</span>
+</div>
+<div class="px-4 mb-1">
+<div class="flex items-center gap-3 p-3 hover:bg-surface-container-high rounded-lg cursor-pointer transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional portrait of an experienced female engineer with glasses, looking confident in a modern office environment, high-end photography, professional lighting, corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWQMyf4RL01v0hqB5LYS-1Q5eH3DBiKQiZFV2pkPI1FkiYf9AfeopvBfj09yxc3t7uncDNgKrQaDmZhnpg2GnW7udQw1G3caNpfbi63DHF_AS5R_RZ2DDxlNaDR3-uqK2NVqsAdNttMIPEa4En2Nz453vm6VcWsjRiL_4AR9gmgNqeZWUV3YZOfunoUBP7iQtJ8Fpi6xDs4sD1pCsAxDC42bY4XeqekC0cb74lNI-cRCwKcasJeHmJxRAWrXp6LsmlYgM9-uBGk8E"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-surface-bright rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-sm text-label-md text-primary truncate">Eng. Sara</h4>
+<span class="text-[10px] text-outline">2h ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Attached the 3D model for review.</p>
+</div>
+</div>
+</div>
+<div class="px-4 mb-1">
+<div class="flex items-center gap-3 p-3 hover:bg-surface-container-high rounded-lg cursor-pointer transition-colors relative">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover grayscale opacity-70" data-alt="A portrait of a male client in formal business attire, Khalid, looking professional and trustworthy, warm office lighting, corporate photography style, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoOHWHundKgffDNjHULmwP50c8pRULQQezfFc4D_rVo9fz8WDeGeOSHWZp0lq0_24II4kMxJDanlaqQiheb3g2SW6h4MjbteUA8Q8LwL4pQaWRMt2xFdSVNVUitFS0Yj83Z_xW1MydYuPKTuOXbOoHPj5HXFAsQ20l9HiS_LCr3zGfbukBYghihC9mI8HuQSb9iWu2bq70InFwQxAC-rOuHRmmBv1ZHZwgdsDMlADMv6JxIM44CTyCp8avSCC_NAq7z3GSq5hFbG0"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-outline border-2 border-surface-bright rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-sm text-label-md text-primary truncate">Client Khalid</h4>
+<span class="text-[10px] text-outline">Yesterday</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">The budget looks good, but let's...</p>
+</div>
+<div class="absolute right-4 bottom-4 w-5 h-5 bg-secondary text-[10px] font-bold text-on-secondary rounded-full flex items-center justify-center">2</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Chat Window -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest">
+<!-- Header -->
+<header class="h-top-nav-height border-b border-outline-variant px-6 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-10 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Al-Majd Tower - Structural Team</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            12 Members • 5 Online
+                        </p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">videocam</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">call</span></button>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">search</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">info</span></button>
+</div>
+</header>
+<!-- Message Thread -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 custom-scrollbar bg-[#F7F8FA]">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="px-4 py-1 bg-surface-container-highest/50 rounded-full text-[11px] font-bold text-outline uppercase tracking-widest">Today</span>
+</div>
+<!-- Received Message (Khalid) -->
+<div class="flex items-end gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full shrink-0" data-alt="A portrait of a male client in formal business attire, Khalid, looking professional and trustworthy, warm office lighting, corporate photography style, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASDzKg41FpmgLJAYqEYNA5U_y4nK3Mf96Es2rOfy-AbsAgnYTiCCeNBAalw8gbZvV2J2U8NGy6U1gqgJQuGSRSXX0BMy3lGZrwFhhwe6cCWqucM4araxk_2Fg9gKYrANBZmios4HvRwcUOK4QBj-IgVFqjYiBbUl3UCTPln535Y9yP8ijjnFYzwSEdpa17CPcUT6IGKX7VhTj62QgCBPqLm9vfJyLb8CBOO58yxf6H6X2tYKkXcIyzMUxri-oVf9sWQppSADp24xk"/>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-primary ml-2">Client Khalid</span>
+<div class="bg-white p-4 shadow-sm border border-outline-variant/30 chat-bubble-received">
+<p class="text-body-md text-on-surface">The budget looks good, but let's double check the material procurement timeline for the structural phase.</p>
+<span class="text-[10px] text-outline mt-2 block text-right">09:15 AM</span>
+</div>
+</div>
+</div>
+<!-- Sent Message -->
+<div class="flex items-end gap-3 justify-end ml-auto max-w-[80%]">
+<div class="flex flex-col gap-1 items-end">
+<span class="font-label-md text-label-md text-primary mr-2">You</span>
+<div class="bg-primary text-on-primary p-4 shadow-md chat-bubble-sent">
+<p class="text-body-md">Agreed. I'm waiting for the final seismic reports from Sara before confirming the steel quantities.</p>
+<div class="flex items-center justify-end gap-1 mt-2">
+<span class="text-[10px] opacity-70">10:42 AM</span>
+<span class="material-symbols-outlined text-secondary text-xs">done_all</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Received Message with Attachment (Sara) -->
+<div class="flex items-end gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full shrink-0" data-alt="A professional portrait of an experienced female engineer with glasses, looking confident in a modern office environment, high-end photography, professional lighting, corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAjyq7yW35MSZ14s48xk0hk9GbVgjvVhk8vmYtHO_l9lzjM1uBFg9K8Exxzm8o_93yxgz7ygLRUuJ0j36lIrDfckiLRsd-dFS-15mdrO1jB7tYf-wYuFQy5ccWtmv23dha3wfjzSTJY1RlapLY0KjK9S_4gKETPwBrahHxDIY2fYiEQZKlWrgvQ2xhJFtMQxW6Pe1tqPFIuiCmOnFeJ3YgIyqOK8A6zaklqcbdrmikitDd1MfOO4-EkMJTWkP2-QxYnn20ZQvHWxE"/>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-primary ml-2">Eng. Sara</span>
+<div class="bg-white p-4 shadow-sm border border-outline-variant/30 chat-bubble-received space-y-4">
+<p class="text-body-md text-on-surface">I've uploaded the updated seismic calculations for the south wing. Please review the attached DWG for the reinforcement adjustments.</p>
+<!-- Engineering Attachment -->
+<div class="p-3 bg-surface-container rounded-lg border border-outline-variant/50 flex items-center gap-4 group cursor-pointer hover:border-secondary transition-all">
+<div class="w-12 h-12 bg-primary-container rounded-md flex items-center justify-center text-secondary-fixed shrink-0">
+<span class="material-symbols-outlined text-3xl">architecture</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-sm font-bold text-primary truncate">Structural_Phase_II_Final.dwg</p>
+<p class="text-[11px] text-outline uppercase tracking-tighter">24.5 MB • AutoCAD Drawing</p>
+</div>
+<button class="px-3 py-1.5 bg-primary text-on-primary text-[11px] font-bold rounded-md hover:bg-primary/90 transition-colors">VIEW BIM</button>
+</div>
+<span class="text-[10px] text-outline mt-2 block text-right">12:45 PM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 bg-white border-t border-outline-variant">
+<div class="max-w-4xl mx-auto">
+<div class="bg-surface-container-low rounded-xl border border-outline-variant shadow-inner focus-within:ring-1 focus-within:ring-primary/20 transition-all overflow-hidden">
+<div class="px-4 py-2 flex items-center gap-2 border-b border-outline-variant/50 bg-white">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">format_bold</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">format_italic</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-sm">link</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-colors ml-auto"><span class="material-symbols-outlined text-sm">code</span></button>
+</div>
+<div class="flex items-end gap-3 p-4">
+<button class="mb-1 p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-body-md resize-none py-2 max-h-32 custom-scrollbar" placeholder="Type your message..." rows="1"></textarea>
+<button class="mb-1 p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">add_reaction</span>
+</button>
+<button class="mb-1 bg-primary text-on-primary p-3 rounded-lg hover:bg-primary/90 shadow-md active:scale-95 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Detail Panel -->
+<aside class="w-80 border-l border-outline-variant bg-surface-bright flex flex-col">
+<div class="p-8 flex flex-col items-center text-center border-b border-outline-variant">
+<div class="w-20 h-20 rounded-2xl bg-primary-container flex items-center justify-center text-secondary-fixed mb-4 shadow-lg">
+<span class="material-symbols-outlined text-4xl">apartment</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-1">Al-Majd Tower</h4>
+<p class="text-body-sm text-on-surface-variant">Structural Engineering Team</p>
+<div class="flex gap-2 mt-6">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-white transition-colors"><span class="material-symbols-outlined">star</span></button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-white transition-colors"><span class="material-symbols-outlined">notifications_off</span></button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-white transition-colors"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Collapsible Sections -->
+<div class="p-6 space-y-6">
+<!-- Members Section -->
+<div>
+<button class="flex items-center justify-between w-full mb-4">
+<span class="font-label-md text-label-md text-primary uppercase">Team Members (12)</span>
+<span class="material-symbols-outlined text-outline">expand_less</span>
+</button>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="A professional portrait of an experienced female engineer with glasses, looking confident in a modern office environment, high-end photography, professional lighting, corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVOnbJ5CIabEvK_m3zroRzozznQyJNWiCttsfHQ3guFCtorBjwXyUfZiYUCCYBFmmEEGEF8YnKnwSPBs3GmA1gtJIQP-yjXeuL5FUGyZCBj4HEfftMqonMK7W3GdHUe5HvM-trTXmEoDdcV2ApMf4Sc9OB1FLkYsZfgiwDyRlv0jBaqssjrUcAsDgtnXIO_Tf9hdIHzOX-_JRXBP_02g_vyNUFwlfvG0NpjJoS5BKjWBjGfyaCRLcHm-2KJZWkVpN9re6sc-EspVc"/>
+<div class="flex-1">
+<p class="text-body-sm font-medium text-primary">Eng. Sara <span class="text-xs font-normal text-outline">(Lead)</span></p>
+<p class="text-[11px] text-green-600">Online</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="A portrait of a male client in formal business attire, Khalid, looking professional and trustworthy, warm office lighting, corporate photography style, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO3ns2g1zZiGYZpZ6smr1CQm6q3WkkT7QoH88BAv0HuhZ4zoeQiFUXusA7plbrwBhlL04Tm2BH10cQbNfGSDj9Xl0fmG0G_gOTAzmAF6gAXjzcKSsCFD_Cv5oCz-g_DSIiFNb9Vh4zYHTwSKMhE5R0OyAnZS4CuMuG2VmPfRF33cV7hSDZ4CX-dFivkHJ_bp9P4CItc0jNeiC6yJ4dKUe0jEdJknaMBOPvwkfsCdWJa0CFMki5xJBniKz9Ee0X_a_z_92EkTFqbRw"/>
+<div class="flex-1">
+<p class="text-body-sm font-medium text-primary">Client Khalid</p>
+<p class="text-[11px] text-outline">Away</p>
+</div>
+</div>
+<button class="w-full py-2 text-[11px] font-bold text-secondary text-center hover:underline uppercase tracking-wider">View All Members</button>
+</div>
+</div>
+<!-- Shared Files Section -->
+<div>
+<button class="flex items-center justify-between w-full mb-4">
+<span class="font-label-md text-label-md text-primary uppercase">Recent Assets</span>
+<span class="material-symbols-outlined text-outline">expand_more</span>
+</button>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white transition-colors cursor-pointer group">
+<div class="w-10 h-10 bg-error/10 rounded flex items-center justify-center text-error">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[12px] font-bold text-primary truncate">Site_Survey_Final.pdf</p>
+<p class="text-[10px] text-outline">Aug 12 • 4.2 MB</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white transition-colors cursor-pointer">
+<div class="w-10 h-10 bg-primary/10 rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[12px] font-bold text-primary truncate">Structural_Phase_II.dwg</p>
+<p class="text-[10px] text-outline">Today • 24.5 MB</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pinned Items -->
+<div>
+<button class="flex items-center justify-between w-full mb-4">
+<span class="font-label-md text-label-md text-primary uppercase">Pinned Items (3)</span>
+<span class="material-symbols-outlined text-outline">expand_more</span>
+</button>
+<div class="p-3 bg-secondary-container/20 rounded-lg border-l-4 border-secondary">
+<p class="text-[11px] text-secondary font-bold mb-1 uppercase tracking-tighter">Budget Milestone</p>
+<p class="text-body-sm text-primary line-clamp-2">"The budget looks good, but let's double check the material procurement..."</p>
+<p class="text-[10px] text-outline mt-2">Pinned by Admin • 2h ago</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<script>
+        // Simple micro-interaction for the sidebar active state
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('border-l-4', 'border-secondary-container', 'text-secondary-container', 'bg-surface-container-highest/10');
+                    l.classList.add('text-on-primary-container/70');
+                });
+                this.classList.remove('text-on-primary-container/70');
+                this.classList.add('border-l-4', 'border-secondary-container', 'text-secondary-container', 'bg-surface-container-highest/10');
+            });
+        });
+
+        // Textarea auto-resize
+        const tx = document.querySelector('textarea');
+        tx.addEventListener('input', OnInput, false);
+        function OnInput() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        }
+    </script>
+</body></html>

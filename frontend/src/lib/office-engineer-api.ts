@@ -1,0 +1,4 @@
+import { OfficeApiError } from './office-api';
+const call=async<T>(path:string,init:RequestInit={})=>{const r=await fetch(`/api/engineer/office${path}`,{credentials:'include',headers:{Accept:'application/json',...init.headers},...init});const body=await r.text();const value=body?JSON.parse(body) as T & {message?:string}:null;if(!r.ok)throw new OfficeApiError(value?.message??`Request failed (${r.status}).`,r.status);return value as T;};
+export const engineerApi=<T,>(path:string)=>call<T>(path);
+export const engineerMutation=async<T>(path:string,init:RequestInit)=>{const c=await fetch('/api/csrf-token',{credentials:'include',headers:{Accept:'application/json'}});const token=(await c.json() as {token:string}).token;return call<T>(path,{...init,headers:{'X-CSRF-TOKEN':token,...init.headers}});};

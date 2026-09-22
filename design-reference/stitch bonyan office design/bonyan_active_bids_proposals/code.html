@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bid Management | Bonyan AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#768ba3",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#795a01",
+            "on-secondary-fixed-variant": "#5b4300",
+            "on-secondary-fixed": "#251a00",
+            "surface-container": "#edeef0",
+            "surface-bright": "#f8f9fb",
+            "primary-fixed-dim": "#b5c8e5",
+            "primary-fixed": "#d3e4ff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e1e2e4",
+            "surface-container-low": "#f2f4f6",
+            "primary": "#000b1b",
+            "tertiary-container": "#0c2337",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#44474d",
+            "on-primary-fixed": "#081c32",
+            "on-primary-fixed-variant": "#364860",
+            "secondary-fixed-dim": "#eac166",
+            "inverse-primary": "#b5c8e5",
+            "secondary": "#785a00",
+            "surface": "#f8f9fb",
+            "secondary-container": "#ffd577",
+            "outline": "#74777d",
+            "on-tertiary-fixed-variant": "#34495e",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "surface-tint": "#4e5f78",
+            "on-primary-container": "#788aa4",
+            "secondary-fixed": "#ffdf9c",
+            "surface-dim": "#d9dadc",
+            "inverse-surface": "#2e3132",
+            "outline-variant": "#c4c6cd",
+            "on-background": "#191c1e",
+            "tertiary": "#000c19",
+            "tertiary-fixed": "#cfe5ff",
+            "primary-container": "#0f2238",
+            "on-tertiary-fixed": "#051d30",
+            "background": "#f8f9fb",
+            "tertiary-fixed-dim": "#b3c9e2",
+            "inverse-on-surface": "#f0f1f3",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#e1e2e4",
+            "surface-container-high": "#e7e8ea",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sidebar-collapsed": "72px",
+            "lg": "24px",
+            "xs": "4px",
+            "sm": "8px",
+            "md": "16px",
+            "2xl": "48px",
+            "xl": "32px",
+            "sidebar-width": "260px",
+            "container-max": "1440px",
+            "base": "4px"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fb;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .kanban-column {
+      min-width: 320px;
+      max-width: 320px;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #e1e2e4;
+      border-radius: 10px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+    }
+    .status-dot-pulse {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- Side Navigation Bar -->
+<aside class="docked fixed left-0 top-0 h-screen w-sidebar-width bg-primary-container flex flex-col py-lg shadow-sm z-50">
+<div class="px-md mb-2xl">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary-container">Bonyan AI</h1>
+<p class="text-[10px] font-label-md text-on-primary-container opacity-60 uppercase tracking-widest">Architectural Intelligence</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-xs px-sm overflow-y-auto custom-scrollbar">
+<!-- Active Item: Projects (Closest semantic match to Bid Management context) -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors bg-primary dark:bg-surface-container-high text-secondary-container font-bold border-l-4 border-secondary-container" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">assignment_late</span>
+<span class="font-label-md text-label-md">Project Requests</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Financial</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span class="font-label-md text-label-md">Engineers</span>
+</a>
+<div class="pt-lg pb-sm px-md text-[10px] font-bold text-on-primary-container opacity-40 uppercase tracking-widest">Workspace</div>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-primary text-on-primary-container opacity-80" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<button class="w-full py-md bg-secondary text-on-primary font-bold rounded-xl flex items-center justify-center gap-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>Quick Create</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-sidebar-width min-h-screen flex flex-col">
+<!-- Top Nav Bar -->
+<header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-lg py-md flex justify-between items-center w-full">
+<div class="flex items-center gap-xl w-1/2">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md focus:ring-2 focus:ring-primary focus:outline-none" placeholder="Search bids, projects, or clients..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="relative p-sm text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">mail</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm group cursor-pointer">
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary">Eng. Sarah Mitchell</p>
+<p class="text-[10px] text-on-surface-variant">Lead Architect</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female architect in her 40s, wearing modern business attire with a subtle creative flair. She is in a bright, minimalist office setting with blueprints blurred in the background. The lighting is soft and natural, emphasizing a professional yet approachable corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXtTHVN0gRagPA2sGaxUmYyjYeIYzq8ffxfX4BepqvAYJhWgjuoqAdnuxquS-O5bb6lPAeiO6pL12hOhFoCrMMrOvqC47uzzuLtMcEhEtlB4vY20payPqwcH-8eh9bqJO5JbgehsasDAV939OyJhm1e6whuOa0XFwTJOoSwFOMPUTJ0MOB9BjdtVsyW6jvfo4cUO20IHNByyR2jZPO5fo42Fu9pXbmStnAPhlaxsYSOj2ExJTxyBIYACqLWx2-G6LB3e7l2-k_d-wh"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg space-y-lg max-w-container-max mx-auto w-full">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-xs text-label-sm font-label-sm text-on-surface-variant mb-xs">
+<a class="hover:text-primary" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Bid Management</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Active Bid Pipeline</h2>
+<p class="text-on-surface-variant font-body-md">Managing 14 active architectural proposals across 5 stages.</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-md py-xs bg-white shadow-sm rounded-md font-label-md text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span> Kanban
+            </button>
+<button class="px-md py-xs text-on-surface-variant font-label-md flex items-center gap-xs hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span> List
+            </button>
+</div>
+<button class="px-lg py-md bg-primary text-white rounded-xl font-bold flex items-center gap-sm hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+            New Proposal
+          </button>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="flex gap-lg overflow-x-auto pb-xl custom-scrollbar -mx-lg px-lg">
+<!-- Stage: Submitted -->
+<div class="kanban-column flex flex-col gap-md">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Submitted</h3>
+<span class="px-2 py-0.5 bg-surface-container-highest rounded text-[11px] font-bold">4</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="space-y-md">
+<!-- Bid Card 1 -->
+<div class="glass-card p-md rounded-xl shadow-sm hover:shadow-md transition-all cursor-grab active:cursor-grabbing">
+<div class="flex justify-between items-start mb-sm">
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded uppercase tracking-tighter">Commercial</span>
+<span class="text-on-surface-variant text-[11px] flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">timer</span> 12d left
+                </span>
+</div>
+<h4 class="font-headline-sm text-[16px] text-primary mb-1">Skyline Plaza Phase II</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">Vanguard Real Estate</p>
+<div class="flex items-center justify-between py-sm border-t border-outline-variant mt-md">
+<div>
+<p class="text-[10px] uppercase text-on-surface-variant font-bold">Bid Amount</p>
+<p class="font-bold text-primary">$1,240,000</p>
+</div>
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A small avatar of a male project manager with glasses, neutral corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKkwykLW-FmlIfozH5FGAC_WHGLoL236W4WBwc__kx87oKaN7X_63zf66jXtpQzF3q8QkE8WQgf5LVUIO_GEa8DeaBEwgq65C8rkJnfHs06tkf8EpaInzHIL6KekNOu86T-qmIPjTw7MUkE_BzEiDVy-hsjpBaBpyXV0vo2ZzuSwySfzeb4YoC8w3cyVGtvKhO4SwiGn6i_TFj1oa9i8H3SOIKnEDBSDZxthcRgkRcvXP3GPXy4wSwB69vrP6s-VUfWH7jqdfK6Lau"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-secondary text-white text-[10px] flex items-center justify-center font-bold">+2</div>
+</div>
+</div>
+<div class="flex gap-sm mt-md">
+<button class="flex-1 py-sm text-[11px] font-bold text-primary border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">Edit Proposal</button>
+<button class="px-sm py-sm text-error hover:bg-error-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</div>
+<!-- Bid Card 2 -->
+<div class="glass-card p-md rounded-xl shadow-sm hover:shadow-md transition-all cursor-grab">
+<div class="flex justify-between items-start mb-sm">
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded uppercase tracking-tighter">Infrastructure</span>
+<span class="text-on-surface-variant text-[11px] flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">timer</span> 5d left
+                </span>
+</div>
+<h4 class="font-headline-sm text-[16px] text-primary mb-1">Bridgeview Transit Hub</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">City Transit Authority</p>
+<div class="flex items-center justify-between py-sm border-t border-outline-variant mt-md">
+<div>
+<p class="text-[10px] uppercase text-on-surface-variant font-bold">Bid Amount</p>
+<p class="font-bold text-primary">$4,850,000</p>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar icon of a senior engineer with graying hair and professional attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfYDHpjoTzKIPUA63dT3iw5kTVBbW7QyJ7jL-MD3eCfZ0GPgfRLA1pJ5Iia1tchSlmyBcZ42BzSgjG5C5RoIAyYyzKvDjUgypPtaBcr6x4FIhtMcOMwgmULzvDpqyCSpisz3c87ujU46FSHCnnNHGnxdShObHpYYdfWyeokNpeP8poTB3OcoNhyiaDiWBu5nQohkLBa3x-oaHeIWRoozO9nhGxv_gl9C-vK6G6DchApfsD8dld6Rlu4aOIyygT8_Q5C0Mp_IMF5mi6"/>
+</div>
+</div>
+<div class="flex gap-sm mt-md">
+<button class="flex-1 py-sm text-[11px] font-bold text-primary border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">Edit Proposal</button>
+<button class="px-sm py-sm text-error hover:bg-error-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage: Interview -->
+<div class="kanban-column flex flex-col gap-md">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Interview</h3>
+<span class="px-2 py-0.5 bg-surface-container-highest rounded text-[11px] font-bold">3</span>
+</div>
+</div>
+<div class="space-y-md">
+<div class="glass-card p-md rounded-xl shadow-md border-l-4 border-secondary transition-all">
+<div class="flex justify-between items-start mb-sm">
+<span class="px-2 py-0.5 bg-error-container text-error text-[10px] font-bold rounded uppercase tracking-tighter">Urgent</span>
+<span class="text-error text-[11px] font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px] status-dot-pulse">event</span> Today 14:00
+                </span>
+</div>
+<h4 class="font-headline-sm text-[16px] text-primary mb-1">The Oasis Residential Complex</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">Mirage Developments</p>
+<div class="p-sm bg-secondary-container/20 rounded-lg mb-md flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">info</span>
+<p class="text-[11px] text-on-secondary-fixed-variant leading-tight">Clarification requested on LEED certification levels for Phase 1.</p>
+</div>
+<div class="flex items-center justify-between py-sm border-t border-outline-variant">
+<div>
+<p class="text-[10px] uppercase text-on-surface-variant font-bold">Bid Amount</p>
+<p class="font-bold text-primary">$890,000</p>
+</div>
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-container overflow-hidden"><img class="w-full h-full object-cover" data-alt="Avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAdlZeu1PDDgLiQv7t61GdU2TgFJ78gyuc9yCE3mgB1LME_PLMhpmRcoharIJTyRBr0_drphjth0S0jN7P-AUNEUiEY1ITwzVsSe8lnUKYji0x_YdMSclaMgOrEdYtDU_Ymav-dhQE6gL2whGDikVAnHTY7kjDT4DdqhWrxtywSgcjBrRkUTmzpNHPJEFiukjeza_EdNILL1SsPyRbv7rJUclkxg5ScCs57FFMOwsBnDBGD-OeECWwWbb5hbPLa1QpcYcsSLY8a2zt"/></div>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-surface-container overflow-hidden"><img class="w-full h-full object-cover" data-alt="Avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAMncLJPl3mx88qh82qMHJmJHm9kxHc1EhxtTZ85Cy5EYdqfIgZgkl8RRcWc2bP3LwkC_mWaiJyvoftbxSiajJd0UwupcjSNtaxrJgYwFr6LO54J1Qe15FcbQs_gxwmQyhMpj2dAAuIgYydcw7qYmQCMni607giWXqA9ZoUcRtYkzoqZGTcou6sSRlvNqQdglwmgBXjuS_ebRm2cTLM8LWZqZIAfAOgG3lKZPFz-Fmk8nbuqxuP_kgqIIbVJXwPrGKCVsRgyiMWDwK"/></div>
+</div>
+</div>
+<div class="flex gap-sm mt-md">
+<button class="flex-1 py-md bg-secondary text-on-primary text-[12px] font-bold rounded-lg hover:opacity-90 transition-all">Join Briefing</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage: Negotiation -->
+<div class="kanban-column flex flex-col gap-md">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Negotiation</h3>
+<span class="px-2 py-0.5 bg-surface-container-highest rounded text-[11px] font-bold">2</span>
+</div>
+</div>
+<div class="space-y-md">
+<div class="glass-card p-md rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-sm">
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded uppercase">Industrial</span>
+<span class="text-on-surface-variant text-[11px] flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">handshake</span> Counter-offer
+                </span>
+</div>
+<h4 class="font-headline-sm text-[16px] text-primary mb-1">Global Logistics Hub</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">Nexus Corp</p>
+<div class="flex items-center justify-between py-sm border-t border-outline-variant mt-md">
+<div>
+<p class="text-[10px] uppercase text-on-surface-variant font-bold">Current Offer</p>
+<p class="font-bold text-primary">$2,100,000</p>
+</div>
+</div>
+<div class="flex gap-sm mt-md">
+<button class="flex-1 py-sm text-[11px] font-bold text-primary border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">Review Terms</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stage: Won -->
+<div class="kanban-column flex flex-col gap-md">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Won</h3>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-[11px] font-bold">2</span>
+</div>
+</div>
+<div class="space-y-md">
+<div class="bg-green-50/50 border border-green-200 p-md rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<span class="px-2 py-0.5 bg-green-200 text-green-800 text-[10px] font-bold rounded uppercase">Residential</span>
+<span class="text-green-600 text-[11px] font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Finalized
+                </span>
+</div>
+<h4 class="font-headline-sm text-[16px] text-primary mb-1">Oakwood Luxury Villas</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">Harbor Group</p>
+<button class="w-full py-sm bg-primary text-white text-[11px] font-bold rounded-lg hover:bg-primary-container transition-colors">Initiate Project</button>
+</div>
+</div>
+</div>
+<!-- Stage: Lost -->
+<div class="kanban-column flex flex-col gap-md opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all">
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Lost</h3>
+<span class="px-2 py-0.5 bg-error-container text-error rounded text-[11px] font-bold">3</span>
+</div>
+</div>
+<div class="space-y-md">
+<div class="glass-card p-md rounded-xl shadow-sm">
+<h4 class="font-headline-sm text-[16px] text-primary mb-1">Apex Research Center</h4>
+<p class="text-label-sm text-on-surface-variant mb-sm">BioTech Labs</p>
+<p class="text-[10px] text-error font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">cancel</span> Lost to: Vertex Arch
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Summary Cards (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg pt-2xl">
+<div class="col-span-1 md:col-span-2 bg-primary-container text-on-primary-container p-xl rounded-2xl flex items-center justify-between relative overflow-hidden">
+
+<div class="relative z-10">
+<p class="text-secondary-container font-label-md uppercase tracking-widest mb-xs">Success Rate</p>
+<h3 class="font-display-lg text-display-lg leading-none mb-sm">68.4%</h3>
+<p class="text-on-primary-container opacity-60 text-body-md">+12% increase from last quarter</p>
+</div>
+<div class="relative z-10 h-24 w-32 flex items-end gap-1">
+<div class="w-4 bg-secondary-container rounded-t h-[40%]"></div>
+<div class="w-4 bg-secondary-container rounded-t h-[60%]"></div>
+<div class="w-4 bg-secondary-container rounded-t h-[45%]"></div>
+<div class="w-4 bg-secondary-container rounded-t h-[80%]"></div>
+<div class="w-4 bg-secondary-container rounded-t h-[100%]"></div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-xl rounded-2xl">
+<p class="text-on-surface-variant font-label-md uppercase tracking-widest mb-xs">Total Pipeline</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">$18.4M</h3>
+<div class="mt-md flex items-center gap-sm">
+<span class="text-green-600 flex items-center font-bold text-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 4.2%
+            </span>
+<span class="text-on-surface-variant text-label-sm">vs last month</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-xl rounded-2xl">
+<p class="text-on-surface-variant font-label-md uppercase tracking-widest mb-xs">Decision Pending</p>
+<h3 class="font-headline-lg text-headline-lg text-primary">09</h3>
+<div class="mt-md flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary text-white text-[10px] flex items-center justify-center font-bold">5d</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary text-white text-[10px] flex items-center justify-center font-bold">12d</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-outline text-white text-[10px] flex items-center justify-center font-bold">2w</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-outline-variant bg-background py-lg px-xl flex flex-row justify-between items-center w-full">
+<div class="flex flex-col">
+<p class="font-label-md text-label-md font-bold text-primary">Bonyan Architectural Intelligence</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">© 2024 Bonyan Architectural Intelligence. All rights reserved.</p>
+</div>
+<div class="flex gap-xl">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity" href="#">Contact Support</a>
+</div>
+</footer>
+</main>
+<!-- Interactive Withdraw Confirmation Overlay (Hidden by Default) -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-[60] hidden flex items-center justify-center" id="modal-backdrop">
+<div class="bg-white rounded-2xl shadow-2xl p-xl max-w-sm w-full mx-md">
+<div class="w-12 h-12 bg-error-container text-error rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-[28px]">warning</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-sm">Withdraw Bid?</h3>
+<p class="text-on-surface-variant font-body-md mb-xl">Are you sure you want to withdraw the bid for <span class="font-bold">Skyline Plaza Phase II</span>? This action cannot be undone.</p>
+<div class="flex gap-md">
+<button class="flex-1 py-md border border-outline-variant rounded-xl font-bold hover:bg-surface-container-low transition-colors" onclick="closeModal()">Cancel</button>
+<button class="flex-1 py-md bg-error text-white rounded-xl font-bold hover:bg-red-700 transition-colors" onclick="confirmWithdraw()">Withdraw</button>
+</div>
+</div>
+</div>
+<script>
+    function openModal() {
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+    function confirmWithdraw() {
+      alert('Bid withdrawal request submitted.');
+      closeModal();
+    }
+
+    // Assigning the trigger to some elements
+    document.querySelectorAll('.text-error').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal();
+      });
+    });
+  </script>
+</body></html>

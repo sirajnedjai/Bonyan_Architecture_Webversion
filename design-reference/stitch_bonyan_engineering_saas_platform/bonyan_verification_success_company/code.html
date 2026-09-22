@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Prime Verification Success</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .prime-gradient {
+            background: linear-gradient(135deg, #785a00 0%, #ffdf9c 50%, #785a00 100%);
+            background-size: 200% 200%;
+            animation: shimmer 5s ease infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 228, 232, 0.5);
+        }
+        .bento-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 12px 32px rgba(15, 34, 56, 0.08);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#d3e4ff",
+                      "on-secondary-fixed-variant": "#5b4300",
+                      "surface-container": "#e3efff",
+                      "on-secondary-fixed": "#251a00",
+                      "on-secondary-container": "#795a01",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#a3835b",
+                      "secondary": "#785a00",
+                      "on-surface-variant": "#44474d",
+                      "on-primary-fixed": "#081c32",
+                      "tertiary-container": "#311d01",
+                      "primary": "#000b1b",
+                      "text-primary": "#2F343D",
+                      "surface-dim": "#c6dcf7",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "outline": "#74777d",
+                      "on-tertiary-fixed-variant": "#5b4220",
+                      "background-subtle": "#F7F8FA",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#e5c094",
+                      "inverse-on-surface": "#e8f1ff",
+                      "primary-container": "#0f2238",
+                      "on-tertiary-fixed": "#2a1800",
+                      "background": "#f7f9ff",
+                      "surface-white": "#FFFFFF",
+                      "on-background": "#051d30",
+                      "tertiary-fixed": "#ffddb6",
+                      "surface-bright": "#f7f9ff",
+                      "primary-fixed-dim": "#b5c8e5",
+                      "on-error-container": "#93000a",
+                      "status-warning": "#B47818",
+                      "inverse-primary": "#b5c8e5",
+                      "status-success": "#2D8A39",
+                      "secondary-fixed-dim": "#eac166",
+                      "on-primary-fixed-variant": "#364860",
+                      "on-surface": "#051d30",
+                      "text-secondary": "#5E738A",
+                      "surface-container-low": "#edf4ff",
+                      "surface-container-highest": "#cfe5ff",
+                      "surface-tint": "#4e5f78",
+                      "on-primary-container": "#788aa4",
+                      "secondary-fixed": "#ffdf9c",
+                      "secondary-container": "#ffd577",
+                      "surface": "#f7f9ff",
+                      "surface-variant": "#cfe5ff",
+                      "surface-container-high": "#d9eaff",
+                      "border-light": "#E1E4E8",
+                      "tertiary": "#130800",
+                      "outline-variant": "#c4c6cd",
+                      "inverse-surface": "#1d3246"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "container-max-width": "1440px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background-subtle font-body-md text-text-primary min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="bg-primary text-on-primary font-body-md text-body-md shadow-md fixed top-0 left-0 right-0 z-50 flex justify-between items-center w-full px-margin-desktop py-4">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-primary">Bonyan</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-primary-container font-medium hover:text-secondary-fixed transition-colors" href="#">Dashboard</a>
+<a class="text-on-primary-container font-medium hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+<a class="text-on-primary-container font-medium hover:text-secondary-fixed transition-colors" href="#">Financials</a>
+<a class="text-secondary-fixed font-bold border-b-2 border-secondary-fixed" href="#">Verification</a>
+</div>
+<div class="flex items-center gap-4 ml-8">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors" data-icon="settings">settings</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior structural engineer in a clean, modern corporate office environment. The person is wearing a navy blue suit and smiling confidently. The lighting is soft and natural, emphasizing a high-trust, professional Bonyan brand identity with a bright light-mode aesthetic and premium architectural focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBloXHMN1JoupBdJQ7vqXqrVUuS45dVs4igmYkMTAEhbpNUeX0oLQbYmvOFRBzo9AkpbOF_4X_zLUoHKN3K99EclgHIkaBhbCjXSxRcIq8Nepocf5zJsEdS40pR2Tc8vTE3wztwQCMlA9vdGN0TibKaguC_7UGo-higvNWXKFDQ41eA_4JGMyofySDb6YQpUDByFjLCwbZjxLZKxgrJg6Y74hutXRyP6Fm4oDrcyNlnBnr12L_g3CoCpKd318CBcqgTcJ5NbYf-Zeru"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-16 px-4 md:px-margin-desktop max-w-[1440px] mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Success Column: Identity & Confirmation -->
+<div class="lg:col-span-7 flex flex-col justify-center items-start space-y-8 animate-fade-in">
+<!-- Verified Badge Container -->
+<div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-surface-white shadow-sm border border-secondary-fixed/30 overflow-hidden relative">
+<div class="absolute inset-0 prime-gradient opacity-10"></div>
+<span class="material-symbols-outlined text-secondary font-bold text-3xl" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-headline-sm text-headline-sm text-secondary uppercase tracking-widest">Verified Prime Vendor</span>
+</div>
+<div class="space-y-4">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight leading-tight">
+                        Welcome to the <span class="text-secondary">Prime Tier</span>
+</h1>
+<p class="font-body-lg text-body-lg text-text-secondary max-w-xl">
+                        Your company is now officially verified and ready to bid on government and large-scale private developments. Access premium infrastructure projects and exclusive engineering mandates today.
+                    </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-lg font-headline-sm hover:bg-primary-container transition-all flex items-center justify-center gap-3 shadow-lg shadow-primary/20 active:scale-95">
+                        Explore Available Tenders
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-surface-white text-primary border border-border-light rounded-lg font-headline-sm hover:bg-background-subtle transition-all flex items-center justify-center gap-3 active:scale-95">
+                        Manage Office Profile
+                        <span class="material-symbols-outlined" data-icon="business">business</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Visual Accent & Quick Stats -->
+<div class="lg:col-span-5 relative">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl relative border-4 border-surface-white group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A futuristic architectural blueprint rendering of a sustainable skyscraper complex. The visual style is high-end engineering with clean white lines, golden structural highlights, and sophisticated depth. The environment looks like a high-performance productivity tool workspace, featuring minimalist AEC aesthetics and precise structural geometry under soft, ambient studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyqOSUzBfIgTR9LPU8vcqDRDSPIY5_fjdrayBKcqg5TZHATpJnXMEVBXHNNkvkKOLQLgSkXvYcSjSBFnj0BB3sKTVXiLL5FOFFS0XaHKp5cSx6JJzZOzBQCeRfj6yMdB6vSHoDi9HN7dyBq0oPFEbAJK7yENBsFLuswQ7_-66mjHKqCEKiYABWo1HwHk4mPGptBomiuaFGmSXlbxSrmHuk-GquqwixCrFbfJxnYVbglA-nr04oxa5rxWzyhZkzvWAsX6m6qYYaK3_3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<div class="glass-card p-6 rounded-xl border-secondary-fixed/20">
+<p class="text-secondary font-bold mb-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span>
+                                LIVE MANDATE
+                            </p>
+<h3 class="text-white font-headline-md">Metropolitan Rail Expansion</h3>
+<p class="text-white/70 text-body-md mt-1">Tier-1 Engineering Partners Only</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Prime Benefits Bento Grid -->
+<div class="lg:col-span-12 mt-12">
+<div class="flex items-end justify-between mb-8 border-b border-border-light pb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Prime Benefits</h2>
+<p class="text-text-secondary">Exclusive advantages for verified Bonyan members</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Benefit 1 -->
+<div class="bento-item bg-surface-white p-8 rounded-xl border-t-2 border-secondary shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">0% Escrow Fees</h3>
+<p class="text-text-secondary">Save significantly on overhead with zero processing fees for your first 3 major projects.</p>
+<div class="mt-6 flex items-center text-secondary font-bold gap-2 cursor-pointer hover:underline">
+                            View Terms <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="bento-item bg-surface-white p-8 rounded-xl border-t-2 border-secondary shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="support_agent">support_agent</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Direct PMO Line</h3>
+<p class="text-text-secondary">Bypass standard support with a direct 24/7 line to our dedicated Project Management Office.</p>
+<div class="mt-6 flex items-center text-secondary font-bold gap-2 cursor-pointer hover:underline">
+                            Meet Your PM <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="bento-item bg-surface-white p-8 rounded-xl border-t-2 border-secondary shadow-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Priority Matchmaking</h3>
+<p class="text-text-secondary">Our AI algorithm prioritizes your firm for tenders that match your specific engineering expertise.</p>
+<div class="mt-6 flex items-center text-secondary font-bold gap-2 cursor-pointer hover:underline">
+                            Configure Matches <span class="material-symbols-outlined text-sm" data-icon="tune">tune</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Navigation Shell (Hidden on Mobile) -->
+<nav class="fixed left-0 top-0 bottom-0 flex flex-col pt-24 pb-8 px-4 bg-surface-container-low border-r border-border-light w-[260px] hidden xl:flex">
+<div class="mb-8 px-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">Bonyan Engineering</h2>
+<p class="text-text-secondary text-body-md">Premium Tier</p>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary font-semibold rounded-lg hover:bg-surface-container-high transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary font-semibold rounded-lg hover:bg-surface-container-high transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+                Projects
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary font-semibold rounded-lg hover:bg-surface-container-high transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Resource Hub
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary font-semibold rounded-lg hover:bg-surface-container-high transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Financials
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-l-4 border-secondary bg-surface-container-high rounded-r-lg transition-transform duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                Verification
+            </a>
+</div>
+<div class="mt-auto space-y-4">
+<div class="bg-secondary-fixed/20 p-4 rounded-xl border border-secondary/20">
+<p class="text-on-secondary-fixed-variant font-bold text-xs uppercase tracking-wider mb-2">Active Plan</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-bold">Prime Partner</span>
+<span class="material-symbols-outlined text-secondary" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div class="border-t border-border-light pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-text-secondary font-semibold rounded-lg hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                    Help Center
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-error font-semibold rounded-lg hover:bg-error-container" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    Sign Out
+                </a>
+</div>
+</div>
+</nav>
+<!-- Success Celebration Effect (Optional micro-interaction) -->
+<script>
+        // Simple confetti or entrance effect logic could be added here
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Bonyan Prime Verification Success Loaded');
+            // Adding a subtle entrance animation to the cards
+            const items = document.querySelectorAll('.bento-item');
+            items.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    item.style.transition = 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 400 + (index * 150));
+            });
+        });
+    </script>
+</body></html>

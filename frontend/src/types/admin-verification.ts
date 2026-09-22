@@ -1,0 +1,9 @@
+export type AdminVerificationStatus = 'not_submitted' | 'submitted' | 'under_review' | 'approved' | 'rejected';
+export interface AdminVerificationEngineer { name: string | null; specialization: { id: number; name: string } | null; headline: string | null; bio: string | null; location: string | null; years_of_experience: number; availability: string | null; office_affiliation: { id: number; name: string } | null; }
+export interface AdminVerificationSummary { id: number; verification_status: AdminVerificationStatus; verification_note: string | null; engineer: AdminVerificationEngineer; created_at: string | null; updated_at: string | null; }
+export type AdminVerificationDetail = AdminVerificationSummary;
+export interface AdminOfficeVerification { id: number; verification_status: AdminVerificationStatus; verification_note: string | null; office: { name: string; headline: string | null; description: string | null; location: string | null; phone: string | null; website: string | null; category: { id: number; name: string } | null; specializations: string[] }; created_at: string | null; updated_at: string | null; }
+export type AdminAccountType = 'client' | 'independent_engineer' | 'office_engineer' | 'engineering_office';
+export type AdminVerificationDisplayStatus = AdminVerificationStatus | 'covered_by_office' | 'not_applicable';
+export interface AdminVerificationAccountSummary { id: number; display_name: string; account_type: AdminAccountType; workspace_type: string; verification_status: AdminVerificationDisplayStatus; verification_label: string; can_review: boolean; review_path: string | null; office_name: string | null; office_verification_label: string | null; }
+export interface AdminVerificationAccountPage { data: AdminVerificationAccountSummary[]; current_page: number; last_page: number; per_page: number; total: number; }

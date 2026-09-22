@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Document Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fb",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-container": "#edeef0",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#795a01",
+                    "on-tertiary-container": "#768ba3",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary": "#785a00",
+                    "inverse-primary": "#b5c8e5",
+                    "on-primary-fixed-variant": "#364860",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-surface-variant": "#44474d",
+                    "on-primary-fixed": "#081c32",
+                    "on-surface": "#191c1e",
+                    "tertiary-container": "#0c2337",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-low": "#f2f4f6",
+                    "primary": "#000b1b",
+                    "surface-dim": "#d9dadc",
+                    "secondary-fixed": "#ffdf9c",
+                    "surface-tint": "#4e5f78",
+                    "on-primary-container": "#788aa4",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#34495e",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#ffd577",
+                    "outline": "#74777d",
+                    "surface-variant": "#e1e2e4",
+                    "surface-container-high": "#e7e8ea",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0f2238",
+                    "on-tertiary-fixed": "#051d30",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed-dim": "#b3c9e2",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-fixed": "#cfe5ff",
+                    "outline-variant": "#c4c6cd",
+                    "on-background": "#191c1e",
+                    "tertiary": "#000c19",
+                    "inverse-surface": "#2e3132"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sidebar-collapsed": "72px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "container-max": "1440px",
+                    "xl": "32px",
+                    "sidebar-width": "260px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .file-row:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transform: translateY(-1px);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar Implementation -->
+<header class="fixed top-0 right-0 left-0 z-50 flex justify-between items-center px-lg h-16 bg-surface-container-lowest shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Bonyan</span>
+</div>
+<div class="flex-1 max-w-xl mx-xl hidden md:flex items-center bg-surface-container-low px-md py-xs rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-body-md">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md text-on-surface ml-sm" placeholder="Search architectural documents..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant p-sm hover:bg-surface-container rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant p-sm hover:bg-surface-container rounded-full transition-colors">help</button>
+<button class="material-symbols-outlined text-on-surface-variant p-sm hover:bg-surface-container rounded-full transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full bg-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a senior project manager in a clean, modern architectural firm office. Soft natural lighting from floor-to-ceiling windows illuminates the scene, maintaining a sophisticated and authoritative corporate aesthetic with deep blues and neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkMa0JbFTc0WrIlFsKbdfAfkmVdsxCiyPbba6jCvquDYD0kuEjBU_T3aOeaAwd0oh-26i-mN3Kp0O1_pSHvxQtfYuSc7_Nwo51UoKmlss0qt1gIZ9xecPn42m6EMJH_hU63DzGgXvi2YwQOcC8iJmtkli8WHhUh1QDG-hzVpU9kErOxKFhoLf-Xd9JagBh5TyvXPqF3S1DV-7F5SfUSQF-4X508Vd0q8Mnhwz8onp88utpIXInRme6Mr6keEqwRqmFy2zeb3MZ5Wgx"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Implementation -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width flex flex-col p-md z-40 bg-primary shadow-md">
+<div class="pt-20 pb-lg flex flex-col gap-xs">
+<div class="flex items-center gap-sm px-sm py-md">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-secondary-fixed">Bonyan AI</h2>
+<p class="font-label-md text-[10px] text-primary-fixed-dim uppercase tracking-wider">Architectural Intelligence</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-sm p-sm text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-sm p-sm text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">architecture</span>
+                Projects
+            </a>
+<a class="flex items-center gap-sm p-sm text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">engineering</span>
+                Engineers
+            </a>
+<a class="flex items-center gap-sm p-sm text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">mail</span>
+                Messages
+            </a>
+<a class="flex items-center gap-sm p-sm bg-secondary-container text-on-secondary-container rounded-lg font-bold font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+                Documents
+            </a>
+<a class="flex items-center gap-sm p-sm text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Calendar
+            </a>
+</nav>
+<div class="mt-auto pt-lg border-t border-on-primary-fixed-variant space-y-1">
+<a class="flex items-center gap-sm p-sm text-primary-fixed-dim hover:text-white transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+<a class="flex items-center gap-sm p-sm text-primary-fixed-dim hover:text-white transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width pt-16 min-h-screen bg-surface-bright">
+<div class="max-w-container-max mx-auto p-lg">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Documents</h1>
+<p class="text-on-surface-variant font-body-md">Manage blueprints, contracts, and technical specifications.</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-lg py-md rounded-lg font-bold flex items-center gap-sm hover:bg-secondary transition-all shadow-sm active:scale-95">
+<span class="material-symbols-outlined">upload_file</span>
+                    Upload Document
+                </button>
+</div>
+<!-- Dashboard Body -->
+<div class="flex gap-lg">
+<!-- Category Sidebar -->
+<nav class="w-64 flex flex-col gap-xs sticky top-24 h-fit">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase px-sm py-xs mb-xs">Categories</h3>
+<a class="group flex items-center justify-between p-sm rounded-lg bg-white border border-outline-variant text-primary font-bold shadow-sm" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="font-body-md">All Documents</span>
+</div>
+<span class="text-label-sm text-on-surface-variant bg-surface-container px-xs rounded">142</span>
+</a>
+<a class="group flex items-center justify-between p-sm rounded-lg text-on-surface-variant hover:bg-white hover:shadow-sm transition-all" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-body-md">Project Blueprints</span>
+</div>
+<span class="text-label-sm opacity-0 group-hover:opacity-100 transition-opacity">48</span>
+</a>
+<a class="group flex items-center justify-between p-sm rounded-lg text-on-surface-variant hover:bg-white hover:shadow-sm transition-all" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md">Financials</span>
+</div>
+<span class="text-label-sm opacity-0 group-hover:opacity-100 transition-opacity">12</span>
+</a>
+<a class="group flex items-center justify-between p-sm rounded-lg text-on-surface-variant hover:bg-white hover:shadow-sm transition-all" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Shared with Me</span>
+</div>
+<span class="text-label-sm opacity-0 group-hover:opacity-100 transition-opacity">25</span>
+</a>
+<a class="group flex items-center justify-between p-sm rounded-lg text-on-surface-variant hover:bg-white hover:shadow-sm transition-all" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-body-md">Archive</span>
+</div>
+<span class="text-label-sm opacity-0 group-hover:opacity-100 transition-opacity">57</span>
+</a>
+<div class="mt-lg pt-lg border-t border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase px-sm py-xs mb-xs">Storage</h3>
+<div class="px-sm">
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden mb-xs">
+<div class="h-full bg-secondary w-[72%]"></div>
+</div>
+<div class="flex justify-between text-[11px] font-label-md text-on-surface-variant">
+<span>7.2 GB of 10 GB used</span>
+<a class="text-secondary font-bold hover:underline" href="#">Upgrade</a>
+</div>
+</div>
+</div>
+</nav>
+<!-- Documents Table Area -->
+<div class="flex-1">
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<!-- Table Header Controls -->
+<div class="p-md flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant font-label-md text-label-md border border-outline-variant px-sm py-xs rounded hover:bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                    Filters
+                                </div>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-md text-label-md border border-outline-variant px-sm py-xs rounded hover:bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                                    Sort: Newest
+                                </div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing 1-12 of 142 documents</span>
+</div>
+<!-- Data Table -->
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary-container text-[#5E738A] font-label-md text-label-md uppercase tracking-wider">
+<th class="px-md py-md font-medium border-b border-outline-variant">Document Name</th>
+<th class="px-md py-md font-medium border-b border-outline-variant">Type</th>
+<th class="px-md py-md font-medium border-b border-outline-variant">Related Project</th>
+<th class="px-md py-md font-medium border-b border-outline-variant">Last Modified</th>
+<th class="px-md py-md font-medium border-b border-outline-variant">Owner</th>
+<th class="px-md py-md font-medium border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 (PDF) -->
+<tr class="file-row transition-all duration-200 group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex items-center justify-center bg-error-container/20 text-error rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+</div>
+<div>
+<div class="font-body-md font-bold text-primary">Floor_Plan_Main_Lobby_V2.pdf</div>
+<div class="text-[11px] text-on-surface-variant">3.4 MB • High Resolution</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs rounded bg-surface-container text-on-surface-variant text-label-sm font-bold uppercase">Blueprint</span>
+</td>
+<td class="px-md py-md">
+<div class="font-body-md text-primary">Skyline Residence</div>
+</td>
+<td class="px-md py-md text-on-surface-variant font-body-md">Oct 24, 2023</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-secondary text-[10px] flex items-center justify-center text-white font-bold">AS</div>
+<span class="font-body-md text-on-surface">Amir S.</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors" title="View">visibility</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors" title="Download">download</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors" title="Share">share</button>
+<button class="material-symbols-outlined p-xs hover:bg-surface-container rounded-full transition-colors">more_vert</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (DWG) -->
+<tr class="file-row bg-[#FDFDFD] transition-all duration-200 group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex items-center justify-center bg-secondary-container/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<div class="font-body-md font-bold text-primary">HVAC_Systems_Layout_Final.dwg</div>
+<div class="text-[11px] text-on-surface-variant">12.8 MB • CAD Drawing</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs rounded bg-surface-container text-on-surface-variant text-label-sm font-bold uppercase">Technical</span>
+</td>
+<td class="px-md py-md">
+<div class="font-body-md text-primary">Skyline Residence</div>
+</td>
+<td class="px-md py-md text-on-surface-variant font-body-md">Oct 22, 2023</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-primary text-[10px] flex items-center justify-center text-white font-bold">JD</div>
+<span class="font-body-md text-on-surface">John Doe</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">visibility</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">download</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">share</button>
+<button class="material-symbols-outlined p-xs hover:bg-surface-container rounded-full transition-colors">more_vert</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (DOCX) -->
+<tr class="file-row transition-all duration-200 group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex items-center justify-center bg-primary-fixed/30 text-primary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div>
+<div class="font-body-md font-bold text-primary">Structural_Safety_Report_Q4.docx</div>
+<div class="text-[11px] text-on-surface-variant">840 KB • Word Document</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs rounded bg-surface-container text-on-surface-variant text-label-sm font-bold uppercase">Report</span>
+</td>
+<td class="px-md py-md">
+<div class="font-body-md text-primary">Palm Heights</div>
+</td>
+<td class="px-md py-md text-on-surface-variant font-body-md">Oct 20, 2023</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed-dim text-[10px] flex items-center justify-center text-on-tertiary-fixed font-bold">ML</div>
+<span class="font-body-md text-on-surface">Marie L.</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">visibility</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">download</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">share</button>
+<button class="material-symbols-outlined p-xs hover:bg-surface-container rounded-full transition-colors">more_vert</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 (Financial PDF) -->
+<tr class="file-row bg-[#FDFDFD] transition-all duration-200 group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex items-center justify-center bg-error-container/20 text-error rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+</div>
+<div>
+<div class="font-body-md font-bold text-primary">Budget_Analysis_Phase_1.pdf</div>
+<div class="text-[11px] text-on-surface-variant">2.1 MB • Confidential</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs rounded bg-surface-container text-on-surface-variant text-label-sm font-bold uppercase">Financial</span>
+</td>
+<td class="px-md py-md">
+<div class="font-body-md text-primary">Grand Central Plaza</div>
+</td>
+<td class="px-md py-md text-on-surface-variant font-body-md">Oct 18, 2023</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed-dim text-[10px] flex items-center justify-center text-on-secondary-fixed font-bold">RK</div>
+<span class="font-body-md text-on-surface">Robert K.</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">visibility</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">download</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">share</button>
+<button class="material-symbols-outlined p-xs hover:bg-surface-container rounded-full transition-colors">more_vert</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 (Another DWG) -->
+<tr class="file-row transition-all duration-200 group">
+<td class="px-md py-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 flex items-center justify-center bg-secondary-container/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<div class="font-body-md font-bold text-primary">Electrical_Schematic_A102.dwg</div>
+<div class="text-[11px] text-on-surface-variant">15.4 MB • Rev 3.0</div>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<span class="px-sm py-xs rounded bg-surface-container text-on-surface-variant text-label-sm font-bold uppercase">Technical</span>
+</td>
+<td class="px-md py-md">
+<div class="font-body-md text-primary">Skyline Residence</div>
+</td>
+<td class="px-md py-md text-on-surface-variant font-body-md">Oct 15, 2023</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-on-tertiary-container text-[10px] flex items-center justify-center text-white font-bold">KA</div>
+<span class="font-body-md text-on-surface">Karen A.</span>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">visibility</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">download</button>
+<button class="material-symbols-outlined p-xs hover:text-secondary transition-colors">share</button>
+<button class="material-symbols-outlined p-xs hover:bg-surface-container rounded-full transition-colors">more_vert</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="p-md flex items-center justify-between bg-surface-container-low border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<button class="px-md py-xs border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface-variant hover:bg-white disabled:opacity-50" disabled="">Previous</button>
+<div class="flex items-center gap-xs">
+<button class="w-8 h-8 rounded bg-secondary text-white font-bold text-label-md">1</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-variant font-medium text-label-md">2</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-variant font-medium text-label-md">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-variant font-medium text-label-md">12</button>
+</div>
+<button class="px-md py-xs border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface-variant hover:bg-white">Next</button>
+</div>
+<div class="text-label-sm text-on-surface-variant">
+                                Page 1 of 12
+                            </div>
+</div>
+</div>
+<!-- Statistics Cards (Bento style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mt-lg">
+<div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<div>
+<div class="text-[11px] uppercase tracking-wider text-on-surface-variant font-label-md">Pending Approval</div>
+<div class="font-headline-sm text-headline-sm text-primary">08 Files</div>
+</div>
+</div>
+<div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-fixed/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">share_reviews</span>
+</div>
+<div>
+<div class="text-[11px] uppercase tracking-wider text-on-surface-variant font-label-md">Shared Recently</div>
+<div class="font-headline-sm text-headline-sm text-primary">24 Files</div>
+</div>
+</div>
+<div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-error-container/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div>
+<div class="text-[11px] uppercase tracking-wider text-on-surface-variant font-label-md">Last Update</div>
+<div class="font-headline-sm text-headline-sm text-primary">2h ago</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB Suppression logic would apply here, but if needed for documents: -->
+<!-- <button class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50">
+        <span class="material-symbols-outlined">add</span>
+    </button> -->
+<script>
+        // Simple micro-interaction for active row
+        document.querySelectorAll('.file-row').forEach(row => {
+            row.addEventListener('click', function() {
+                document.querySelectorAll('.file-row').forEach(r => r.classList.remove('bg-secondary-container/5', 'ring-1', 'ring-secondary/20'));
+                this.classList.add('bg-secondary-container/5', 'ring-1', 'ring-secondary/20');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | Bonyan Engineering Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#0f2238",
+                    "surface-dim": "#dbd9dc",
+                    "tertiary-fixed": "#ffddb6",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "outline": "#74777d",
+                    "secondary-fixed": "#ffdf9c",
+                    "surface-bright": "#fbf9fb",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e4e2e4",
+                    "surface-container-low": "#f5f3f5",
+                    "error-container": "#ffdad6",
+                    "on-background": "#1b1b1d",
+                    "on-surface-variant": "#44474d",
+                    "secondary": "#785a00",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f2f0f2",
+                    "secondary-container": "#ffd577",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#b5c8e5",
+                    "surface": "#fbf9fb",
+                    "tertiary-container": "#311d01",
+                    "primary": "#000b1b",
+                    "on-primary-fixed": "#081c32",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efedef",
+                    "surface-container-high": "#e9e7ea",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "on-tertiary-fixed": "#2a1800",
+                    "surface-variant": "#e4e2e4",
+                    "outline-variant": "#c4c6cd",
+                    "tertiary": "#130800",
+                    "on-primary-container": "#788aa4",
+                    "on-secondary-container": "#795a01",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "on-surface": "#1b1b1d",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#364860",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-tint": "#4e5f78",
+                    "background": "#fbf9fb",
+                    "on-tertiary-container": "#a3835b",
+                    "inverse-surface": "#303032"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width-expanded": "280px",
+                    "container-padding-desktop": "32px",
+                    "top-nav-height": "64px",
+                    "sidebar-width-collapsed": "72px",
+                    "container-padding-mobile": "16px",
+                    "unit": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 24px;
+        }
+        @media (max-width: 640px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .active-filter {
+            background-color: #0f2238;
+            color: white;
+        }
+        .card-hover-effect:hover .image-overlay {
+            opacity: 1;
+        }
+        .image-overlay {
+            background: linear-gradient(0deg, rgba(15,34,56,0.8) 0%, rgba(15,34,56,0) 100%);
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full flex items-center justify-between px-container-padding-desktop bg-surface-container-lowest border-b border-outline-variant z-50 h-top-nav-height">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">Bonyan</span>
+<nav class="hidden md:flex items-center gap-6 h-full pt-1">
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1" href="#">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1" href="#">Tasks</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1" href="#">Messages</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search projects..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">notifications</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">mail</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">help</button>
+</div>
+<div class="h-8 w-8 rounded-full bg-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a senior civil engineer in a clean, modern studio setting. The engineer is wearing professional attire with a warm, confident expression. Soft, even lighting creates a high-end corporate atmosphere with a neutral, slightly blurred architectural office background. The color palette is composed of professional grays and subtle blues, reflecting stability and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtQp5WRaHkMp1hqsXKnMMrArxdDrK7q9IpTQGKkUjm3UH83-qj0P_EKCCIqb60ZtjJsxVGsLktG9WvDK1J5KlH4Uld2xoV_E_KxyxV1wamCqlWNIx20x2ARm6zcJNVizilz-ZUE8mAXICpe1Im-GzX5bDDMiLlm9jWuhQtaywnisewV61987swcwjISeI9lb7WZhA3YHig9Phq4XiZfVhL582YzT3t1YTgL8ugUdTSbiBKrQrLfd4uul3zabpBsaKjnwbjmhZLfW4"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-top-nav-height z-40 bg-primary w-sidebar-width-expanded border-r border-outline transition-all duration-300 ease-in-out">
+<div class="px-6 py-4 flex items-center gap-3">
+<div class="h-10 w-10 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">architecture</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-secondary-fixed">Bonyan</p>
+<p class="font-label-sm text-label-sm text-primary-fixed-dim opacity-80">Engineering Portal</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-4 scrollbar-hide">
+<nav class="space-y-1 px-3">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md">My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-secondary-fixed font-bold" href="#">
+<span class="material-symbols-outlined">folder_special</span>
+<span class="font-label-md">Portfolio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md">Calendar</span>
+</a>
+<!-- ... other items omitted for brevity but following same pattern ... -->
+</nav>
+</div>
+<div class="p-4 border-t border-on-primary-container/20">
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container font-bold rounded-lg hover:opacity-90 transition-opacity">
+                Upgrade Plan
+            </button>
+<div class="mt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-primary-fixed-dim hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-primary-fixed-dim hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width-expanded pt-top-nav-height min-h-screen bg-background">
+<div class="p-container-padding-desktop">
+<!-- Portfolio Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+<div>
+<nav class="flex items-center gap-2 mb-4 text-on-surface-variant">
+<span class="font-label-sm uppercase tracking-wider">Engineering</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-sm uppercase tracking-wider text-primary">Portfolio</span>
+</nav>
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Project Showcase</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">A curated selection of our high-impact engineering milestones, demonstrating Bonyan's commitment to precision, durability, and architectural excellence.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-bold flex items-center gap-2 shadow-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+                        New Project
+                    </button>
+</div>
+</div>
+<!-- Filters Section -->
+<div class="flex items-center gap-3 mb-8 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-5 py-2 rounded-full border border-outline-variant font-label-md active-filter">All Projects</button>
+<button class="px-5 py-2 rounded-full border border-outline-variant font-label-md hover:bg-surface-container-low transition-colors">Residential</button>
+<button class="px-5 py-2 rounded-full border border-outline-variant font-label-md hover:bg-surface-container-low transition-colors">Commercial</button>
+<button class="px-5 py-2 rounded-full border border-outline-variant font-label-md hover:bg-surface-container-low transition-colors">Infrastructure</button>
+<button class="px-5 py-2 rounded-full border border-outline-variant font-label-md hover:bg-surface-container-low transition-colors">Industrial</button>
+<button class="px-5 py-2 rounded-full border border-outline-variant font-label-md hover:bg-surface-container-low transition-colors">Sustainability</button>
+<div class="ml-auto flex items-center gap-4 text-on-surface-variant">
+<span class="font-label-md">Sort by: <span class="text-primary cursor-pointer font-bold">Newest First</span></span>
+<span class="material-symbols-outlined cursor-pointer">grid_view</span>
+<span class="material-symbols-outlined cursor-pointer">view_list</span>
+</div>
+</div>
+<!-- Project Gallery (Bento-like / Grid) -->
+<div class="portfolio-grid">
+<!-- Project Card 1: Featured -->
+<div class="relative group overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm card-hover-effect md:col-span-2">
+<div class="aspect-[21/9] w-full overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-700" data-alt="A panoramic, wide-angle shot of a stunning, modern glass-and-steel skyscraper reaching into a clear blue sky during the golden hour. The building's reflective facade glimmers with orange and gold hues from the sunset. The architecture is sharp and futuristic, emphasizing vertical precision. The mood is triumphant and prestigious, showcasing high-end commercial engineering in a clean, professional corporate style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQznh8N5bQbmZhs2PkeDBakdO_UqQ2N_VmMypCRiDz60ihU53BqL47klTmh6p1pCr0Wi_hL0KMFF85sNaXyE-Rs9inCNzk0R8U1X5uwzbCDKjV23CU9zAMxCTlC9O2Z5eGbtdaIpi3fYjJSmgULBazaQjRMdHXzFRUHs-sl7J56MCmjjTc0KReDnp9UsOrjyufBGh0vkdnMi-TXj8LoUBm624kWE9sQFIsbzvCXcHgOFHvRXYGeELcK1OmKfHJ9fkYXkVZhyPLKd8')"></div>
+<div class="absolute inset-0 image-overlay opacity-60 group-hover:opacity-80"></div>
+</div>
+<div class="absolute bottom-0 left-0 p-8 text-white w-full">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-secondary text-on-secondary px-3 py-1 rounded text-label-sm uppercase font-bold">Featured Milestone</span>
+<span class="text-label-sm text-secondary-fixed">Commercial</span>
+</div>
+<h3 class="text-headline-lg font-bold mb-2">The Al-Majed Nexus Tower</h3>
+<p class="text-body-md opacity-90 mb-4 max-w-xl">A 64-story marvel of sustainable engineering, featuring advanced seismic damping systems and a self-regulating glass envelope.</p>
+<div class="flex gap-6">
+<div>
+<p class="text-label-sm text-secondary-fixed/80 uppercase">Completion</p>
+<p class="font-bold">2023</p>
+</div>
+<div>
+<p class="text-label-sm text-secondary-fixed/80 uppercase">Budget</p>
+<p class="font-bold">$142.5M</p>
+</div>
+<div>
+<p class="text-label-sm text-secondary-fixed/80 uppercase">Efficiency</p>
+<p class="font-bold">LEED Platinum</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A high-angle architectural photograph of a luxury residential complex featuring clean white lines, private pools, and lush green landscaping. The lighting is bright and tropical, typical of a high-end coastal resort. The engineering focuses on seamless indoor-outdoor living spaces and modular construction techniques. The image is crisp and clean, reflecting a premium residential lifestyle and meticulous design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEJe7whXIg-XeMFsblKxx9723dxHWn5_5iMEP6-g6szZ3qSxOiw7Pnt_ZCPgj0ZNmS2-NesIwBMSKmAwVzuZZRiYR0kOXmfdA8fDJKPt2SJv1Fg-NMmHZe4jiOpgGcSUoztXuU1RcqMkAw9fR82reETkVK8WtVgQLiXiwjf9fPIBcslOyghTRrK6-D3ZD6213sAz-M3twOi3qG_rM6Pt-HQ694ehRAFLDHrdaoU1D8KqrSla9TbPptmX1yES4YO36cI7JLEDX_VKY')"></div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-primary px-3 py-1 rounded text-label-sm font-bold shadow-sm">Residential</span>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm text-primary mb-2">Azure Coast Residences</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">A modular 400-unit coastal development emphasizing carbon-neutral materials and offshore energy integration.</p>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="text-label-sm font-bold text-secondary">PROJECT LEAD: S. KHAN</span>
+<span class="font-label-md text-primary">View Details →</span>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A dynamic, low-angle shot of a complex highway interchange or bridge under construction, showcasing massive steel beams and concrete pillars. The lighting is dramatic, with long shadows from an afternoon sun. The engineering focus is on infrastructure scale and structural strength. The overall tone is powerful, industrial, and highly precise, with a focus on civil engineering excellence." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATFTkhYN8tHysDGok5ZSN0i4mAYhwMWhypoOFUdRRMAEDB2WblSByCeifLQjqHL7RPBxZ9bTg5ED5bH-XBE3bj806fWzdbkChEOsSgR_orWymS3sRIxCAOV5205kriEUTC4YvzIllBsJ1Kl1WWoyiCc7KmfY85uZv4O_iu9-fk66RPGfrU5_IoXChndMjhe1vvtqIfFKejdXkSbh28zVB9HLzsCBA3O-DlxiY6_wYm16279bXBqaRXOlAFDHIF56lnJWdOqFDgc8Q')"></div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-primary px-3 py-1 rounded text-label-sm font-bold shadow-sm">Infrastructure</span>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm text-primary mb-2">Central Hub Overpass</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">Redesigning the city's primary traffic artery using pre-stressed concrete and smart sensor load monitoring.</p>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="text-label-sm font-bold text-secondary">PROJECT LEAD: R. CHEN</span>
+<span class="font-label-md text-primary">View Details →</span>
+</div>
+</div>
+</div>
+<!-- Project Card 4 -->
+<div class="group bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A sleek, futuristic industrial facility or data center with repetitive geometric forms and high-tech ventilation systems. The color palette is cool blues and metallic silvers, illuminated by recessed cyan LED lighting. The engineering highlights precision climate control and high-density electrical architecture. The mood is silent, efficient, and technologically superior." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5673LATkptQJkY05yFd_Sglb5z9pAZ_GbQLRONFa0mb8Vv4iQaQ-ENXwK3B6LD_NhLI4M-nNOIAojcSjGNLuZk3EwsYIp6UkWslwH8j0kl-5Y6nkIau6UrnXPcrFUHy3yG_tGNq_tawXK2PDI4Ar4bZegU-0rivOPAQ7AaU2--VxuFDK6OMqqMt7yZDvmM6jGQwsFcDeS8RPAeX4iQCJ15oXTqZ7V9qJJAn5DoVHrOqz2MX2CICWBkA5j78DirAO8rOXSRwQpa_Y')"></div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-primary px-3 py-1 rounded text-label-sm font-bold shadow-sm">Industrial</span>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm text-primary mb-2">Techno-Park Data Core</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">Bespoke HVAC and structural design for the region's largest Tier IV data facility.</p>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="text-label-sm font-bold text-secondary">PROJECT LEAD: L. MARTINEZ</span>
+<span class="font-label-md text-primary">View Details →</span>
+</div>
+</div>
+</div>
+<!-- Project Card 5 -->
+<div class="group bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="An interior shot of a minimalist, luxury hotel lobby featuring high ceilings, natural stone walls, and warm indirect lighting. The focus is on the seamless integration of structural engineering with interior aesthetics. Soft shadows and warm tones create an inviting yet elite atmosphere. The design is sophisticated and corporate, highlighting the architectural precision of high-end hospitality projects." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD8b7Kw9L12_8Za5yuOZzwZamI5e143Dn4OXbz-zPyXjGfQwk2gd52CWjXJxe2jYofb0zTueho2G9oHPXKZbl6Kf3xIgnfGUXIO8SNZLaXfLgVAF7sd_Thz-VhPGhGG3ATjtpFng0rz1XUZb8lbAYpSI1QLHMJzDcHVMZ881um6daiiXKu-k7srg0sd9iwumZ8UgnWSWjViK0xpLuKx-LJwbojFPm80VRXB-qJEYjm5DpYHhJXtkLZ4ZwTgMI-A0CuzNvzbzCz0EZk')"></div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-primary px-3 py-1 rounded text-label-sm font-bold shadow-sm">Commercial</span>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm text-primary mb-2">Grand Meridian Hotel</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">A complete structural retrofit and expansion of a heritage hospitality landmark in the city center.</p>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="text-label-sm font-bold text-secondary">PROJECT LEAD: M. OBREGON</span>
+<span class="font-label-md text-primary">View Details →</span>
+</div>
+</div>
+</div>
+<!-- Project Card 6 -->
+<div class="group bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A sustainable urban park project showing solar-powered pavilions and water filtration systems integrated into a public green space. The sun is shining brightly, highlighting the vibrant green grass and clear blue sky. The engineering focus is on green infrastructure and community-oriented design. The aesthetic is modern, clean, and optimistic, blending technology with nature seamlessly." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzR-rfMcQd8xwoM0eRttQ74ejBdTs5rpiPuTKxrIaJDYgfHmDso1ul62WkOB5sRUNs-kPVjtKoHTPUWEmBQEdkxA6VJNibbhdHilUgZuzTnemYZs6ADug2mm9aaBGtwWmbeJF2nhj7pvuUl_RUp3l5ygiKvA5KdhP9ce0vDDxa-7tvWceSJ0zoIHlIoTtRkxYnGYTXb2P7opzMKNFduqd8QTh4NrArS2yPOt-ge3I_wFLCp0O8R7COQW9o2ukQuuzpxb3vCkJUjj0')"></div>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-primary px-3 py-1 rounded text-label-sm font-bold shadow-sm">Sustainability</span>
+</div>
+<div class="p-6">
+<h4 class="text-headline-sm text-primary mb-2">Eco-Nexus Urban Park</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">Award-winning park design featuring regenerative water systems and smart kinetic pathways.</p>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="text-label-sm font-bold text-secondary">PROJECT LEAD: J. ADAMS</span>
+<span class="font-label-md text-primary">View Details →</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-12 flex flex-col items-center">
+<p class="text-body-sm text-on-surface-variant mb-4">Showing 6 of 42 major projects</p>
+<button class="px-10 py-3 border border-primary text-primary rounded-lg font-bold hover:bg-primary hover:text-on-primary transition-all">
+                    Load More Projects
+                </button>
+</div>
+</div>
+</main>
+<!-- Interactive Layer for Hover Effects -->
+<script>
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Subtle lift or secondary feedback could go here
+            });
+        });
+
+        // Simple Filter Switching Logic
+        const filterButtons = document.querySelectorAll('.portfolio-grid -mt-10 button'); // Note: targeting real buttons
+        // In this implementation just making them visually interactive
+        document.querySelectorAll('button.rounded-full').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('button.rounded-full').forEach(b => b.classList.remove('active-filter', 'bg-primary', 'text-on-primary'));
+                btn.classList.add('active-filter');
+                btn.classList.add('bg-primary');
+                btn.classList.add('text-on-primary');
+            });
+        });
+    </script>
+</body></html>

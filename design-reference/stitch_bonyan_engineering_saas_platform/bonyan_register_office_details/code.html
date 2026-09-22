@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Engineering Office Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#a3835b",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "primary-container": "#0f2238",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "error": "#EF4444",
+                    "surface-variant": "#d3e4fe",
+                    "secondary-fixed": "#ffdf9c",
+                    "tertiary-container": "#311d01",
+                    "primary-fixed": "#d3e4ff",
+                    "success": "#10B981",
+                    "on-surface-variant": "#44474d",
+                    "inverse-primary": "#b5c8e5",
+                    "tertiary-fixed": "#ffddb6",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "outline": "#74777d",
+                    "primary": "#000b1b",
+                    "secondary-fixed-dim": "#eac166",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#788aa4",
+                    "secondary": "#785a00",
+                    "on-secondary-container": "#795a01",
+                    "warning": "#F59E0B",
+                    "on-tertiary": "#ffffff",
+                    "background": "#F7F8FA",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary-fixed": "#081c32",
+                    "on-background": "#0b1c30",
+                    "on-surface": "#0b1c30",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#251a00",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "tertiary": "#130800",
+                    "on-primary-fixed-variant": "#364860",
+                    "surface-tint": "#4e5f78",
+                    "secondary-container": "#ffd577",
+                    "inverse-surface": "#213145",
+                    "on-tertiary-fixed": "#2a1800",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "outline-variant": "#c4c6cd",
+                    "surface-bright": "#f8f9ff",
+                    "border": "#E2E8F0",
+                    "surface-container": "#e5eeff",
+                    "surface-container-highest": "#d3e4fe",
+                    "error-container": "#ffdad6",
+                    "surface": "#FFFFFF",
+                    "tertiary-fixed-dim": "#e5c094"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-xl": "48px",
+                    "gutter": "24px",
+                    "stack-lg": "24px",
+                    "stack-md": "16px",
+                    "margin-desktop": "40px",
+                    "stack-sm": "8px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Geist"],
+                    "headline-sm": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .auth-card-shadow {
+            box-shadow: 0px 12px 32px rgba(15, 34, 56, 0.08);
+        }
+        .premium-upload-dashed {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='8' ry='8' stroke='%23C8A24A' stroke-width='2' stroke-dasharray='8%2c 8' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(15, 34, 56, 0.05);
+        }
+        .strength-bar { transition: width 0.3s ease, background-color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-background min-h-screen font-body-md text-on-background antialiased flex flex-col">
+<!-- Top Navigation Bar (Shared Component) -->
+<nav class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-stack-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary">Bonyan</span>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full uppercase tracking-widest">Partners</span>
+</div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary" href="#">Registration</a>
+</div>
+<div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md transition-all active:opacity-80">Support</button>
+</div>
+</div>
+</nav>
+<main class="flex-grow py-stack-xl px-margin-mobile md:px-margin-desktop flex flex-col items-center">
+<!-- Progress Header -->
+<div class="w-full max-w-3xl mb-stack-lg text-center">
+<div class="flex items-center justify-center gap-stack-sm mb-4">
+<div class="h-2 w-16 bg-success rounded-full"></div>
+<div class="h-2 w-16 bg-primary rounded-full"></div>
+</div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Step 2 of 2</p>
+<h1 class="font-headline-lg text-headline-lg text-primary">Complete Your Office Profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Provide your engineering office credentials to begin accepting high-value projects.</p>
+</div>
+<!-- Auth Card: Engineering Office Form -->
+<section class="w-full max-w-3xl bg-surface auth-card-shadow rounded-xl p-stack-lg md:p-stack-xl mb-stack-xl">
+<form class="space-y-stack-xl">
+<!-- Section 1: Office Identity -->
+<div>
+<div class="flex items-center gap-stack-sm mb-stack-md border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">business</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Office Identity</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Full Office Name</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="e.g. Bonyan Technical Systems Ltd." type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Office Logo</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mb-2">add_a_photo</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Click to upload JPG/PNG</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Cover Image</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary mb-2">landscape</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Click to upload JPG/PNG</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Office Email</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="contact@office.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Phone Number</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="+966 5X XXX XXXX" type="tel"/>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Website URL (Optional)</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="https://www.yourwebsite.com" type="url"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Legal & Credentials -->
+<div>
+<div class="flex items-center gap-stack-sm mb-stack-md border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">gavel</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Legal & Credentials</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Commercial Registration Number</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="10-digit number" type="text"/>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Engineering License</label>
+<div class="premium-upload-dashed rounded-xl p-stack-lg bg-on-tertiary-container/5 flex items-center gap-gutter cursor-pointer hover:bg-on-tertiary-container/10 transition-all">
+<div class="bg-secondary p-3 rounded-lg text-on-secondary shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-label-md text-label-md text-primary">Upload Professional License</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">PDF, DOC up to 10MB</p>
+</div>
+<button class="text-secondary font-label-md text-label-md hover:underline" type="button">Browse</button>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Business License Upload</label>
+<div class="border border-border rounded-lg p-4 flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">upload_file</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Drag files here or click to browse</span>
+</div>
+<span class="material-symbols-outlined text-outline">add</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Details -->
+<div>
+<div class="flex items-center gap-stack-sm mb-stack-md border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">map</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Office Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Country</label>
+<select class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all appearance-none bg-[url('https://api.iconify.design/material-symbols:expand-more.svg')] bg-[length:24px] bg-[right_12px_center] bg-no-repeat">
+<option>Saudi Arabia</option>
+<option>United Arab Emirates</option>
+<option>Kuwait</option>
+<option>Bahrain</option>
+<option>Oman</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">City</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="e.g. Riyadh" type="text"/>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Office Physical Address</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="Street, District, Building No." type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Years of Experience</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" min="0" placeholder="0" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Office Size (Staff)</label>
+<select class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all appearance-none bg-[url('https://api.iconify.design/material-symbols:expand-more.svg')] bg-[length:24px] bg-[right_12px_center] bg-no-repeat">
+<option>1-10 Employees</option>
+<option>11-50 Employees</option>
+<option>51-200 Employees</option>
+<option>200+ Employees</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-2">Engineering Specializations</label>
+<div class="flex flex-wrap gap-2 mb-2">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-3 py-1 rounded-full flex items-center gap-1">Architectural <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span></span>
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-3 py-1 rounded-full flex items-center gap-1">Structural <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span></span>
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-3 py-1 rounded-full flex items-center gap-1">Interior <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span></span>
+<span class="border border-primary text-primary font-label-sm text-label-sm px-3 py-1 rounded-full cursor-pointer hover:bg-primary hover:text-white transition-colors">+ Add More</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Account Security -->
+<div>
+<div class="flex items-center gap-stack-sm mb-stack-md border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">security</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Account Setup</h2>
+</div>
+<div class="grid grid-cols-1 gap-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Office Description</label>
+<textarea class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all resize-none" placeholder="Describe your office's expertise and key portfolio highlights..." rows="4"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Password</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" id="password-input" placeholder="••••••••" type="password"/>
+<!-- Strength Meter -->
+<div class="mt-2 flex gap-1 h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="strength-bar w-1/4 h-full bg-error" id="strength-1"></div>
+<div class="strength-bar w-1/4 h-full bg-error opacity-30" id="strength-2"></div>
+<div class="strength-bar w-1/4 h-full bg-error opacity-30" id="strength-3"></div>
+<div class="strength-bar w-1/4 h-full bg-error opacity-30" id="strength-4"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">At least 8 characters with numbers.</p>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">Confirm Password</label>
+<input class="w-full border-border rounded-lg p-3 text-body-md focus:border-primary transition-all" placeholder="••••••••" type="password"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="pt-stack-md border-t border-outline-variant">
+<div class="flex items-start gap-stack-sm mb-stack-lg">
+<input class="mt-1 rounded border-outline-variant text-primary focus:ring-primary h-5 w-5" id="terms" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="terms">
+                            I accept the <a class="text-primary font-semibold underline" href="#">Terms of Service</a> and <a class="text-primary font-semibold underline" href="#">Privacy Policy</a>. I confirm that all provided engineering credentials are valid and up-to-date.
+                        </label>
+</div>
+<div class="flex flex-col md:flex-row gap-stack-md justify-between items-center">
+<button class="order-2 md:order-1 font-label-md text-label-md text-on-surface-variant hover:text-primary py-3 px-6 transition-colors" type="button">
+                            Back to Identity Type
+                        </button>
+<button class="order-1 md:order-2 w-full md:w-auto bg-secondary text-primary font-bold px-12 py-4 rounded-xl shadow-lg hover:shadow-xl hover:bg-secondary-fixed transition-all active:scale-[0.98]" type="submit">
+                            Create Office Account
+                        </button>
+</div>
+</div>
+</form>
+</section>
+<!-- Aesthetic Imagery Component -->
+<div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-gutter mt-stack-xl">
+<div class="rounded-xl overflow-hidden aspect-video auth-card-shadow">
+<img class="w-full h-full object-cover" data-alt="A professional engineering office space with sleek glass walls, blueprints on large monitors, and modern architectural models on desks. The lighting is bright and technical with a minimalist blue and white aesthetic, reflecting high-end corporate engineering excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUuE4OSsvHiZU8hcDSaL3uwfR90IYFkbF2Zr2xBxEZEazFkq5kO_6DPoOvSq4yihPJNbZWyX9hn_NmcB1z-9XpBDUCv9gKV9QslGepf21llKuVOt5201ZHsLtbVDpQP2Mb5rBYv2WUdjX04XBir_fXuACHXQoEBAwktUOGf9oXxQyGq3w0OHadaYfWJrN9nofDfo4CzJyNnhOl6lqjfXCdnJvp0JgwlTT4woJUKr4TY0cv9IySy3eT2fo0RxjKumOYOhMo5gDGn9kV"/>
+</div>
+<div class="rounded-xl overflow-hidden aspect-video auth-card-shadow">
+<img class="w-full h-full object-cover" data-alt="Close up of high-precision technical drafting tools and architectural blueprints on a white desk. A sleek digital tablet displays a 3D structural model with golden highlight accents, representing Bonyan's premium technical services and engineering precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzg6eRRUK9IWNpL3Se8t8LLDvdkZhA3NtOVK6RpQAffnb7L8XKCKBy1OLkzC9QY95u5wE-h0OoyIIuL4CgnGITSh95S5X4fDBwycma6sSC9279Dk4igDzGDwgQjZlK5dbnGTAUkbHuHvwwgvHRM1mnG-aKMeDVj-o9T-Z9EVSqxAvSOf6bsDAtHtJR4ZINLLbsKudrutdhBd5QeES5VUhBjku8WBlAqcFbVDDnoSTyd07jAJu1hcaqojTcGNM9bAxSNdF3r75ZvLPU"/>
+</div>
+<div class="rounded-xl overflow-hidden aspect-video auth-card-shadow">
+<img class="w-full h-full object-cover" data-alt="A futuristic cityscape at twilight featuring innovative skyscrapers and infrastructure with glowing blue and gold lights. The image conveys a sense of progress, development, and the high-capital investment nature of the Bonyan engineering platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhcx0Bi7aUTjmYPQzuEbnVXqGc2FQkak4znbQBPHSq-cupyHbIq4_QIWv2qJnRA6SzMt5CrCa7hSaqS2lNGUtknjiDbdKBuOt1iGv5UaLFzBGWAtjn5iq4zmVg9-shUue8xUz8clcLxugKlmyLcBZ3O9bBvW1q-tMLS0JT6kyN_T3-jgrgWFPd98rzKsJ7PC930DzdjKX9GSKPY63ae7UE7cj6wPD6bkw2lacbhOiQw75c9S6xM-3sN4dn2GgcGCkhlOJ2LzoN4u4D"/>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant">
+<div class="w-full py-stack-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Bonyan</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">© 2024 Bonyan Technical Systems. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-stack-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-colors" href="#">Security</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary hover:underline transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Password Strength Interaction
+        const passwordInput = document.getElementById('password-input');
+        const bars = [
+            document.getElementById('strength-1'),
+            document.getElementById('strength-2'),
+            document.getElementById('strength-3'),
+            document.getElementById('strength-4')
+        ];
+
+        passwordInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            let score = 0;
+            if (val.length > 4) score = 1;
+            if (val.length >= 8) score = 2;
+            if (/[0-9]/.test(val) && val.length >= 8) score = 3;
+            if (/[A-Z]/.test(val) && val.length >= 10) score = 4;
+
+            bars.forEach((bar, idx) => {
+                if (idx < score) {
+                    bar.classList.remove('opacity-30', 'bg-error', 'bg-warning', 'bg-success');
+                    if (score === 1) bar.classList.add('bg-error');
+                    else if (score === 2) bar.classList.add('bg-warning');
+                    else if (score >= 3) bar.classList.add('bg-success');
+                } else {
+                    bar.classList.add('opacity-30');
+                    bar.classList.remove('bg-warning', 'bg-success');
+                    bar.classList.add('bg-error');
+                }
+            });
+        });
+
+        // Toggle Selection Simulation
+        const tags = document.querySelectorAll('.cursor-pointer');
+        tags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                if (this.innerText === '+ Add More') {
+                    // Logic to show modal or input
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Engineering Offices Directory | Bonyan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#795a01",
+                        "on-surface": "#051d30",
+                        "on-secondary-fixed": "#251a00",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "background": "#f7f9ff",
+                        "surface-tint": "#4e5f78",
+                        "on-primary-fixed-variant": "#364860",
+                        "on-primary-fixed": "#081c32",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-white": "#FFFFFF",
+                        "surface-variant": "#cfe5ff",
+                        "text-primary": "#2F343D",
+                        "background-subtle": "#F7F8FA",
+                        "secondary": "#785a00",
+                        "secondary-container": "#ffd577",
+                        "inverse-primary": "#b5c8e5",
+                        "surface-container-highest": "#cfe5ff",
+                        "outline": "#74777d",
+                        "secondary-fixed": "#ffdf9c",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "inverse-surface": "#1d3246",
+                        "on-tertiary-container": "#a3835b",
+                        "error": "#ba1a1a",
+                        "border-light": "#E1E4E8",
+                        "text-secondary": "#5E738A",
+                        "surface-container": "#e3efff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#d9eaff",
+                        "tertiary-container": "#311d01",
+                        "primary": "#000b1b",
+                        "tertiary": "#130800",
+                        "on-primary-container": "#788aa4",
+                        "on-tertiary-fixed": "#2a1800",
+                        "outline-variant": "#c4c6cd",
+                        "on-surface-variant": "#44474d",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#e8f1ff",
+                        "surface": "#f7f9ff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d3e4ff",
+                        "status-success": "#2D8A39",
+                        "primary-container": "#0f2238",
+                        "surface-dim": "#c6dcf7",
+                        "tertiary-fixed": "#ffddb6",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "status-warning": "#B47818"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .premium-card-border {
+            border-top: 2px solid #785a00;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F7F8FA;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E1E4E8;
+            border-radius: 10px;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 12px rgba(15, 34, 56, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-subtle font-body-md text-text-primary selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary dark:bg-primary shadow-md">
+<div class="flex items-center gap-8">
+<h1 class="font-display-lg text-display-lg font-bold text-on-primary">Bonyan</h1>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary border-b-2 border-secondary-fixed pb-1 hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-primary hover:text-secondary-fixed transition-colors p-2 rounded-full hover:bg-white/10">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="text-on-primary hover:text-secondary-fixed transition-colors p-2 rounded-full hover:bg-white/10">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-secondary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female architect in a bright, modern office setting. She has a confident expression and is dressed in a smart navy blue blazer. The background is softly blurred, showing architectural blueprints and a large window overlooking a contemporary cityscape at sunset. The lighting is warm and executive, reflecting a premium corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwaSmYczbiBegPvv-xQ_7NXrMTii-awyGmEeo3SMuPJ4VTr2rUiBPdZe3_iw1am803BA5nQOd-zayuwnyR1H7hY3SFQVpEH773HhrrC-i4j7l-uU8LSP444C0mx0Ppx9tfmiajufIYaCIJS7KcymDUzOf1LdWQzMpM6Zyg2kdo-QCzhhOy4asLRY73GmEC5CKOtua5JgWsWUH5nXtvdyDIudlIe2ibA4XG9XAxs0Jltr5a2-0qf9T-bRMqsK2srpPbTA33DUrlcoyS"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-gutter border-r border-border-light fixed left-0 top-16 h-full w-[260px] bg-surface dark:bg-surface">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="font-body-md text-body-md text-text-secondary">Engineering Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low transition-all duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md text-label-md">My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">Create Request</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-md text-label-md">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<div class="pt-4 mt-4 border-t border-border-light">
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] p-margin-desktop max-w-[1440px] mx-auto w-full">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 mb-8">
+<a class="font-body-md text-body-md text-text-secondary hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-text-secondary text-sm">chevron_right</span>
+<span class="font-body-md text-body-md text-primary font-bold">Engineering Offices</span>
+</nav>
+<!-- Header Section -->
+<div class="mb-10">
+<h3 class="font-headline-lg text-headline-lg text-primary mb-2">Engineering Offices Directory</h3>
+<p class="font-body-lg text-body-lg text-text-secondary max-w-2xl">Connect with world-class engineering firms specialized in structural integrity, urban planning, and sustainable infrastructure.</p>
+</div>
+<!-- Search and Filter Bar -->
+<section class="bg-surface-white border border-border-light rounded-xl p-4 mb-8 shadow-sm">
+<div class="flex flex-col lg:flex-row gap-4 items-end">
+<div class="flex-1 w-full space-y-1">
+<label class="font-label-md text-label-md text-text-secondary uppercase px-1">Keywords</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-border-light bg-background-subtle focus:ring-2 focus:ring-secondary-fixed focus:border-secondary transition-all outline-none" placeholder="Search by name or specialty..." type="text"/>
+</div>
+</div>
+<div class="w-full lg:w-48 space-y-1">
+<label class="font-label-md text-label-md text-text-secondary uppercase px-1">Industry</label>
+<select class="w-full px-4 py-2.5 rounded-lg border border-border-light bg-background-subtle focus:ring-2 focus:ring-secondary-fixed focus:border-secondary transition-all outline-none appearance-none">
+<option>All Industries</option>
+<option>Civil Engineering</option>
+<option>Architecture</option>
+<option>Mechanical</option>
+<option>Urban Planning</option>
+</select>
+</div>
+<div class="w-full lg:w-48 space-y-1">
+<label class="font-label-md text-label-md text-text-secondary uppercase px-1">Location</label>
+<select class="w-full px-4 py-2.5 rounded-lg border border-border-light bg-background-subtle focus:ring-2 focus:ring-secondary-fixed focus:border-secondary transition-all outline-none appearance-none">
+<option>Global</option>
+<option>Dubai, UAE</option>
+<option>London, UK</option>
+<option>New York, USA</option>
+<option>Singapore</option>
+</select>
+</div>
+<div class="w-full lg:w-48 space-y-1">
+<label class="font-label-md text-label-md text-text-secondary uppercase px-1">Rating</label>
+<select class="w-full px-4 py-2.5 rounded-lg border border-border-light bg-background-subtle focus:ring-2 focus:ring-secondary-fixed focus:border-secondary transition-all outline-none appearance-none">
+<option>Any Rating</option>
+<option>4.5+ Stars</option>
+<option>4.0+ Stars</option>
+<option>3.5+ Stars</option>
+</select>
+</div>
+<button class="bg-primary text-on-primary px-8 py-2.5 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all active:scale-95 flex items-center gap-2 h-[46px]">
+<span class="material-symbols-outlined text-sm">tune</span>
+                        Apply Filters
+                    </button>
+</div>
+</section>
+<!-- Office Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<article class="bg-surface-white rounded-xl border border-border-light premium-card-border card-shadow overflow-hidden group transition-all hover:-translate-y-1">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center p-2 border border-border-light">
+<img class="w-full h-full object-contain" data-alt="A minimalist and high-tech logo for an engineering firm. The logo features abstract geometric lines forming a stylized skyscraper or bridge. The color palette consists of deep architectural blue and metallic gold accents. It's presented against a clean white background with a subtle professional texture, signifying precision and corporate authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKQzi7eg43rw-4Lai3otgY1Y757Q4pGvrnBKVXPnAm_a3ePw_Qxrkl-_LgDHG6MSrqxz5Izx-IAOTloLzk14k2gKD83J_-mG6w250Nhr7356uJHKoxparXETFl_XQ8oxT8eu0zCyfs3x-HTRMMewxX91EYFtOAgd197wg2YS4o3LqFonBzEo0oAEAI8iSjB9UDgSLLaeet8sY3ab8UL7YFZQexMguoCGeMe5N4gawzpk204m5QwCgTrjaRWTA4v5dhDx-0ns9SSxsS"/>
+</div>
+<div class="flex items-center gap-1 bg-on-secondary-container/10 text-on-secondary-container px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.9</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-secondary transition-colors">Skyline Structural Group</h4>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Dubai Design District, UAE
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">HIGH-RISE</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">STRUCTURAL</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">SEISMIC</span>
+</div>
+<a class="w-full flex items-center justify-center gap-2 py-3 bg-background-subtle border border-border-light rounded-lg font-label-md text-label-md text-primary hover:bg-secondary-fixed-dim hover:border-secondary transition-all" href="#">
+                            View Office Profile
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-white rounded-xl border border-border-light card-shadow overflow-hidden group transition-all hover:-translate-y-1">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center p-2 border border-border-light">
+<img class="w-full h-full object-contain" data-alt="A sophisticated corporate logo for an environmental engineering office. The design uses interlocking circular motifs to represent sustainability and fluid dynamics. Colors are a crisp forest green and a professional slate gray. The logo is clean, modern, and high-contrast, set against a pristine, well-lit white surface that reflects a high-end SaaS UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBByUXjAYnHoN7LmB1KtpiiZ9jE40xfz3XT1O2jQqPIoZExmUM8xKET4z5s630tpGRnTfhbppLo-MP2nYLW8c36aI_14ibIgcYeYmkRBPX-4vqO3oQ4nmYGhQ_Tw47pJTELgueG9fqogMbFDv72VqCnKxzyqKksRpWcH1KBEembpbXWjFlCYyX_KLItdJyfcSe7EmSKVtfIWG6N_9DS038Diu2Ny3eYb1oFbVCgrE4HB_NSgcJk0WbI-ik286uHHxqKFgP8yZS0Nns3"/>
+</div>
+<div class="flex items-center gap-1 bg-on-secondary-container/10 text-on-secondary-container px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.7</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-secondary transition-colors">EcoMetric Systems</h4>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            London Tech City, UK
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">SUSTAINABLE</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">HVAC</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">LEED</span>
+</div>
+<a class="w-full flex items-center justify-center gap-2 py-3 bg-background-subtle border border-border-light rounded-lg font-label-md text-label-md text-primary hover:bg-secondary-fixed-dim hover:border-secondary transition-all" href="#">
+                            View Office Profile
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-white rounded-xl border border-border-light premium-card-border card-shadow overflow-hidden group transition-all hover:-translate-y-1">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center p-2 border border-border-light">
+<img class="w-full h-full object-contain" data-alt="A bold and industrial-style logo for a mechanical engineering firm. The icon features stylized gears or a turbine blade with precise, mathematical curves. The colors are deep charcoal and a bright, energetic safety orange. The lighting is crisp and modern, giving the logo a high-performance, expert feel consistent with premium engineering software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx4VPuMdzqtHorQkbD8G1MVKr5M4GMxylT_N3Jlz8a-ob9-gWg1nuimTWuHwiVr0sMZFrBAAoWSnrgDZpuoMEHFUh0pspyWF8SYnEXkKyei3uTVGnc-Qk-g0XsfUAiJ8dyYUbD3CuWz2ZLABku5JxWgVGoKAZQ3R8MSwZZi7UJjZXIn4ouDOs9qxDWGNJsPCtdBPaTwzFKSdJDDniGT6-lSmcuOjM2Ei00gu5_cu7ITEfuVPA4sINubD6BDd34Vl5wfnNHu7lgo2-w"/>
+</div>
+<div class="flex items-center gap-1 bg-on-secondary-container/10 text-on-secondary-container px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">5.0</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-secondary transition-colors">Vanguard MEP Experts</h4>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Manhattan South, NY
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">MECHANICAL</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">ELECTRICAL</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">PLUMBING</span>
+</div>
+<a class="w-full flex items-center justify-center gap-2 py-3 bg-background-subtle border border-border-light rounded-lg font-label-md text-label-md text-primary hover:bg-secondary-fixed-dim hover:border-secondary transition-all" href="#">
+                            View Office Profile
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="bg-surface-white rounded-xl border border-border-light card-shadow overflow-hidden group transition-all hover:-translate-y-1">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center p-2 border border-border-light">
+<img class="w-full h-full object-contain" data-alt="A clean, minimalist logo design for an urban planning firm. The symbol suggests a network or city grid in a highly abstract, elegant way. The color scheme is a sophisticated combination of navy blue and metallic silver. The presentation is professional and polished, evoking a sense of future-forward architectural innovation and structural harmony." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcztxlUadm3RwRUPG33JjPxpsN1tGk5GQD6pXkj3VWWE2K1xoEMdDdSE_7fxEzfJXt5h27CeEvW0TmLwbZTf3AafqJIRQ4oNtLpq1G1p6-lJSjzFkBx47anI9hpKnVN9THCt6-IpDK4N1I7DaMTd9N44R-Hsx7JSXe7A6Sii-oxvLjpic7oMqN9fARElEG7BRzfbXNW9BFD3arhnbTXR1l-USbaxrtS7mxCzkzLqdL-ku7_ZuNT7cCAGndUweG4wRlMopcUSKyCJzd"/>
+</div>
+<div class="flex items-center gap-1 bg-on-secondary-container/10 text-on-secondary-container px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.5</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-secondary transition-colors">Nexus Urban Planning</h4>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Marina Bay, Singapore
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">URBAN</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">TRANSIT</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">SMART CITY</span>
+</div>
+<a class="w-full flex items-center justify-center gap-2 py-3 bg-background-subtle border border-border-light rounded-lg font-label-md text-label-md text-primary hover:bg-secondary-fixed-dim hover:border-secondary transition-all" href="#">
+                            View Office Profile
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="bg-surface-white rounded-xl border border-border-light card-shadow overflow-hidden group transition-all hover:-translate-y-1">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center p-2 border border-border-light">
+<img class="w-full h-full object-contain" data-alt="A modern and professional logo for a heavy infrastructure engineering firm. The icon uses thick, strong line work to suggest stability and grand scale construction. Colors are deep concrete gray and a bright, professional highlight blue. The overall style is corporate, minimalist, and very precise, fitting for a top-tier construction and engineering SaaS platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDufF9MWomQNavVjSMu_ezFeG354MgfNYJTrVmUq-GuTctPDLbG9ihJjfEqfc8mvrrJm46SZJ-9YPkacFSg4x8iYwoF24ykC9oJ8ssG3mvBPVG6orGBdB7O1COpvc7rwPnC62aglQmbVoSd9QtY71qjQDsxkJjAAYD6-2NQpXjA2OT72Gmb2JcSLDTLjHN9Zz4QN5dvWDc6widbGHBs5iQHd-2n6Dp99mqk8ayeoGTPhVLYlmoxZfKnMtwX0lHisB0pcallovUv7vJc"/>
+</div>
+<div class="flex items-center gap-1 bg-on-secondary-container/10 text-on-secondary-container px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.8</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-secondary transition-colors">Titan Infra-Core</h4>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Berlin Center, DE
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">BRIDGES</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">TUNNELS</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">HEAVY CIVIL</span>
+</div>
+<a class="w-full flex items-center justify-center gap-2 py-3 bg-background-subtle border border-border-light rounded-lg font-label-md text-label-md text-primary hover:bg-secondary-fixed-dim hover:border-secondary transition-all" href="#">
+                            View Office Profile
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="bg-surface-white rounded-xl border border-border-light premium-card-border card-shadow overflow-hidden group transition-all hover:-translate-y-1">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center p-2 border border-border-light">
+<img class="w-full h-full object-contain" data-alt="A clean, high-contrast logo for a geotechnical engineering firm. The symbol incorporates earthy tones like deep ochre and slate, shaped into an abstract representation of geological layers or a core sample. The design is sleek and modern with sharp edges, conveying technical expertise and reliability in complex underground structural projects." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdOpiAT_tvQYTQyVcS_DVYlIEw9zwVYWwO1IR_EHZE3NlsvAw1gEobvfUW9G45hy86Mu_TFrNZgOFrGs9MI3DayldFt4uKyNPUl9-9aCHdAOGVDHX5Afa4sDvGHbld92RKiTCRXSfzNTFvZADliA3ZujvtKVZwNZQV0DLEhWYeB1fU6y9e12Js9zsVtwRIRDlgGKOx_grKbz9oHX8CCDrNQD6xHirB1TcH3Up1_p_AomZpVn2NK5CHvU8I3DR_R6QEoijX9pg5I4P-"/>
+</div>
+<div class="flex items-center gap-1 bg-on-secondary-container/10 text-on-secondary-container px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.9</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2 group-hover:text-secondary transition-colors">TerraFirm Geo-Consult</h4>
+<p class="font-body-md text-body-md text-text-secondary mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                            Sydney CBD, AU
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">GEOTECH</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">FOUNDATIONS</span>
+<span class="bg-surface-container-low text-primary px-3 py-1 rounded font-label-md text-[10px] border border-border-light">MINING</span>
+</div>
+<a class="w-full flex items-center justify-center gap-2 py-3 bg-background-subtle border border-border-light rounded-lg font-label-md text-label-md text-primary hover:bg-secondary-fixed-dim hover:border-secondary transition-all" href="#">
+                            View Office Profile
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light bg-surface-white hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-secondary-fixed bg-secondary-fixed text-on-secondary-fixed font-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light bg-surface-white hover:bg-surface-container-low transition-colors font-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light bg-surface-white hover:bg-surface-container-low transition-colors font-label-md">3</button>
+<span class="px-2 text-text-secondary">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light bg-surface-white hover:bg-surface-container-low transition-colors font-label-md">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light bg-surface-white hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center border-t border-border-light bg-surface-container-lowest dark:bg-surface-container-lowest">
+<div class="flex flex-col items-center md:items-start gap-2 mb-6 md:mb-0">
+<h2 class="font-headline-sm text-headline-sm text-primary">Bonyan</h2>
+<p class="font-body-md text-body-md text-text-secondary">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+</footer>
+<!-- FAB (Suppressed on this page as per rules: Details/Listing oriented) -->
+<script>
+        // Micro-interactions
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.querySelector('a').classList.replace('bg-background-subtle', 'bg-secondary-fixed');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.querySelector('a').classList.replace('bg-secondary-fixed', 'bg-background-subtle');
+            });
+        });
+
+        // Search highlight simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            if (e.target.value.length > 0) {
+                searchInput.parentElement.classList.add('ring-2', 'ring-secondary-fixed/50');
+            } else {
+                searchInput.parentElement.classList.remove('ring-2', 'ring-secondary-fixed/50');
+            }
+        });
+    </script>
+</body></html>

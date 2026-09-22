@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dr. Elias Thorne - Lead Structural Engineer | Bonyan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#74777d",
+                    "on-surface": "#051d30",
+                    "inverse-on-surface": "#e8f1ff",
+                    "border-light": "#E1E4E8",
+                    "surface-container": "#e3efff",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#251a00",
+                    "background": "#f7f9ff",
+                    "text-primary": "#2F343D",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "tertiary-container": "#311d01",
+                    "on-surface-variant": "#44474d",
+                    "status-warning": "#B47818",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "secondary-container": "#ffd577",
+                    "text-secondary": "#5E738A",
+                    "surface": "#f7f9ff",
+                    "primary-fixed": "#d3e4ff",
+                    "tertiary": "#130800",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#cfe5ff",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "on-tertiary-container": "#a3835b",
+                    "on-tertiary-fixed": "#2a1800",
+                    "surface-container-low": "#edf4ff",
+                    "on-background": "#051d30",
+                    "surface-bright": "#f7f9ff",
+                    "surface-container-highest": "#cfe5ff",
+                    "inverse-primary": "#b5c8e5",
+                    "on-primary-fixed-variant": "#364860",
+                    "background-subtle": "#F7F8FA",
+                    "error-container": "#ffdad6",
+                    "surface-white": "#FFFFFF",
+                    "on-primary-container": "#788aa4",
+                    "secondary-fixed": "#ffdf9c",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#795a01",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c4c6cd",
+                    "status-success": "#2D8A39",
+                    "inverse-surface": "#1d3246",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#c6dcf7",
+                    "secondary": "#785a00",
+                    "primary-container": "#0f2238",
+                    "tertiary-fixed": "#ffddb6",
+                    "primary": "#000b1b",
+                    "on-primary-fixed": "#081c32",
+                    "secondary-fixed-dim": "#eac166",
+                    "surface-container-high": "#d9eaff",
+                    "surface-tint": "#4e5f78"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "container-max-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .premium-shadow {
+        box-shadow: 0px 4px 12px rgba(15, 34, 56, 0.05);
+      }
+      .tab-active {
+        border-bottom: 2px solid #785a00;
+        color: #000b1b;
+      }
+      .bg-glass {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+      }
+    </style>
+</head>
+<body class="bg-background font-body-md text-text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-primary dark:bg-primary text-on-primary shadow-md px-margin-desktop h-16 flex justify-between items-center">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-headline-sm font-bold tracking-tight">Bonyan</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-on-primary border-b-2 border-secondary-fixed pb-1" href="#">Engineers</a>
+<a class="font-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:scale-95 duration-150">mail</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-95 duration-150">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-on-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female architect with short hair, wearing a navy blue blazer, set against a blurred modern office background with warm afternoon sunlight. High-quality corporate portrait photography in a clean and minimal SaaS UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmR5MxYGPHXjtwHPian1H6d4_Y67JX_FDJ4Kq-2mn8WkUx_LW2GNpz1v1Qk9jeOCkl2pQNkvU8IQTB7J4zqbwan_PTIAuasvPCh6QTIO8CaJ68Eq2MWjabhHd3w8a9kvoUc7CxNRsdvAzSOjnK4x2NoTwiQ5TuDq7cPH2j_3z7D3fBxTvMVRV2FoTUd-jxpBsXXhhDM1Y_5qxJDkuD7qqAT7THmTl4U4YaGSdxAWSe83OdC4TLarREQjMKBhS2zvz_AubnJgJmfez5"/>
+</div>
+</div>
+</nav>
+<!-- Sidebar (Hidden on mobile as per logic) -->
+<aside class="hidden md:flex flex-col py-gutter border-r border-border-light fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] bg-surface">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-primary">Project Workspace</h2>
+<p class="font-label-md text-text-secondary uppercase tracking-wider">Engineering Portal</p>
+</div>
+<nav class="flex flex-col">
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low transition-all duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md">My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md">Create Request</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">stars</span>
+<span class="font-label-md">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md">Support</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-16 px-margin-mobile md:ml-[260px] md:px-margin-desktop">
+<div class="max-w-container-max-width mx-auto">
+<!-- Breadcrumbs -->
+<nav class="mb-6 flex items-center gap-2 text-label-md uppercase tracking-widest">
+<a class="text-text-secondary hover:text-primary" href="#">Engineers</a>
+<span class="text-text-secondary">/</span>
+<span class="text-primary font-bold">Dr. Elias Thorne</span>
+</nav>
+<!-- Profile Header -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+<div class="lg:col-span-8">
+<div class="bg-surface-white rounded-xl premium-shadow overflow-hidden border border-border-light">
+<div class="h-32 bg-primary-container relative">
+
+</div>
+<div class="px-8 pb-8 -mt-12 relative flex flex-col md:flex-row items-end md:items-center gap-6">
+<div class="w-32 h-32 rounded-xl border-4 border-surface-white overflow-hidden bg-surface shadow-lg">
+<img class="w-full h-full object-cover" data-alt="A dignified middle-aged male structural engineer with a short salt-and-pepper beard, wearing a crisp white shirt and professional glasses. The lighting is soft and architectural, conveying authority and precision. Minimal corporate aesthetic consistent with a premium SaaS engineering platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7KmqJ3m_3PYHiMQsocktVMl9WWj8FHQ7YLigA11Eidwsqj9zcDXEZXoZsY4FDTpo6CeNA_9VKJghSniYwe30naeAriXmplkES_BrbCRUeUh41xmfeJVqrfPA50JRMafwep5Hg-qEYslEgB2AVkmR6RtJmoTDiohlnB2NUnJxs0G5P60XjV-OEWqDOjh9GnWYo4MyaszH1g4XJhYooBxXiSmAGduIPwLUkJPzDK66zWazsV7dM4cY2WwoTmJVywUkCI7UIHYiy343A"/>
+</div>
+<div class="flex-1 text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-center gap-3 mb-1">
+<h1 class="font-headline-lg text-primary">Dr. Elias Thorne</h1>
+<span class="inline-flex items-center px-3 py-1 bg-secondary-container text-on-secondary-container font-label-md rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-1" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                        Chartered Engineer
+                                    </span>
+</div>
+<p class="font-headline-sm text-text-secondary mb-4">Lead Structural Engineer</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-body-md">London, United Kingdom</span>
+</div>
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="material-symbols-outlined text-primary">language</span>
+<span class="font-body-md">English, German, French</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Bar -->
+<div class="grid grid-cols-3 gap-4 mt-6">
+<div class="bg-surface-white p-6 rounded-xl border border-border-light text-center premium-shadow">
+<p class="font-label-md text-text-secondary uppercase mb-1">Experience</p>
+<p class="font-headline-md text-primary">15+ Yrs</p>
+</div>
+<div class="bg-surface-white p-6 rounded-xl border border-border-light text-center premium-shadow">
+<p class="font-label-md text-text-secondary uppercase mb-1">Projects led</p>
+<p class="font-headline-md text-primary">40+</p>
+</div>
+<div class="bg-surface-white p-6 rounded-xl border border-border-light text-center premium-shadow">
+<p class="font-label-md text-text-secondary uppercase mb-1">Education</p>
+<p class="font-headline-md text-primary">PhD</p>
+</div>
+</div>
+<!-- Tabs & Content -->
+<div class="mt-8">
+<div class="border-b border-border-light mb-8 flex gap-8">
+<button class="pb-4 font-label-md uppercase tracking-widest text-primary font-bold border-b-2 border-secondary-fixed transition-all" id="tab-btn-bio" onclick="switchTab('bio')">Professional Bio</button>
+<button class="pb-4 font-label-md uppercase tracking-widest text-text-secondary hover:text-primary transition-all" id="tab-btn-exp" onclick="switchTab('exp')">Experience</button>
+<button class="pb-4 font-label-md uppercase tracking-widest text-text-secondary hover:text-primary transition-all" id="tab-btn-portfolio" onclick="switchTab('portfolio')">Portfolio</button>
+<button class="pb-4 font-label-md uppercase tracking-widest text-text-secondary hover:text-primary transition-all" id="tab-btn-certs" onclick="switchTab('certs')">Certifications</button>
+</div>
+<div id="tab-content">
+<!-- Bio Section (Default) -->
+<section class="space-y-6" id="content-bio">
+<div class="bg-surface-white p-8 rounded-xl border border-border-light premium-shadow">
+<h3 class="font-headline-sm text-primary mb-4">The Convergence of Art &amp; Structural Integrity</h3>
+<p class="text-text-secondary leading-relaxed mb-6">
+                                        Dr. Elias Thorne is a globally recognized structural engineer specializing in high-rise stability and sustainable urban infrastructures. With over 15 years of leadership across major European and Asian markets, his work bridges the gap between ambitious architectural visions and the rigorous demands of safety and sustainability.
+                                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-4 bg-surface-container-low rounded-lg border border-surface-variant">
+<h4 class="font-label-md text-primary mb-2">Core Expertise</h4>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 text-body-md text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Seismic Retrofitting
+                                                </li>
+<li class="flex items-center gap-2 text-body-md text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Computational Fluid Dynamics
+                                                </li>
+<li class="flex items-center gap-2 text-body-md text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Mass Timber Engineering
+                                                </li>
+</ul>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-surface-variant">
+<h4 class="font-label-md text-primary mb-2">Research Focus</h4>
+<p class="text-body-md text-text-secondary italic">"Developing carbon-neutral structural frameworks through biomimetic materials and advanced AI-driven generative design."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Timeline (Hidden) -->
+<section class="hidden space-y-4" id="content-exp">
+<div class="bg-surface-white p-8 rounded-xl border border-border-light premium-shadow">
+<div class="space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-border-light">
+<div class="relative pl-10">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary border-4 border-surface-white"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+<h4 class="font-headline-sm text-primary">Senior Structural Lead</h4>
+<span class="text-label-md text-status-success bg-status-success/10 px-3 py-1 rounded-full">2018 - Present</span>
+</div>
+<p class="font-label-md text-secondary uppercase mb-2">Arup Group | London</p>
+<p class="text-text-secondary text-body-md">Leading the structural engineering division for international mixed-use skyscraper projects. Implementing cutting-edge BIM workflows and carbon-reduction strategies.</p>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-border-light border-4 border-surface-white"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+<h4 class="font-headline-sm text-primary">Principal Engineer</h4>
+<span class="text-label-md text-text-secondary bg-surface-container px-3 py-1 rounded-full">2012 - 2018</span>
+</div>
+<p class="font-label-md text-secondary uppercase mb-2">Foster + Partners | Abu Dhabi</p>
+<p class="text-text-secondary text-body-md">Specialized in extreme environment engineering, specifically high-heat desert climates and sandstorm-resistant structures for the Al-Masdar District.</p>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-border-light border-4 border-surface-white"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+<h4 class="font-headline-sm text-primary">Junior Design Engineer</h4>
+<span class="text-label-md text-text-secondary bg-surface-container px-3 py-1 rounded-full">2009 - 2012</span>
+</div>
+<p class="font-label-md text-secondary uppercase mb-2">Zaha Hadid Architects | London</p>
+<p class="text-text-secondary text-body-md">Assisted in the structural realization of complex geometric forms using parametric design software and prototype fabrication.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio (Hidden) -->
+<section class="hidden" id="content-portfolio">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-white rounded-xl border border-border-light overflow-hidden premium-shadow group cursor-pointer">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An ultra-modern, glass-wrapped skyscraper with an innovative organic spiral structure, standing tall in a futuristic city skyline during the blue hour. The lighting highlights the intricate structural ribbing and external supports. Professional architectural photography style for a high-end SaaS engineering portfolio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNFovKZwUB_uV1C1LgRHcGK447PhufCTq7170G1jYMsmDvmQXo7sEWQjthXAnnsEXbylEvUDHqs9ruAwiHBDrei4LJ72C6G6GFsYUsc0QJIJyy2gupdAAb9pIuZamzGmZNS26nR7lpqMJBQ8HNe1JWw7srjV6hXW_IM_y2MZmBqqpvi8qLyxDpScekQDBsMkxabRVtP7MkNwwlxTeD1KAfzKp3_TiGb_iXGoP-BYZ4Oi2n-enZdVOXK3-gJ1mOIFrmcDkPDAmHEB11"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-2">
+<h4 class="font-headline-sm text-primary">The Helix Tower</h4>
+<span class="material-symbols-outlined text-text-secondary">north_east</span>
+</div>
+<p class="font-label-md text-secondary mb-3">Project Lead | London, UK</p>
+<p class="text-body-md text-text-secondary line-clamp-2">Implementation of a revolutionary exoskeleton system that reduced steel usage by 24% while increasing seismic resistance.</p>
+</div>
+</div>
+<div class="bg-surface-white rounded-xl border border-border-light overflow-hidden premium-shadow group cursor-pointer">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A massive, wide-span bridge with sleek, minimalist cables and pylons, stretching across a wide river at dawn. The bridge exhibits a sophisticated structural design with a focus on suspension aesthetics. Soft, atmospheric lighting and mist create a premium, authoritative engineering vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARb3NrkWT7cwnxik7RRstRYGWzu5eQ-NZ8WUOUH6I63TZ-xoebHoUS5vRW1aMzLjrG7a1x-u_tV_AQrAv0paVIn39Qn2wqooEajvXgQfl3x3JpeHjtWoQE1OfxqUimKqY8er37M0-_qPx5jOCmzrTn6VR5a21XOX1PBsTKR6Ne-fv_uUSu8tAF73GuAZ8Vhk_qWAASSQCXaM1yfUHGmYAmGdV4zf8o5KoF7CqejPdfpHzx9-year7_uhYvh3bPX7qUwapOwlEPjVFB"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-2">
+<h4 class="font-headline-sm text-primary">Aethelgard Span</h4>
+<span class="material-symbols-outlined text-text-secondary">north_east</span>
+</div>
+<p class="font-label-md text-secondary mb-3">Principal Consultant | Stockholm, SE</p>
+<p class="text-body-md text-text-secondary line-clamp-2">World's first high-tension cable suspension bridge using recycled industrial composite carbon fiber.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Certifications (Hidden) -->
+<section class="hidden" id="content-certs">
+<div class="bg-surface-white p-8 rounded-xl border border-border-light premium-shadow">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="flex flex-col items-center text-center p-4 border border-surface-container rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-primary text-[32px]">architecture</span>
+</div>
+<p class="font-label-md text-primary">CEng IStructE</p>
+<p class="text-[10px] text-text-secondary uppercase">Chartered Engineer</p>
+</div>
+<div class="flex flex-col items-center text-center p-4 border border-surface-container rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-primary text-[32px]">layers</span>
+</div>
+<p class="font-label-md text-primary">BIM Level 3</p>
+<p class="text-[10px] text-text-secondary uppercase">Manager Certification</p>
+</div>
+<div class="flex flex-col items-center text-center p-4 border border-surface-container rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-primary text-[32px]">terminal</span>
+</div>
+<p class="font-label-md text-primary">Revit Expert</p>
+<p class="text-[10px] text-text-secondary uppercase">Autodesk Certified</p>
+</div>
+<div class="flex flex-col items-center text-center p-4 border border-surface-container rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="w-16 h-16 bg-outline rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-primary text-[32px]">shield</span>
+</div>
+<p class="font-label-md text-primary">PE License</p>
+<p class="text-[10px] text-text-secondary uppercase">UK Structural Council</p>
+</div>
+</div>
+<div class="mt-12">
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-widest border-l-4 border-secondary pl-4">Software Proficiency</h4>
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2 bg-surface-container-low border border-border-light rounded-lg text-body-md font-medium text-text-primary">Autodesk Revit</span>
+<span class="px-4 py-2 bg-surface-container-low border border-border-light rounded-lg text-body-md font-medium text-text-primary">AutoCAD Civil 3D</span>
+<span class="px-4 py-2 bg-surface-container-low border border-border-light rounded-lg text-body-md font-medium text-text-primary">SAP2000</span>
+<span class="px-4 py-2 bg-surface-container-low border border-border-light rounded-lg text-body-md font-medium text-text-primary">Tekla Structures</span>
+<span class="px-4 py-2 bg-surface-container-low border border-border-light rounded-lg text-body-md font-medium text-text-primary">Grasshopper / Rhino</span>
+<span class="px-4 py-2 bg-surface-container-low border border-border-light rounded-lg text-body-md font-medium text-text-primary">ANSYS LST</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Side Panel (CTA & Availability) -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-white p-8 rounded-xl border border-border-light premium-shadow sticky top-24">
+<div class="flex items-center justify-between mb-8">
+<span class="font-label-md text-text-secondary uppercase">Availability</span>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-status-success animate-pulse"></span>
+<span class="font-label-md text-status-success font-bold">Open for Proposals</span>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4 p-4 bg-background-subtle rounded-lg border border-border-light">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<div>
+<p class="font-label-md text-primary">Next Slot</p>
+<p class="text-body-md text-text-secondary">Tuesday, Oct 12th</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-background-subtle rounded-lg border border-border-light">
+<span class="material-symbols-outlined text-secondary">payments</span>
+<div>
+<p class="font-label-md text-primary">Consultation Rate</p>
+<p class="text-body-md text-text-secondary">Premium / Hourly</p>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-lg font-headline-sm hover:scale-[0.98] transition-all duration-150 mb-4 shadow-lg shadow-primary/20">
+                            Request Consultation
+                        </button>
+<button class="w-full py-4 bg-surface-white text-primary border border-primary rounded-lg font-headline-sm hover:bg-surface-container-low transition-all">
+                            Download Portfolio
+                        </button>
+<div class="mt-12 pt-8 border-t border-border-light">
+<h4 class="font-label-md text-text-secondary uppercase mb-6">Related Experts</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a senior female structural engineer with graying hair and a sharp architectural eye, wearing professional business attire. Soft lighting with a cool blue undertone for a high-end SaaS profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAykTR3nx6DWgzHp14pPt41lJNllZ7DoLJ0Vd4NRaPqAiXbYWUJIfQZnrarbCuj5BThi5UM8c6XpZsdEid3zNTFzPRGeVmc6ttBGvlx-LCWmV0ngHWRfa8upo0gVx2EAVTJ69BPnz55j1EL-8V_zYpd8Ae4pY_a9ic3C5AUS_-4glJU2wyrK2VEwP-QaLNg8enwxlNjKcqZBk-UiQg3YPFURpOFLLgmskrHVKE0TBnp_zexHskj1pT3ashobU34ciUxntuTjgrBTGrs"/>
+</div>
+<div>
+<p class="font-label-md text-primary">Sarah Jenkins</p>
+<p class="text-[10px] text-text-secondary">Seismic Specialist</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A headshot of a younger male BIM coordinator with a focused expression, wearing modern glasses and a navy sweater. Professional and high-resolution, suitable for a corporate engineering platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaB7GOsTrdqrk75_F_Ttozorhut6WB6mS9y7GFPHUDs1ANy-lBrSOlPS_JSziOs8Wak57zdMl3CBZYlkqXgFC0dx6KUhiHPxoNAHrqISmXGSRIEU-HLnzIAsETJ9-jZ4l3ByM2kZ-wE6f6x9_ojWsPOcv03RTBo2k4n1RERQ0D5KWUz5yTFZAdUqnkJNXdyezIum_E9gi51ICUDp5pakWhQh9xb3F5tGGK3voQVyKfrddzib-mw9breN8GDhyp1OQ3AvcWqC8VMAMI"/>
+</div>
+<div>
+<p class="font-label-md text-primary">Marcus Chen</p>
+<p class="text-[10px] text-text-secondary">BIM Coordinator</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex justify-between items-center bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-border-light mt-12">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-primary">Bonyan</span>
+<span class="text-body-md text-text-secondary">|</span>
+<p class="text-label-md text-text-secondary">© 2024 Bonyan Engineering SaaS. All rights reserved.</p>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Platform</a>
+<a class="text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="text-label-md text-text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+</footer>
+<script>
+        function switchTab(tabId) {
+            // Content handling
+            const sections = ['bio', 'exp', 'portfolio', 'certs'];
+            sections.forEach(s => {
+                const el = document.getElementById('content-' + s);
+                if (s === tabId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            // Button styling
+            const buttons = ['bio', 'exp', 'portfolio', 'certs'];
+            buttons.forEach(b => {
+                const btn = document.getElementById('tab-btn-' + b);
+                if (b === tabId) {
+                    btn.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-secondary-fixed');
+                    btn.classList.remove('text-text-secondary');
+                } else {
+                    btn.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-secondary-fixed');
+                    btn.classList.add('text-text-secondary');
+                }
+            });
+        }
+
+        // Initialize micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

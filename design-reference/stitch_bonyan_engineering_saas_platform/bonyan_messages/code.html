@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan | Communications Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E1E4E8;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #CFE5FF;
+        }
+        .chat-bubble-in {
+            border-radius: 2px 16px 16px 16px;
+        }
+        .chat-bubble-out {
+            border-radius: 16px 16px 2px 16px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#ffd577",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#b5c8e5",
+                        "surface-container-low": "#edf4ff",
+                        "on-background": "#051d30",
+                        "text-primary": "#2F343D",
+                        "secondary": "#785a00",
+                        "background-subtle": "#F7F8FA",
+                        "outline": "#74777d",
+                        "secondary-fixed": "#ffdf9c",
+                        "surface-container-highest": "#cfe5ff",
+                        "on-primary-fixed-variant": "#364860",
+                        "tertiary-fixed-dim": "#e5c094",
+                        "on-secondary-fixed": "#251a00",
+                        "surface-tint": "#4e5f78",
+                        "background": "#f7f9ff",
+                        "on-secondary-container": "#795a01",
+                        "on-surface": "#051d30",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "surface-variant": "#cfe5ff",
+                        "surface-white": "#FFFFFF",
+                        "on-primary-fixed": "#081c32",
+                        "primary-fixed-dim": "#b5c8e5",
+                        "inverse-on-surface": "#e8f1ff",
+                        "surface": "#f7f9ff",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#44474d",
+                        "surface-bright": "#f7f9ff",
+                        "status-warning": "#B47818",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#c6dcf7",
+                        "primary-container": "#0f2238",
+                        "tertiary-fixed": "#ffddb6",
+                        "status-success": "#2D8A39",
+                        "primary-fixed": "#d3e4ff",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#a3835b",
+                        "inverse-surface": "#1d3246",
+                        "on-tertiary-fixed-variant": "#5b4220",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-tertiary-fixed": "#2a1800",
+                        "outline-variant": "#c4c6cd",
+                        "tertiary": "#130800",
+                        "on-primary-container": "#788aa4",
+                        "primary": "#000b1b",
+                        "tertiary-container": "#311d01",
+                        "text-secondary": "#5E738A",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e3efff",
+                        "border-light": "#E1E4E8",
+                        "surface-container-high": "#d9eaff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max-width": "1440px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-text-primary h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-primary text-on-primary shadow-md">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-display-lg font-bold text-on-primary">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Offices</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Engineers</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-fixed transition-colors" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-primary-container text-sm">search</span>
+<input class="bg-primary-container text-on-primary-container border-none rounded-xl pl-10 pr-4 py-2 text-sm w-64 focus:ring-1 focus:ring-secondary-fixed" placeholder="Search projects..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors">mail</button>
+<button class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors relative">
+                notifications
+                <span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full border-2 border-primary"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-on-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female structural engineer in a modern office setting, soft natural lighting, high-end corporate photography style with deep blue and gold accents, clear focus on professional attire and a confident expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWqv1PXkFYQbbuRcOyrup5D-O08Br6CWsOxJ-JRVCWNotg4xruhm3r6FHcvUaKvtd5ROjLwKRyHg7uwaca0X8d1fYjt77OCL0JZKFDwGEdgRIgfm4SeTH7NB55KEVDkYgg7CR--Un-Qc_AKxxLttkcDn0D82Sb5KyfL1qrxNJjH_9zSk9DHCKfT2Br_enq5iDOfP9mLZ8AKwPNs6mb3Y53WmlMy1I_Zj3OGbiGTgZJVTJaT7bz4-6RqlRsRFW-BLHsPQOnhaYuTp0_"/>
+</div>
+</div>
+</header>
+<!-- Main Content Shell -->
+<main class="flex-1 mt-16 flex overflow-hidden">
+<!-- Sidebar Navigation (Minimized/Internal) -->
+<aside class="hidden md:flex flex-col py-gutter border-r border-border-light bg-surface w-[260px] flex-shrink-0">
+<div class="px-6 mb-8">
+<h2 class="font-headline-sm text-headline-sm text-primary">Project Workspace</h2>
+<p class="text-xs text-text-secondary">Engineering Portal</p>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-primary font-bold border-l-4 border-secondary-container bg-surface-container-low transition-all duration-200" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md text-label-md">My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-text-secondary hover:bg-surface-container-high hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="bg-primary-container p-4 rounded-xl text-on-primary-container text-xs">
+<p class="font-bold mb-1">Premium Support</p>
+<p class="opacity-70">24/7 access to priority engineering review.</p>
+</div>
+</div>
+</aside>
+<!-- Chat Layout Wrapper -->
+<div class="flex-1 flex overflow-hidden bg-background-subtle">
+<!-- Conversation List -->
+<section class="w-80 lg:w-96 bg-white border-r border-border-light flex flex-col">
+<div class="p-6 border-b border-border-light">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary">Inbox</h3>
+<button class="material-symbols-outlined text-secondary hover:bg-secondary-container/20 p-1 rounded-full">edit_square</button>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-sm">search</span>
+<input class="w-full bg-background border-border-light rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-secondary" placeholder="Search offices..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Conversation Item Active -->
+<div class="p-4 bg-surface-container-low border-l-4 border-secondary cursor-pointer">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex-shrink-0 flex items-center justify-center border border-border-light">
+<img class="w-8 h-8 object-contain" data-alt="Corporate logo of Summit Engineering Group, minimalist geometric design in navy blue and gold colors, professional and authoritative engineering brand aesthetic, high resolution graphic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx8MOwc54PbmSGKRpHOThHKs8rvHxz2HHdQjy9i4pEBtkCrKo6oJo3YOnK3m9l8TreB25Z3pH5GdGZK3On2i1TrBrFfbyTFzZvB1U0jBfyl5cnQ6D01oyrDkdoZf5CWZMUA4kTfhu8rP_PNuvaV013IP6SRXryfO23yyuGwGdG8iL46Z5se8abWS0-2XsSer0tIELifnhmyNEFCyya8pOZeKbovWyd0rIhOKZoqHIilbFMew2n63-1k3hgwkRcAerOUv5KL5BZu0Rc"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h4 class="text-sm font-bold text-primary truncate">Summit Engineering Group</h4>
+<span class="text-[10px] text-text-secondary font-medium">10:45 AM</span>
+</div>
+<p class="text-xs text-text-primary font-semibold truncate">Revised structural nodes attached.</p>
+<p class="text-[11px] text-text-secondary truncate mt-0.5">Project: Onyan Center Tower</p>
+</div>
+</div>
+</div>
+<!-- Conversation Item -->
+<div class="p-4 hover:bg-background-subtle border-l-4 border-transparent cursor-pointer transition-colors border-b border-border-light/50">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex-shrink-0 flex items-center justify-center border border-border-light">
+<img class="w-8 h-8 object-contain" data-alt="ArchiStruct Global company logo, modern architectural and structural engineering branding with gold and charcoal grey accents, professional vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJmotYmCzjF3a8y_T37HKd6Mm0EK9gSTUQTyr8zIxa2f_PsmHn4JRXgYHhZZBrQ3U2lSNDlPYYie2t1Ot4GEF6vglQZlTRvUkBFrThXkc-BU_gn3EuHK1c9NhKmXCo0q7QkiPGUthCsbvyp-Yljyb9nmkFdyREwGfifxWMPFqSx8s2NLANohtq2q2XLNoE8A27q2Jd2ACIKNEULevtUFui4mFE4PCAr8RSqBRvENE0sWs10VgchLrfZssfwtoSOqEOPDDLdzO9GPJP"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h4 class="text-sm font-medium text-text-primary truncate">ArchiStruct Global</h4>
+<span class="text-[10px] text-text-secondary">Yesterday</span>
+</div>
+<p class="text-xs text-text-secondary truncate">Regarding the soil analysis report...</p>
+</div>
+</div>
+</div>
+<!-- Conversation Item -->
+<div class="p-4 hover:bg-background-subtle border-l-4 border-transparent cursor-pointer transition-colors border-b border-border-light/50">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex-shrink-0 flex items-center justify-center border border-border-light">
+<img class="w-8 h-8 object-contain" data-alt="Professional logo for Blue Horizon Foundations, clean corporate engineering identity, light blue and navy color palette, minimalist construction symbols." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBI-iyQGGsl3KMUxEXnvxZ_1UHHnoJTNN3oC2G22Zeio0GuRy8SK_twzvS9NoPo0yAF9CWxDjkZgNyWzclWNbBuMKpOSY3PsCNoXbCHYvnagZWCP0zqlPJJmqHW6RGnHtTsDq1VXqo6xKbL4smP9X5ubogcBXg189YLbQHx8tCEIDDtST9uizUyheS-Xz6XMn6Q4hcv0lbpUZfw031Bn3UyytcFQD8Opg5eWCFnJ2-1y7vwkfSeNAuQlLNTEhRRawxBFIa5iDLw8CI"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h4 class="text-sm font-medium text-text-primary truncate">Blue Horizon Foundations</h4>
+<span class="text-[10px] text-text-secondary">Oct 24</span>
+</div>
+<p class="text-xs text-text-secondary truncate">Foundation depth verified for Sector A.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Chat Window -->
+<section class="flex-1 flex flex-col bg-white">
+<!-- Chat Header -->
+<div class="h-16 px-6 border-b border-border-light flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container text-sm">SE</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-status-success rounded-full border-2 border-white"></div>
+</div>
+<div>
+<h3 class="text-sm font-bold text-primary">Summit Engineering Group</h3>
+<div class="flex items-center gap-1">
+<span class="text-[11px] text-status-success font-medium">Online</span>
+<span class="text-[11px] text-text-secondary px-1">•</span>
+<span class="text-[11px] text-text-secondary">Lead Engineer: Sarah Jenkins</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-background-subtle rounded-lg text-text-secondary transition-colors">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="p-2 hover:bg-background-subtle rounded-lg text-text-secondary transition-colors">
+<span class="material-symbols-outlined">call</span>
+</button>
+<div class="w-[1px] h-6 bg-border-light mx-2"></div>
+<button class="p-2 hover:bg-background-subtle rounded-lg text-text-secondary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Message Area -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-background/30">
+<div class="flex justify-center">
+<span class="text-[11px] font-semibold text-text-secondary bg-surface-container-high px-3 py-1 rounded-full uppercase tracking-wider">Today, October 25</span>
+</div>
+<!-- Message In -->
+<div class="flex gap-3 max-w-[80%]">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="A portrait of a male engineer in his 40s, professional and experienced, wearing a white shirt and a smart blue blazer, architectural firm background, soft focus, high-end photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtmNys1RBqnB4eVsnPQvbgS1B6tcVOjHLTEjhL2mrn-HJ-GzIKEbtzBIErWamcMmODvcfdlVnUeo2PV-Mir4-QQs202fC2o9585hhXEsBrdgS9JnBfJTTb2O6CcKaGMhq4NXeZAq-AnxTIsfJOcKewD9DNUT67Hs6fYiomkEi3yVKU8ebJQwFTlD5TssQlVmiDM9_H1pTCvKDhoINu4kbjC7hGMpsReNcuFWe0-wFWvhbsipVAWrTH7moe6rPfar1NDkSm3boaRD8l"/>
+</div>
+<div>
+<div class="bg-white border border-border-light p-4 chat-bubble-in shadow-sm">
+<p class="text-sm text-text-primary leading-relaxed">Good morning. We have completed the stress analysis for the Onyan Center's central podium. The revised structural nodes allow for a 15% reduction in steel weight without compromising integrity.</p>
+</div>
+<span class="text-[10px] text-text-secondary mt-1 ml-1">10:30 AM</span>
+</div>
+</div>
+<!-- Message Out -->
+<div class="flex flex-row-reverse gap-3 max-w-[80%] ml-auto">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
+<span class="text-[10px] text-on-primary font-bold">ME</span>
+</div>
+<div class="flex flex-col items-end">
+<div class="bg-primary text-on-primary p-4 chat-bubble-out shadow-md">
+<p class="text-sm leading-relaxed">That's excellent news, Summit team. Does this change affect the lead time for the node fabrication? We need them on-site by next Tuesday.</p>
+</div>
+<div class="flex items-center gap-1 mt-1 mr-1">
+<span class="text-[10px] text-text-secondary">10:35 AM</span>
+<span class="material-symbols-outlined text-[12px] text-status-success" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+</div>
+<!-- Message In with Attachment -->
+<div class="flex gap-3 max-w-[80%]">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="A portrait of a male engineer in his 40s, professional and experienced, wearing a white shirt and a smart blue blazer, architectural firm background, soft focus, high-end photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwvqpJrPfp1GVomyWdlwfMZjKkx1JlXxKAW9mb6ajeMGafeICX04QXHMX6eGtBsdM3LEHAhXRJCecBiI-wvyUx6mEr-SJzuAN8TpMs0EtBiETRNYK2Odu4i0tpcYT10Rxok_qsD4aDgZt8xzzSdZoqA2s2pZ6zH-JML3Wa5p2poZdmalf1QwY670l8t9IfVGDp-F5lEm7GVnVsf-5b4PIHpp_ak3mC7jPLhS9P2oQJ5tDIbvyE-QlCgjjZIA3fyrHBvWZ42PFukOq4"/>
+</div>
+<div>
+<div class="bg-white border border-border-light p-4 chat-bubble-in shadow-sm space-y-3">
+<p class="text-sm text-text-primary leading-relaxed">We've coordinated with the fabricator. Timeline remains unchanged. Please see the detailed schematics below.</p>
+<div class="bg-background border border-border-light rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="w-10 h-10 bg-secondary/10 rounded flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-bold text-primary truncate">Onyan_Podium_Nodes_V2.dwg</p>
+<p class="text-[10px] text-text-secondary">4.2 MB • DWG Drawing File</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary">download</span>
+</div>
+</div>
+<span class="text-[10px] text-text-secondary mt-1 ml-1">10:45 AM</span>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 border-t border-border-light bg-white">
+<div class="bg-background-subtle border border-border-light rounded-2xl p-2">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-sm py-2 px-3 resize-none custom-scrollbar min-h-[40px]" placeholder="Type a message or share engineering files..." rows="1"></textarea>
+<div class="flex justify-between items-center px-2 py-1">
+<div class="flex items-center gap-1">
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-text-secondary transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-text-secondary transition-colors">
+<span class="material-symbols-outlined">add_photo_alternate</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-text-secondary transition-colors">
+<span class="material-symbols-outlined">mood</span>
+</button>
+<div class="w-[1px] h-4 bg-border-light mx-2"></div>
+<button class="p-2 hover:bg-surface-container-highest rounded-lg text-text-secondary transition-colors">
+<span class="material-symbols-outlined">draw</span>
+</button>
+</div>
+<button class="bg-secondary text-on-secondary px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-secondary/90 transition-all active:scale-95">
+                                Send
+                                <span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel Context -->
+<section class="w-80 bg-surface border-l border-border-light hidden xl:flex flex-col overflow-y-auto custom-scrollbar">
+<div class="p-6">
+<h4 class="font-label-md text-label-md text-text-secondary uppercase tracking-widest mb-6">Project Context</h4>
+<!-- Project Summary Card -->
+<div class="bg-white rounded-xl border border-border-light overflow-hidden mb-8 shadow-sm">
+<div class="h-32 w-full">
+<img class="w-full h-full object-cover" data-alt="A modern architectural visualization of a high-rise glass tower called Onyan Center Tower, sunset lighting, reflection of the city in the glass facade, dramatic perspective, premium architectural 3D rendering style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6oY8UOFTFQbeDK37U0jmXD2-WCAAvR8Kby3XQtViTC5J7lLjvFfa1K2Ghn6n_YFsQt7h9FNgqzhCsePdkS3jSzc9r3eaveENQXt061hRMEsqrt4wd2BjdzE46bjIQciqdbD2tKWN0wMH3aV4xq2D6XjuxLLjnnLuFg3IQqXxIsUlkhZVcKmzQ1DOpiZSCGdwPpGY9ZLn4Bp1J3842qRXR4lq4WqiLsU2AJ4kjdXDOJXfYvTjJNvKp98v6hb9tKc1NiXs0adcPy039"/>
+</div>
+<div class="p-4 border-t-2 border-secondary">
+<h5 class="text-sm font-bold text-primary">Onyan Center Tower</h5>
+<p class="text-xs text-text-secondary mb-3">Dubai, UAE | Phase: Structural Foundation</p>
+<div class="w-full bg-background-subtle h-1.5 rounded-full mb-1">
+<div class="bg-secondary h-full rounded-full w-[65%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-bold text-text-secondary">
+<span>Project Progress</span>
+<span>65%</span>
+</div>
+</div>
+</div>
+<!-- Shared Files -->
+<div class="mb-8">
+<div class="flex justify-between items-center mb-4">
+<h5 class="text-sm font-bold text-primary">Shared Assets</h5>
+<button class="text-[10px] font-bold text-secondary uppercase hover:underline">View All</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-2 hover:bg-white rounded-lg transition-colors group">
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-sm text-text-secondary">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-medium text-text-primary truncate">Site_Survey_Rev4.pdf</p>
+<p class="text-[10px] text-text-secondary">2.8 MB • Oct 20</p>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-secondary opacity-0 group-hover:opacity-100 cursor-pointer">download</span>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-white rounded-lg transition-colors group">
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-sm text-text-secondary">folder</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-medium text-text-primary truncate">Foundation_Photos</p>
+<p class="text-[10px] text-text-secondary">12 Files • Oct 18</p>
+</div>
+<span class="material-symbols-outlined text-[16px] text-text-secondary opacity-0 group-hover:opacity-100 cursor-pointer">visibility</span>
+</div>
+</div>
+</div>
+<!-- Quick Links -->
+<div class="mb-8">
+<h5 class="text-sm font-bold text-primary mb-4">Actions & Resources</h5>
+<div class="grid grid-cols-1 gap-2">
+<a class="flex items-center justify-between p-3 bg-white border border-border-light rounded-lg hover:border-secondary transition-colors group" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">schedule</span>
+<span class="text-xs font-medium text-text-primary">Schedule Meeting</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary text-sm group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 bg-white border border-border-light rounded-lg hover:border-secondary transition-colors group" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">assignment</span>
+<span class="text-xs font-medium text-text-primary">View Project Details</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary text-sm group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 bg-white border border-border-light rounded-lg hover:border-secondary transition-colors group" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">engineering</span>
+<span class="text-xs font-medium text-text-primary">Request Review</span>
+</div>
+<span class="material-symbols-outlined text-text-secondary text-sm group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Participants -->
+<div>
+<h5 class="text-sm font-bold text-primary mb-4">Office Participants (4)</h5>
+<div class="flex -space-x-2 overflow-hidden py-2">
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white bg-surface-container-high overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="Portrait of a female architect, mid-30s, creative and professional look, focused on work in a bright modern studio environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo7X8N29qWcePzjicH89-Ch33GNIQvaBsOAus-hKoAR519g69ZiKsQuEdaxU_rGEliMRBKjULTnIWZVrBGjOx3699SKxKNyYN4Pq8HMRqqg1hIeST2WmAvROyq6YKggWMWc_PRga1t_gHhWopNKsgicvVr04DbVXcmuD1ClMXdwxJNExgm-4qREBinZgD7JaBcM93B65Dq6IrjBZXzQffDVWmASw-upMCmbu7aTFs2QG4xYRzCRNM5z8AaRFA_RC8sBfUAB4kG0Ach"/>
+</div>
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white bg-surface-container-high overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="Portrait of an experienced male structural engineer, gray hair, glasses, wearing a hard hat in a blurred construction site background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5i17H0Aeg1lU4D0PNyrpZBU0iUTkl__i_LhSyCCM2v4LDvHwoI76P7CPC2JGkvEdorbO0PvlNHca1dzQhvULxQGxJvgLCmiG2j36qO0SalNV-USmhPZ3L-Z7DRuol2Wi_7j8BcwRHhLKs5V46_S8yzwj9Cnz1Mfz2FEyl7eGSZYUG53fMkUR-HnQvN3EidbYy9HvgZEOlBXloNXgfeTGsMlCBvb6ZZ9G_13GAuHF-FtQigvpJ8p4x5Bqk71twjhHPvUCHuXa4ZQHm"/>
+</div>
+<div class="inline-block h-8 w-8 rounded-full ring-2 ring-white bg-surface-container-high overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="Professional profile photo of a young male civil engineer, smiling, wearing a safety vest over professional attire, architectural office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSwvCCPKVFKWMYrdnqU_riDVtcFqOO_VsKHCfHVxqQHHW3zBWQoEiuI3GrXDZ3o1InwkGTF820xoC2A-_9gvyuUH9vYQJvFsxj4wjTBgiHOwTGRsKKIXizlmAohSxYO00cw4tKmlUgFII2-Ljf3XsEh2udGhJ56sWiaU5ARvLTSDEePEAXVmsYc7GApfZnXiy2zZvJsdV2Uqe4-QlIgacxeWwJz9zuHx25foIi4UEyDYeJEw8jprwn43WfH0FxRQnUjoXxh9BKn5dL"/>
+</div>
+<div class="flex h-8 w-8 items-center justify-center rounded-full bg-secondary-container text-[10px] font-bold text-secondary ring-2 ring-white">
+                                +1
+                            </div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer (Minimal for app context) -->
+<footer class="w-full h-8 bg-surface-container-lowest border-t border-border-light flex justify-between items-center px-margin-desktop z-50">
+<span class="text-[10px] text-text-secondary">© 2024 Bonyan Engineering SaaS. Secure communications channel encrypted.</span>
+<div class="flex gap-4">
+<a class="text-[10px] text-text-secondary hover:text-primary transition-colors" href="#">Platform Status</a>
+<a class="text-[10px] text-text-secondary hover:text-primary transition-colors" href="#">Security Details</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for auto-resizing textarea
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+            if (this.scrollHeight > 150) {
+                this.style.overflowY = 'scroll';
+            } else {
+                this.style.overflowY = 'hidden';
+            }
+        });
+
+        // Simulating message scroll to bottom on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const messageArea = document.querySelector('.overflow-y-auto.flex-1');
+            messageArea.scrollTop = messageArea.scrollHeight;
+        });
+    </script>
+</body></html>

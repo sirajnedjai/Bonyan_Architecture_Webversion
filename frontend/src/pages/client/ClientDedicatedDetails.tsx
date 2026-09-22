@@ -1,0 +1,19 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { officeApi } from '@/lib/office-api';
+import { ClientProposalDetailPage } from './ClientProposalsWorkspacePage';
+export { ClientProjectDetailPage as ClientProjectDetailsPage } from './ClientProjectDetailPage';
+
+type UnknownRecord = Record<string, unknown>;
+const State = ({ error, loading }: { error: string; loading: boolean }) => error ? <p role="alert" className="rounded-lg bg-red-50 p-4 text-red-700">{error}</p> : loading ? <div className="h-48 animate-pulse rounded-xl bg-slate-200" /> : null;
+const value = (input: unknown) => input === null || input === undefined ? '—' : typeof input === 'object' ? 'Available' : String(input);
+const Detail = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="space-y-6"><Link to=".." className="text-sm font-semibold text-[#b4872c]">Back</Link><h1 className="text-3xl font-bold text-[#14213d]">{title}</h1>{children}</section>;
+const Fields = ({ record, keys }: { record: UnknownRecord; keys: string[] }) => <dl className="grid gap-4 rounded-xl border bg-white p-6 md:grid-cols-2">{keys.map((key) => <div key={key}><dt className="text-xs font-semibold uppercase text-slate-500">{key.replace(/_/g, ' ')}</dt><dd className="mt-1 text-sm">{value(record[key])}</dd></div>)}</dl>;
+const useRecord = (path: string) => { const [record, setRecord] = useState<UnknownRecord>(); const [error, setError] = useState(''); useEffect(() => { officeApi<Record<string, UnknownRecord>>(path).then((data) => setRecord(Object.values(data)[0])).catch((e: Error) => setError(e.message)); }, [path]); return { record, error, loading: !record && !error }; };
+export const ClientOfficeDetailsPage = () => { const { id } = useParams(); const state=useRecord(`/client/offices/${id}`); return <Detail title="Engineering Office"><State {...state}/>{state.record&&<Fields record={state.record} keys={['name','headline','description','city','is_verified','rating','specializations']}/>}</Detail>; };
+export const ClientEngineerDetailsPage = () => { const { id } = useParams(); const state=useRecord(`/client/independent-engineers/${id}`); return <Detail title="Independent Engineer"><State {...state}/>{state.record&&<Fields record={state.record} keys={['headline','bio','city','years_of_experience','is_verified','category']}/>}</Detail>; };
+export const ClientRequestDetailsPage = () => { const { id } = useParams(); const state=useRecord(`/client/project-requests/${id}`); return <Detail title="Project Request"><State {...state}/>{state.record&&<Fields record={state.record} keys={['title','description','budget','target_execution_date','category','quotations']}/>}</Detail>; };
+export const ClientProposalDetailsPage = ClientProposalDetailPage;
+export const ClientDocumentDetailsPage=()=>{const {id}=useParams();const state=useRecord(`/client/documents/${id}`);return <Detail title="Document"><State {...state}/>{state.record&&<><Fields record={state.record} keys={['name','mime_type','size','created_at','project']}/><a className="inline-block rounded-lg bg-[#10243e] px-4 py-2 text-white" href={`/api/client/documents/${id}/download`}>Download authorized document</a></>}</Detail>;};
+export const ClientContractDetailsPage=()=>{const {id}=useParams();const state=useRecord(`/client/contracts/${id}`);return <Detail title="Contract"><State {...state}/>{state.record&&<Fields record={state.record} keys={['status','signed_at','total_amount','project','quotation']}/>}</Detail>;};
+export const ClientSupportDetailsPage=()=>{const {id}=useParams();const state=useRecord(`/client/support/${id}`);return <Detail title="Support Ticket"><State {...state}/>{state.record&&<Fields record={state.record} keys={['subject','body','priority','status','created_at','replies']}/>}</Detail>;};

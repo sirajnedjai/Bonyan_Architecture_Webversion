@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan | Premium Engineering SaaS Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#795a01",
+                    "on-surface": "#051d30",
+                    "on-secondary-fixed": "#251a00",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "background": "#f7f9ff",
+                    "surface-tint": "#4e5f78",
+                    "on-primary-fixed-variant": "#364860",
+                    "on-primary-fixed": "#081c32",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "surface-white": "#FFFFFF",
+                    "surface-variant": "#cfe5ff",
+                    "text-primary": "#2F343D",
+                    "background-subtle": "#F7F8FA",
+                    "secondary": "#785a00",
+                    "secondary-container": "#ffd577",
+                    "inverse-primary": "#b5c8e5",
+                    "surface-container-highest": "#cfe5ff",
+                    "outline": "#74777d",
+                    "secondary-fixed": "#ffdf9c",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "inverse-surface": "#1d3246",
+                    "on-tertiary-container": "#a3835b",
+                    "error": "#ba1a1a",
+                    "border-light": "#E1E4E8",
+                    "text-secondary": "#5E738A",
+                    "surface-container": "#e3efff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#d9eaff",
+                    "tertiary-container": "#311d01",
+                    "primary": "#000b1b",
+                    "tertiary": "#130800",
+                    "on-primary-container": "#788aa4",
+                    "on-tertiary-fixed": "#2a1800",
+                    "outline-variant": "#c4c6cd",
+                    "on-surface-variant": "#44474d",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#e8f1ff",
+                    "surface": "#f7f9ff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#d3e4ff",
+                    "status-success": "#2D8A39",
+                    "primary-container": "#0f2238",
+                    "surface-dim": "#c6dcf7",
+                    "tertiary-fixed": "#ffddb6",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f7f9ff",
+                    "status-warning": "#B47818",
+                    "brand-gold": "#C8A24A",
+                    "brand-deep": "#0F2238"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "container-max-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .premium-border {
+            border-top: 2px solid #C8A24A;
+        }
+        .glass-header {
+            backdrop-filter: blur(8px);
+            background: rgba(15, 34, 56, 0.95);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0F2238 0%, #1a3a5e 100%);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-background-subtle font-body-md text-text-primary overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 glass-header shadow-md">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-headline-md font-bold text-on-primary">Bonyan</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-on-primary border-b-2 border-secondary-fixed pb-1 font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors font-label-md text-label-md" href="#">Offices</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors font-label-md text-label-md" href="#">Engineers</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors font-label-md text-label-md" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors" data-icon="mail">mail</button>
+<button class="material-symbols-outlined text-on-primary hover:text-secondary-fixed transition-colors" data-icon="notifications">notifications</button>
+<div class="h-8 w-8 rounded-full bg-surface-variant border border-on-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a senior architectural engineer in a corporate setting, soft studio lighting, high-end photography, blurred blueprint background, wearing a charcoal suit, representing trust and technical expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8aXFFisXQwZ99Nm7cGnGhRR-5rJ_ecnYSAeFOj4AVSgF6p-RVD6eC-BkmWbVQeQxhACqFJo4jiut02lsM9d18siMKt-f87NfX3TCY7XuiYW5d0hI5gZD0DdvWIEg6WMbQ8QwtouKuT3BUVhISc7tCdXhXuLs9M1445Ka-tByKE5zxhu7rNM1dcMASmED1dnYTxS2wrjGZiD2QpRxgX-MJNeMVOuwhy2WMSlgEzii9LfV2TX5Ci-uVOdsTrPyVMtNJqU5b5cfot5DK"/>
+</div>
+<button class="bg-brand-gold text-primary font-bold px-4 py-2 rounded-lg text-label-md hover:scale-95 duration-150">Get Started</button>
+</div>
+</header>
+<main class="mt-16">
+<!-- Hero Section -->
+<section class="relative hero-gradient min-h-[870px] flex items-center overflow-hidden">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+
+</div>
+<div class="container mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
+<div class="space-y-6">
+<span class="inline-block px-3 py-1 bg-brand-gold/10 text-brand-gold border border-brand-gold/20 rounded-full font-label-md text-label-md">ARCHITECTURE • ENGINEERING • CONSTRUCTION</span>
+<h1 class="font-display-lg text-display-lg text-on-primary leading-tight">Precision Engineering, <span class="text-brand-gold">Redefined.</span></h1>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-lg">Bonyan is the premier digital ecosystem connecting visionary clients with world-class engineering offices and independent experts.</p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-brand-gold text-primary font-extrabold px-8 py-4 rounded-lg shadow-lg hover:shadow-brand-gold/20 transition-all flex items-center gap-2">
+                            Explore Offices
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-transparent border border-on-primary-container text-on-primary font-bold px-8 py-4 rounded-lg hover:bg-white/5 transition-all">
+                            Join as Engineer
+                        </button>
+</div>
+</div>
+<div class="hidden md:block relative animate-float">
+<div class="absolute -inset-4 bg-brand-gold/10 blur-3xl rounded-full"></div>
+<div class="relative bg-surface-white/5 p-4 rounded-xl border border-white/10 backdrop-blur-sm shadow-2xl">
+<img class="rounded-lg w-full h-auto shadow-xl" data-alt="High-resolution 3D architectural render of a futuristic skyscraper with complex structural lattice work, glowing under a twilight sky. The image emphasizes mathematical precision and modern engineering aesthetics, with clean lines and premium lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJePJLF33WJyjEfSFiAMrp3d3Od4ezOJ9CA5dIBqBUlc-YdkzWRRv4BJMMCDAtuWGkEf4kkSG55QpqlAjNTbFwknl1BW9IVCn5zzTFcbkktJpymL9tedhSCtHg82Smq-GB_w2bxaqdliKNy9Ia-7S5IWq88cu9i0aB1Nz_C18qd4haksAiGUkqrIfhJ3jLueoxW00PP2jQpNjbuKnclO6RspmVv-tYBd-Qcekm4JNqqC9vT351iFfKVgRGovjQwNx3gvht5V-zmARW"/>
+<div class="absolute -bottom-6 -left-6 bg-surface-white p-4 rounded-lg shadow-lg border border-border-light flex items-center gap-4">
+<div class="bg-brand-gold/20 p-2 rounded-full">
+<span class="material-symbols-outlined text-brand-gold">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">ISO 9001 Certified</p>
+<p class="text-[10px] text-text-secondary">Verified Engineering standards</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Value Proposition Section -->
+<section class="py-24 bg-surface-white">
+<div class="container mx-auto px-margin-desktop">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-primary">A Complete Ecosystem</h2>
+<p class="text-text-secondary max-w-2xl mx-auto">Whether you're commissioning a skyscraper or designing a bespoke residence, Bonyan provides the structural integrity your project deserves.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- For Clients -->
+<div class="group p-8 bg-background-subtle rounded-xl premium-border hover:bg-white transition-all shadow-sm hover:shadow-md">
+<div class="w-12 h-12 bg-primary text-on-primary flex items-center justify-center rounded-lg mb-6 group-hover:bg-brand-gold transition-colors">
+<span class="material-symbols-outlined">person_pin</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-4">For Clients</h3>
+<p class="text-text-secondary mb-6">Find top-tier engineering firms, manage your project lifecycle, and ensure transparency in every structural calculation.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Verified Portfolio Review</li>
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Secure Milestone Payments</li>
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Direct Expert Communication</li>
+</ul>
+</div>
+<!-- For Offices -->
+<div class="group p-8 bg-background-subtle rounded-xl premium-border hover:bg-white transition-all shadow-sm hover:shadow-md">
+<div class="w-12 h-12 bg-primary text-on-primary flex items-center justify-center rounded-lg mb-6 group-hover:bg-brand-gold transition-colors">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-4">For Offices</h3>
+<p class="text-text-secondary mb-6">Scale your engineering firm by accessing high-value leads and streamlined project management tools designed for AEC.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Automated Lead Generation</li>
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Cloud Blueprint Management</li>
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Compliance &amp; Standards Hub</li>
+</ul>
+</div>
+<!-- For Engineers -->
+<div class="group p-8 bg-background-subtle rounded-xl premium-border hover:bg-white transition-all shadow-sm hover:shadow-md">
+<div class="w-12 h-12 bg-primary text-on-primary flex items-center justify-center rounded-lg mb-6 group-hover:bg-brand-gold transition-colors">
+<span class="material-symbols-outlined">engineering</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-4">For Engineers</h3>
+<p class="text-text-secondary mb-6">Connect with global projects, collaborate with prestigious offices, and showcase your technical credentials to the world.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Career Progression Tools</li>
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Peer Review Network</li>
+<li class="flex items-center gap-2 text-body-md"><span class="material-symbols-outlined text-brand-gold text-sm">check_circle</span> Specialized Job Board</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-24 bg-brand-deep text-on-primary">
+<div class="container mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-6">Streamlined from Draft to <span class="text-brand-gold">Deployment.</span></h2>
+<p class="text-on-primary-container font-body-lg mb-12">Our proprietary workflow ensures that engineering standards are never compromised, providing a frictionless experience for all stakeholders.</p>
+<div class="space-y-12">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-10 h-10 rounded-full border border-brand-gold flex items-center justify-center text-brand-gold font-bold">1</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm mb-2">Detailed Briefing</h4>
+<p class="text-on-primary-container">Upload your project requirements and technical specifications through our guided AI assistant.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-10 h-10 rounded-full border border-brand-gold flex items-center justify-center text-brand-gold font-bold">2</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm mb-2">Expert Matching</h4>
+<p class="text-on-primary-container">Receive curated proposals from certified engineering offices that match your project's specific domain.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-10 h-10 rounded-full border border-brand-gold flex items-center justify-center text-brand-gold font-bold">3</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm mb-2">Structural Delivery</h4>
+<p class="text-on-primary-container">Manage revisions, sign-off on milestones, and receive final stamped blueprints securely via the platform.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square bg-surface-white/5 rounded-2xl p-4 border border-white/10">
+<img class="w-full h-full object-cover rounded-xl shadow-2xl" data-alt="A clean, minimalist user interface mockup showing a project dashboard for a construction site. The UI features professional charts, a gantt chart, and a central 3D view of a building frame. The aesthetic is corporate and modern with gold highlights on dark blue backgrounds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhOKLl6qA50-eYeysLODN61qhZfCMINhzXuR_CSPTjaDRpDtHsjydiXhL1UItLZimzfgpEGzQ3dfLhPvgqLwEOSu6gvJJKX9V5j4pVfSoziVjGlc0l1T-i7uQUwcJc1Ym5Kgv1XMonNsg5jJ9Fz6iNJ3tc8_Fi0RnEHBq03FI29sykMPCr9Vw1TXS500FPJzD17Q7vWe-VQYeR0mcdumv113k1SgYTxKIiOfa2fjI2iotBUhlF2ZqLYlZ9z0vHIE9uDGyC5p9_tlGF"/>
+</div>
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-gold/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Offices Grid -->
+<section class="py-24 bg-background-subtle">
+<div class="container mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Featured Engineering Offices</h2>
+<p class="text-text-secondary">Vetted partners with proven track records in global landmarks.</p>
+</div>
+<button class="text-brand-gold font-bold flex items-center gap-1 hover:underline">View All Offices <span class="material-symbols-outlined">trending_flat</span></button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Office Card 1 -->
+<div class="bg-surface-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern architectural office interior with large windows, bright white walls, and designers working at sleek workstations. The environment looks professional and creative, with architectural models on display under soft, natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcz_6r5aW3xbnjZXNPT7gxA2h0lVaJhKz6bdnqTNBaHY9Y7l9Idbci-JRKJsj739Nmmm8JIPwbZFohcjsBbAhc-_yUC6ThxZ3n-TMth0olaHjqVBaQrle0M60ltdK_oGj6LvGONx-uF7GiBrDOt0o1gCf29mnDiDvI3lTHTQUyNRls2op4Llyt6ZcpKgWNU1uBlVK-xcY4MnB4iZy2PfJs1_kBMCXr2NpjlZEP5DyD9my8mVhdhGi2BeWvyKYYcb1GCvY_OumpG70g"/>
+<div class="absolute top-4 left-4 bg-brand-gold text-primary text-[10px] font-bold px-2 py-1 rounded">PLATINUM PARTNER</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Apex Structures</h4>
+<span class="bg-status-success/10 text-status-success text-[10px] font-bold px-2 py-0.5 rounded-full">Top Rated</span>
+</div>
+<p class="text-text-secondary text-body-md mb-4 line-clamp-2">Specializing in high-rise seismic engineering and sustainable glass facades across Southeast Asia.</p>
+<div class="flex items-center gap-4 border-t border-border-light pt-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-brand-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md font-bold text-primary">4.9</span>
+</div>
+<div class="text-label-md text-text-secondary">142 Projects</div>
+</div>
+</div>
+</div>
+<!-- Office Card 2 -->
+<div class="bg-surface-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic bridge design mockup over a blue river, rendered in high detail. The architecture uses complex steel cables and white concrete curves. Professional photography style with clear blue sky background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA444ox-WBkf3YT_kJJk4K8qYATeyivdtaK0X_cWzx2Mhg91TnvRaQw6cfZqvJXNWDuc461l4BQDewxDGXTU83s7fd-NsofcdB24-X_kVX4ZhBfYBxlfWuF42E7a8KVC8ydRwJd_oHZ-KzBwbQ3Ld3-YZM1AclEGiSbLhJLpTecouepzaCYjSRrrCD_XP1KbobW-a35cWV2jSkIQ71X16w07Ys2qOTPEkd7edonXKHC-4FQO1ubO95vic7ZKc3sqIb3eKry_ScV0OJX"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">CivilCore Int.</h4>
+</div>
+<p class="text-text-secondary text-body-md mb-4 line-clamp-2">Infrastructure specialists focused on massive transport nodes and smart-city urban planning.</p>
+<div class="flex items-center gap-4 border-t border-border-light pt-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-brand-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md font-bold text-primary">4.8</span>
+</div>
+<div class="text-label-md text-text-secondary">89 Projects</div>
+</div>
+</div>
+</div>
+<!-- Office Card 3 -->
+<div class="bg-surface-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Eco-friendly luxury resort architecture with timber frames and green rooftops, integrated into a lush jungle hillside. The design is organic and sustainable, shown during the golden hour with warm, glowing lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9KvVCpTU7J8G8X1J5GT50SIIzXaiCnOJxvIeONLeu93hLmq5-s-eK0V34PriRqy_V_zDU5WGfHihLAFZR3woL4_lFmNxEFRMaq4QoaEfdZid_LEUF6gySV1dvRao5FK1XY-lBNuNXa-KbacfYPR_RtmTRuUNFW1FNpfLed72f55hmmcgP__ulSwGgtfGdzID97jJyuz1RUpl_P8zCehULScsPx2ZvKdtV2KA9KrFXZAQFxYcLUjTBV3EeaxDaGhBKGngbmf1Y5fjq"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">GreenDraft Labs</h4>
+<span class="bg-secondary-container/30 text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full">Eco-Certified</span>
+</div>
+<p class="text-text-secondary text-body-md mb-4 line-clamp-2">The leader in carbon-neutral building design and biophilic architectural engineering.</p>
+<div class="flex items-center gap-4 border-t border-border-light pt-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-brand-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md font-bold text-primary">5.0</span>
+</div>
+<div class="text-label-md text-text-secondary">56 Projects</div>
+</div>
+</div>
+</div>
+<!-- Office Card 4 -->
+<div class="bg-surface-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A historic building being renovated with modern glass and steel extensions. The contrast between old stone masonry and sleek modern engineering is highlighted under a sunset sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoMMf_02VLCdjTqoNt9xI1Zi7Q7Ea5bl90eBnyib92aEwb_T-NSPRHbMzob_K8UO4oQoTdp9TSLoprLgovEMVhsM8sHHMzq_hUeTXJL7ILFNR2eh8ZJg4AWqVXhfyLxXfp0AXDh44yAtH1VgVXHgauzfnQCOhoCGHq0b0e7RYb956r06OOcmb3ALHHTqTh4RC1FxP6gw1zApMwOVvOR9jCR--IpDB-fXH1VBZ7X5iGBbcscTQ2L0SsguKqgb07BZG55Rpj3geXoDHS"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Heritage Structural</h4>
+</div>
+<p class="text-text-secondary text-body-md mb-4 line-clamp-2">Masters of structural preservation and modern integration for heritage sites.</p>
+<div class="flex items-center gap-4 border-t border-border-light pt-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-brand-gold text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md font-bold text-primary">4.7</span>
+</div>
+<div class="text-label-md text-text-secondary">210 Projects</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24">
+<div class="container mx-auto px-margin-desktop">
+<div class="relative rounded-3xl overflow-hidden bg-brand-deep p-12 md:p-20 text-center">
+
+<div class="relative z-10 space-y-8 max-w-3xl mx-auto">
+<h2 class="font-display-lg text-headline-lg text-on-primary">Ready to Build the <span class="text-brand-gold">Future?</span></h2>
+<p class="text-on-primary-container text-body-lg">Join 500+ Engineering Offices and 10,000+ Clients who trust Bonyan for their mission-critical structural projects.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-brand-gold text-primary font-bold px-10 py-4 rounded-xl shadow-xl hover:scale-105 transition-all">Start Project</button>
+<button class="bg-white/10 backdrop-blur-md text-on-primary font-bold px-10 py-4 rounded-xl hover:bg-white/20 transition-all">Contact Sales</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-border-light gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-sm text-headline-sm text-primary">Bonyan</span>
+<p class="text-text-secondary text-body-md max-w-xs text-center md:text-left">The definitive platform for professional engineering collaboration.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-12">
+<div class="flex flex-col gap-3">
+<h5 class="text-primary font-bold text-label-md">Platform</h5>
+<a class="text-text-secondary hover:text-primary transition-colors text-label-md underline-offset-4 hover:underline" href="#">Marketplace</a>
+<a class="text-text-secondary hover:text-primary transition-colors text-label-md underline-offset-4 hover:underline" href="#">Workflow</a>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="text-primary font-bold text-label-md">Company</h5>
+<a class="text-text-secondary hover:text-primary transition-colors text-label-md underline-offset-4 hover:underline" href="#">Credentials</a>
+<a class="text-text-secondary hover:text-primary transition-colors text-label-md underline-offset-4 hover:underline" href="#">About</a>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="text-primary font-bold text-label-md">Legal</h5>
+<a class="text-text-secondary hover:text-primary transition-colors text-label-md underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="text-text-secondary hover:text-primary transition-colors text-label-md underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+</div>
+<div class="text-text-secondary text-body-md text-center md:text-right">
+            © 2024 Bonyan Engineering SaaS. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Interactive background effect for hero section
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero-gradient');
+            if (hero) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                hero.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, #1a3a5e 0%, #0F2238 60%)`;
+            }
+        });
+    </script>
+</body></html>

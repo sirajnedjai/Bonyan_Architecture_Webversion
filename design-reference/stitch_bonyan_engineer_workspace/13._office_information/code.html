@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Office Information</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#fbf9fb",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "on-primary-container": "#788aa4",
+                    "on-tertiary-container": "#a3835b",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "surface-container": "#efedef",
+                    "surface": "#fbf9fb",
+                    "surface-bright": "#fbf9fb",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#4e5f78",
+                    "on-surface": "#1b1b1d",
+                    "inverse-primary": "#b5c8e5",
+                    "inverse-surface": "#303032",
+                    "surface-container-high": "#e9e7ea",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "tertiary": "#130800",
+                    "outline-variant": "#c4c6cd",
+                    "surface-container-low": "#f5f3f5",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#44474d",
+                    "on-background": "#1b1b1d",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#081c32",
+                    "on-primary": "#ffffff",
+                    "primary": "#000b1b",
+                    "primary-container": "#0f2238",
+                    "on-tertiary-fixed": "#2a1800",
+                    "secondary-container": "#ffd577",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffddb6",
+                    "surface-container-highest": "#e4e2e4",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "outline": "#74777d",
+                    "surface-dim": "#dbd9dc",
+                    "secondary-fixed": "#ffdf9c",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#311d01",
+                    "on-secondary-container": "#795a01",
+                    "inverse-on-surface": "#f2f0f2",
+                    "surface-variant": "#e4e2e4",
+                    "secondary": "#785a00",
+                    "on-primary-fixed-variant": "#364860",
+                    "primary-fixed": "#d3e4ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "top-nav-height": "64px",
+                    "gutter": "24px",
+                    "sidebar-width-expanded": "280px",
+                    "sidebar-width-collapsed": "72px",
+                    "container-padding-mobile": "16px",
+                    "unit": "8px",
+                    "container-padding-desktop": "32px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fbf9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e4e2e4; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 left-0 w-full flex items-center justify-between px-container-padding-desktop bg-surface-container-lowest dark:bg-surface-dim z-50 h-top-nav-height border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Bonyan</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low px-3 py-2 transition-colors cursor-pointer active:opacity-80" href="#">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low px-3 py-2 transition-colors cursor-pointer active:opacity-80" href="#">Tasks</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low px-3 py-2 transition-colors cursor-pointer active:opacity-80" href="#">Messages</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2">
+<button class="bg-primary text-on-primary px-4 py-2 font-label-md text-label-md rounded shadow-sm hover:opacity-90 transition-all">+ Project</button>
+<button class="border border-primary text-primary px-4 py-2 font-label-md text-label-md rounded hover:bg-surface-container-low transition-all">+ Task</button>
+</div>
+<div class="flex items-center gap-3 ml-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">mail</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">help</span>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a senior civil engineer in high-end corporate attire, featuring a confident smile. The background is a blurred, high-tech architectural design office with glass walls and blueprint displays. Soft, cinematic lighting highlights professional authority and precision, consistent with a premium navy and gold corporate brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMRkkAkxMT8C8TKJtBcAObo0BWkssrn_gbOmFl28npZoPhdUb9wGCn4LScDapJe9ZfTE7fbdYpb6nxeSc7Jm_OUK-3XxGa0DX8zPKasiiVG6MrBNCMVR22zJZakCl2D9EnijYf8fdAGQXMWw0C2neQIQkWMxm7HUNzDLfhNRpJa50EsXztlSYcCsmVh0qaiukc-xyraJR6PSmIlDfqb72lCigNlu0S5ugj_iQWfxc8gLkau9-vQkPy7nRo2z7Gv9KXtnhy2rUKs9w"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-top-nav-height z-40 w-sidebar-width-expanded bg-primary dark:bg-primary-container border-r border-outline transition-all duration-300 ease-in-out">
+<div class="flex flex-col gap-1 p-4 overflow-y-auto custom-scrollbar flex-1">
+<div class="flex items-center gap-4 px-2 py-4 mb-4 border-b border-primary-fixed-dim/20">
+<div class="w-10 h-10 bg-secondary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary">architecture</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-secondary-fixed">Bonyan</div>
+<div class="font-label-sm text-label-sm text-primary-fixed-dim">Engineering Portal</div>
+</div>
+</div>
+<!-- Navigation Items Mapping -->
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md rounded-md text-primary-fixed-dim hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md rounded-md text-primary-fixed-dim hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">architecture</span> My Projects
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md rounded-md text-primary-fixed-dim hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">assignment</span> Tasks
+                </a>
+<a class="bg-secondary-container text-on-secondary-container border-l-4 border-secondary-fixed flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md transition-all" href="#">
+<span class="material-symbols-outlined">business</span> Office Information
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md rounded-md text-primary-fixed-dim hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">chat</span> Messages
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md rounded-md text-primary-fixed-dim hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span> Calendar
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md rounded-md text-primary-fixed-dim hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">description</span> Documents
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 font-label-md text-label-md rounded-md text-primary-fixed-dim hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+</div>
+</div>
+<div class="p-4 mt-auto border-t border-primary-fixed-dim/20 bg-primary/50">
+<div class="bg-secondary-container/10 p-3 rounded-lg border border-secondary/30 mb-4">
+<p class="font-label-sm text-label-sm text-secondary-fixed mb-2">Enterprise Plan</p>
+<button class="w-full bg-secondary text-primary font-label-md text-label-md py-2 rounded font-bold hover:bg-secondary-fixed transition-colors">Upgrade Plan</button>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-primary-fixed-dim hover:text-primary-fixed font-label-md text-label-md" href="#"><span class="material-symbols-outlined">help</span> Help Center</a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary-fixed-dim hover:text-primary-fixed font-label-md text-label-md" href="#"><span class="material-symbols-outlined">logout</span> Logout</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width-expanded pt-top-nav-height min-h-screen">
+<div class="p-container-padding-desktop">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<nav class="flex gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">DIRECTORY /</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-bold">Office Information</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-primary">Global Office Network</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time presence, utilization, and regional contact directories.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 border border-outline px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Directory
+                    </button>
+<button class="flex items-center gap-2 bg-secondary text-primary px-4 py-2 rounded-lg font-label-md text-label-md font-bold shadow-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span> Add Office
+                    </button>
+</div>
+</div>
+<!-- Global Presence KPI Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/10 flex items-center justify-center rounded-lg text-primary">
+<span class="material-symbols-outlined text-[32px]">domain</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Total Offices</p>
+<p class="font-display-lg text-headline-lg text-primary">12</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/20 flex items-center justify-center rounded-lg text-secondary">
+<span class="material-symbols-outlined text-[32px]">hub</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Regional Hubs</p>
+<p class="font-display-lg text-headline-lg text-primary">04</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/10 flex items-center justify-center rounded-lg text-primary">
+<span class="material-symbols-outlined text-[32px]">public</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Countries Covered</p>
+<p class="font-display-lg text-headline-lg text-primary">07</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/20 flex items-center justify-center rounded-lg text-secondary">
+<span class="material-symbols-outlined text-[32px]">groups</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Total HQ Staff</p>
+<p class="font-display-lg text-headline-lg text-primary">850+</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main HQ Details & Emergency Sections -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter">
+<!-- HQ Details Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="bg-primary p-6 text-on-primary flex justify-between items-center">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary text-[32px]">apartment</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm">Riyadh Global Headquarters</h3>
+<p class="text-primary-fixed-dim text-sm opacity-80">Primary Administration &amp; Operations Center</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-label-md text-secondary-fixed">OPEN NOW</div>
+<div class="text-xs opacity-70">08:00 - 18:00 (GMT+3)</div>
+</div>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase mb-4 border-b border-outline-variant pb-2">Location &amp; Address</h4>
+<p class="font-body-md text-body-md text-primary font-semibold mb-2">Bonyan Heights Tower</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                                    King Fahd Road, Al Olaya District<br/>
+                                    Level 42-45, Riyadh 12211<br/>
+                                    Kingdom of Saudi Arabia
+                                </p>
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">phone_in_talk</span>
+<span>+966 11 450 8000</span>
+</div>
+<div class="flex items-center gap-3 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">mail</span>
+<span class="text-secondary font-medium">hq.admin@bonyan.com</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase mb-4 border-b border-outline-variant pb-2">Administrative Extensions</h4>
+<div class="grid grid-cols-1 gap-3">
+<div class="flex justify-between items-center p-2 hover:bg-surface-container transition-colors rounded">
+<span class="font-body-sm font-medium">Human Resources</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold font-mono">EXT 401</span>
+</div>
+<div class="flex justify-between items-center p-2 hover:bg-surface-container transition-colors rounded">
+<span class="font-body-sm font-medium">Legal &amp; Compliance</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold font-mono">EXT 405</span>
+</div>
+<div class="flex justify-between items-center p-2 hover:bg-surface-container transition-colors rounded">
+<span class="font-body-sm font-medium">Finance &amp; Payroll</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold font-mono">EXT 409</span>
+</div>
+<div class="flex justify-between items-center p-2 hover:bg-surface-container transition-colors rounded">
+<span class="font-body-sm font-medium">Procurement</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold font-mono">EXT 412</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Office Directory Grid -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary">Office Directory</h3>
+<div class="flex items-center bg-surface-container rounded-lg p-1">
+<button class="bg-white shadow px-3 py-1 text-xs font-bold rounded">Grid</button>
+<button class="px-3 py-1 text-xs font-medium text-on-surface-variant">List</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Dubai Office -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-5 hover:border-secondary transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-secondary-container/30 px-2 py-1 rounded text-[10px] font-bold text-on-secondary-container uppercase">Regional Hub</div>
+<button class="text-secondary hover:underline font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">map</span> View on Map
+                                    </button>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-1">Dubai Regional</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Business Bay, Opus Tower, Suite 1201</p>
+<div class="space-y-3 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase leading-none">Primary Contact</p>
+<p class="text-sm font-semibold">Eng. Faisal Rashid</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+</div>
+<p class="text-sm">+971 4 234 5678</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<p class="text-sm text-secondary">dxb.office@bonyan.com</p>
+</div>
+</div>
+</div>
+<!-- Abu Dhabi Office -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-5 hover:border-secondary transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-primary-container/10 px-2 py-1 rounded text-[10px] font-bold text-on-primary-container uppercase">Site Office</div>
+<button class="text-secondary hover:underline font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">map</span> View on Map
+                                    </button>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-1">Abu Dhabi Site</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Yas Island Project HQ, North Zone</p>
+<div class="space-y-3 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase leading-none">Primary Contact</p>
+<p class="text-sm font-semibold">Sarah Al-Mansouri</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+</div>
+<p class="text-sm">+971 2 998 1234</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<p class="text-sm text-secondary">yas.project@bonyan.com</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Panels: Utilization & Emergencies -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<!-- Office Capacity & Utilization -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6">Capacity Utilization</h3>
+<div class="space-y-6">
+<!-- Riyadh HQ -->
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-bold">Riyadh HQ</span>
+<span class="text-on-surface-variant">88% Occupied</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-error h-2 rounded-full" style="width: 88%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant">
+<span>32 Free Desks</span>
+<span>2 Meeting Rooms Avail.</span>
+</div>
+</div>
+<!-- Dubai Regional -->
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-bold">Dubai Regional</span>
+<span class="text-on-surface-variant">65% Occupied</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 65%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant">
+<span>48 Free Desks</span>
+<span>5 Meeting Rooms Avail.</span>
+</div>
+</div>
+<!-- Abu Dhabi -->
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-bold">Abu Dhabi Site</span>
+<span class="text-on-surface-variant">42% Occupied</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 42%"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant">
+<span>112 Free Desks</span>
+<span>1 Meeting Rooms Avail.</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[20px]">event_seat</span> Book a Desk/Room
+                            </button>
+</div>
+</div>
+<!-- Emergency Contacts Section (High Visibility) -->
+<div class="bg-error-container border-2 border-error/20 rounded-xl shadow-md p-6">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-error text-[32px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-headline-sm text-headline-sm text-on-error-container">Emergency Contacts</h3>
+</div>
+<div class="space-y-4">
+<div class="bg-white/60 p-4 rounded-lg border border-error/10">
+<p class="text-[10px] font-bold text-on-error-container uppercase mb-1">Regional Safety Coordinator</p>
+<p class="font-body-md font-bold text-primary">Marcus Vance</p>
+<div class="flex items-center gap-2 mt-2 text-error font-bold">
+<span class="material-symbols-outlined text-[18px]">phone_iphone</span>
+<span>+966 50 112 9988</span>
+</div>
+</div>
+<div class="bg-white/60 p-4 rounded-lg border border-error/10">
+<p class="text-[10px] font-bold text-on-error-container uppercase mb-1">Facility Management Hotline</p>
+<p class="font-body-md font-bold text-primary">24/7 Rapid Response</p>
+<div class="flex items-center gap-2 mt-2 text-error font-bold">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>800-BONYAN-911</span>
+</div>
+</div>
+</div>
+<p class="mt-6 text-[11px] text-on-error-container italic opacity-80 text-center">In case of life-threatening emergency, always dial local civil defense first.</p>
+</div>
+<!-- Animated Atmosphere Element -->
+<div class="relative h-48 rounded-xl overflow-hidden bg-primary shadow-inner">
+
+<div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-2" style="font-variation-settings: 'FILL' 1;">language</span>
+<p class="font-label-md text-label-md uppercase tracking-widest text-secondary-fixed">Connected World</p>
+<p class="text-xs opacity-70 mt-1">Our offices are synchronized in real-time across 4 timezones.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('click', (e) => {
+                const circle = document.createElement('div');
+                circle.style.position = 'absolute';
+                circle.style.borderRadius = '50%';
+                circle.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
+                circle.style.width = '20px';
+                circle.style.height = '20px';
+                circle.style.pointerEvents = 'none';
+                circle.style.transform = 'translate(-50%, -50%) scale(0)';
+                circle.style.transition = 'transform 0.4s ease-out, opacity 0.4s ease-out';
+                
+                el.style.position = 'relative';
+                el.style.overflow = 'hidden';
+                el.appendChild(circle);
+                
+                const rect = el.getBoundingClientRect();
+                circle.style.left = `${e.clientX - rect.left}px`;
+                circle.style.top = `${e.clientY - rect.top}px`;
+                
+                requestAnimationFrame(() => {
+                    circle.style.transform = 'translate(-50%, -50%) scale(10)';
+                    circle.style.opacity = '0';
+                });
+                
+                setTimeout(() => circle.remove(), 500);
+            });
+        });
+    </script>
+</body></html>

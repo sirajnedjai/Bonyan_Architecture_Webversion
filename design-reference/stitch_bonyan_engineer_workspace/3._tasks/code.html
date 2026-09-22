@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan - Task Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b5c8e5",
+                    "on-tertiary-container": "#a3835b",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#2a1800",
+                    "tertiary-fixed-dim": "#e5c094",
+                    "on-secondary-container": "#795a01",
+                    "on-primary-container": "#788aa4",
+                    "on-tertiary-fixed-variant": "#5b4220",
+                    "inverse-on-surface": "#f2f0f2",
+                    "outline": "#74777d",
+                    "surface-container-low": "#f5f3f5",
+                    "tertiary": "#130800",
+                    "tertiary-container": "#311d01",
+                    "inverse-primary": "#b5c8e5",
+                    "surface-variant": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1b1b1d",
+                    "surface-dim": "#dbd9dc",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#785a00",
+                    "surface-tint": "#4e5f78",
+                    "on-primary-fixed": "#081c32",
+                    "primary": "#000b1b",
+                    "on-secondary-fixed": "#251a00",
+                    "primary-fixed": "#d3e4ff",
+                    "on-primary-fixed-variant": "#364860",
+                    "surface-container": "#efedef",
+                    "secondary-container": "#ffd577",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#44474d",
+                    "surface-container-highest": "#e4e2e4",
+                    "secondary-fixed": "#ffdf9c",
+                    "inverse-surface": "#303032",
+                    "on-surface": "#1b1b1d",
+                    "secondary-fixed-dim": "#eac166",
+                    "surface-container-high": "#e9e7ea",
+                    "surface-bright": "#fbf9fb",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c4c6cd",
+                    "background": "#fbf9fb",
+                    "primary-container": "#0f2238",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffddb6",
+                    "surface": "#fbf9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "16px",
+                    "container-padding-desktop": "32px",
+                    "sidebar-width-expanded": "280px",
+                    "unit": "8px",
+                    "sidebar-width-collapsed": "72px",
+                    "top-nav-height": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F8FA; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .kanban-column { min-height: calc(100vh - 300px); }
+        .task-card:hover { transform: translateY(-2px); transition: all 0.2s ease; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full flex items-center justify-between px-container-padding-desktop bg-surface-container-lowest dark:bg-surface-dim z-50 h-top-nav-height border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">Bonyan</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low px-3 py-2 rounded-lg transition-colors" href="#">Projects</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-secondary font-bold px-3 py-2" href="#">Tasks</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low px-3 py-2 rounded-lg transition-colors" href="#">Messages</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-sm focus:ring-2 focus:ring-primary-container w-64" placeholder="Search tasks..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant">notifications</span></button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors"><span class="material-symbols-outlined text-on-surface-variant">mail</span></button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 active:opacity-80 transition-all">+ Task</button>
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional headshot of a senior engineer with a confident expression, wearing a navy blue blazer and white shirt. The background is a clean, minimalist architectural studio with soft daylight and geometric shadows, reinforcing a high-end corporate engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxKEeCgtD8K1-UW8kr1EMNSyeJgVISN-q62mBdGj0PyTVSGGbe0QyUFc74MJRMeLUrKg-lB0uxjkrSaZCYWZwjM7Ez4MbAa4Mso1UDeoYJtiWp_qkCLZl2AI8f5QJ8TUfz_BlDZIMa747bsoa4J6w-ObNfYoTzIa_ecnTlIS6b_7arK1GqnCjLzQm-7NJZeCRVbMXjvesXfIFeFpkiufmAZtVrLjdTB_jFLidFmE7ILLm8VA1Ikm2nwToJBlG2q_Q18d1BLHjF1TE"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-top-nav-height z-40 bg-primary w-sidebar-width-expanded border-r border-outline transition-all duration-300 shadow-md">
+<div class="flex-1 overflow-y-auto custom-scrollbar py-4">
+<div class="px-4 mb-4">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-primary-container/50">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed">architecture</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-secondary-fixed leading-tight">Bonyan</p>
+<p class="text-primary-fixed-dim text-[10px] uppercase tracking-widest font-bold">Engineering Portal</p>
+</div>
+</div>
+</div>
+<nav class="space-y-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">architecture</span>
+<span class="font-label-md text-label-md">My Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-secondary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-md text-label-md font-bold">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_special</span>
+<span class="font-label-md text-label-md">Portfolio</span>
+</a>
+<div class="h-[1px] bg-primary-container mx-4 my-4 opacity-50"></div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+</nav>
+</div>
+<div class="p-4 bg-primary-container/30 border-t border-primary-container">
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+                Upgrade Plan
+            </button>
+<div class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-primary-fixed-dim hover:text-primary-fixed hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width-expanded pt-top-nav-height min-h-screen">
+<div class="p-8 max-w-[1600px] mx-auto">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+<div>
+<nav class="flex items-center gap-2 text-outline text-[11px] font-bold uppercase tracking-wider mb-2">
+<span class="hover:text-primary cursor-pointer transition-colors">Workspace</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Tasks</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-primary">Tasks Management</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex bg-surface-container p-1 rounded-lg">
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-md bg-surface-container-lowest shadow-sm text-primary font-bold transition-all">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span class="font-label-md text-label-md">Kanban</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-md text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">list</span>
+<span class="font-label-md text-label-md">List</span>
+</button>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-5 py-2.5 rounded-lg font-label-md text-label-md font-bold flex items-center gap-2 shadow-sm hover:shadow-md transition-all">
+<span class="material-symbols-outlined">add</span>
+                        Add Task
+                    </button>
+</div>
+</header>
+<!-- Filter Bar -->
+<div class="flex flex-wrap items-center gap-4 mb-8 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant">
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-low rounded-lg text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="font-label-md text-label-md">Filter by Project</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-low rounded-lg text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+<span class="font-label-md text-label-md">Priority</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-low rounded-lg text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label-md text-label-md">Due Date</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 bg-surface-container-low rounded-lg text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-md text-label-md">Assignee</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<div class="ml-auto flex items-center gap-4">
+<span class="text-label-md font-label-md text-outline">Sorted by Recently Updated</span>
+<button class="text-primary font-bold text-label-md flex items-center gap-1 hover:underline">
+                        Clear All
+                    </button>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Column: To Do -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<h3 class="font-headline-sm text-[16px] text-on-surface font-bold">To Do</h3>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[11px] font-bold text-on-surface-variant">3</span>
+</div>
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col gap-4 p-2 bg-surface-container-low/30 rounded-xl border-t-2 border-outline/20">
+<!-- Task Card 1 -->
+<div class="task-card bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm cursor-grab active:cursor-grabbing">
+<div class="flex items-center justify-between mb-3">
+<span class="bg-primary/5 text-primary text-[10px] font-bold px-2 py-1 rounded border border-primary/10">BONYAN-104</span>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 rounded">High</span>
+</div>
+<h4 class="font-body-md text-body-sm font-semibold text-primary mb-3 leading-snug">Structural integrity analysis for Al-Fajer Towers phase 2</h4>
+<div class="flex flex-wrap items-center gap-3 text-on-surface-variant mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="text-[11px] font-medium">Oct 24, 2023</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">chat_bubble_outline</span>
+<span class="text-[11px] font-medium">12</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">attachment</span>
+<span class="text-[11px] font-medium">4</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="A portrait of a senior civil engineer woman with glasses, looking professional. Soft office lighting, engineering blueprints blurred in the background, elegant corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlBbTcq1o1uPdqy3gme92wG4TNZpnke-GNqQb9iE0cL3PT4ckSvZpB9WTDhnAlQlJ_SG_6knuYZ8E6F3IfazNHf3KQzx3F111qmSC2oieU3U4-pOHhOfZU3XmrGwwwPJ8D1OU7A7j-L__zMdGnxhHZ26Awq8n2BD-4Xbn1zhKLG-uSj7ThiRq3jhIHwsTjzDk3LrkQsx3N2x6OM6zXFj0rTuWdwF0Z1VV3NjXNVvF2XZm8UM58H9P00_n6FLIjiHW28dLaOiyaxX4"/>
+<img class="w-7 h-7 rounded-full border-2 border-white" data-alt="Close-up of a middle-aged male architect with a warm smile, wearing a professional grey sweater. Background is a modern office with architectural models. High-quality lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCshNjzXrjMHOLVJt3qhI47WiQnbZQSCI7ELum-6kUTexQB_8kVZPXSusN8cg6yQFzfC7aFkmRBqiOprerjHd4G4B5JeYxQOiUixd2czz1yTRHEXVsS6Cp4DjIS-XhG5tYropge747PMX4yVAlRNYQET5bvL8J22gPhBB2T_AeHyxYTZj2hRxo3u5gOgmF4TeHp8o97LPbcvkaaYfOu1t2LrA0t3tz40ycI-wKGeKwBSTyxGXd2Dgu98FsZVaVnIJyzvw64C8ngjbY"/>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold text-outline">75%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="task-card bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="bg-primary/5 text-primary text-[10px] font-bold px-2 py-1 rounded border border-primary/10">BONYAN-112</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded">Medium</span>
+</div>
+<h4 class="font-body-md text-body-sm font-semibold text-primary mb-3">Review foundation permits with city council</h4>
+<div class="flex items-center gap-3 text-on-surface-variant mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="text-[11px] font-medium">Oct 28, 2023</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<img class="w-7 h-7 rounded-full" data-alt="Headshot of a project manager, sharp look, modern corporate professional aesthetic, neutral grey background, high definition photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3fgKe2gvkfiWyY8X9jUTb301rBV3Zk153TpZrfWeV3ZvocN1n_YLII8PdkkKym4uEZ4_xK0lhAHPgTijH1XyEeKIcgBfapccdqTqVLkyFL2z8TdtkB7LNovQp3gq9LYEThBnKhtvmGLqEBpWl8NBVPDt0XJ4JEKPTPqniscs_ZZukqHA_JRPkALweXq8Jsb2Y91AlfGyyPhhEvrcBehNSyMIHbicC6Eu2RaXcgBF9pu4Y49DujtfFa016Plv7n4AJP56pcw1UwwQ"/>
+<span class="material-symbols-outlined text-outline text-[20px]">more_horiz</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: In Progress -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<h3 class="font-headline-sm text-[16px] text-on-surface font-bold">In Progress</h3>
+<span class="bg-secondary-container px-2 py-0.5 rounded text-[11px] font-bold text-on-secondary-container">2</span>
+</div>
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col gap-4 p-2 bg-surface-container-low/30 rounded-xl border-t-2 border-secondary/40">
+<div class="task-card bg-surface-container-lowest p-4 rounded-lg border-l-4 border-l-secondary border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="bg-primary/5 text-primary text-[10px] font-bold px-2 py-1 rounded border border-primary/10">BONYAN-89</span>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 rounded">High</span>
+</div>
+<h4 class="font-body-md text-body-sm font-semibold text-primary mb-3">HVAC System redesign for sustainability compliance</h4>
+<div class="flex items-center gap-3 text-on-surface-variant mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="text-[11px] font-medium">In 2 days</span>
+</div>
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+<span class="text-[11px] font-bold uppercase">Critical</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<img class="w-7 h-7 rounded-full" data-alt="Professional female engineer with a confident look, high-key lighting, minimalist background with a slight architectural motif, navy and gold color accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcesAa8FVFfMSvwLyOMrSwjTptz74UZZNUyaJv75ma5yryv--roWzyY4UidsAMShQq8JnOXzFoJP4Iel1Yn5ONzO7d3dZy-hwHsYaFDV2OqqGAro21fsu6O9GQJlItScI1jm1CXAgy-Ypk2eG6fEKfAc3zb5fJWoBdfoHgg-2ZzoCXk_sMdjFPwNsbXjhr9tDM8ax3kQgZCutUxr8lzMjW91ewR059iH6a7VMyI-E6A0BN6PBfA17N7ZiaME3Src6pevMOn_G_pXs"/>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold text-secondary">40%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 40%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Review -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim"></span>
+<h3 class="font-headline-sm text-[16px] text-on-surface font-bold">Review</h3>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-[11px] font-bold text-on-surface-variant">1</span>
+</div>
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col gap-4 p-2 bg-surface-container-low/30 rounded-xl border-t-2 border-primary-fixed-dim/40">
+<div class="task-card bg-surface-container-lowest p-4 rounded-lg border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="bg-primary/5 text-primary text-[10px] font-bold px-2 py-1 rounded border border-primary/10">BONYAN-76</span>
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] font-bold px-2 py-1 rounded">Low</span>
+</div>
+<h4 class="font-body-md text-body-sm font-semibold text-primary mb-3">Material selection for grand lobby flooring</h4>
+<div class="flex items-center gap-3 text-on-surface-variant mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="text-[11px] font-medium">Pending Approval</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img class="w-7 h-7 rounded-full" data-alt="Male interior architect, wearing a sharp suit, neutral expression, high-quality professional lighting, minimalist modern office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ymZqfSdkqAztoSQX9D2rBd2WeOfclBdes040U_r81wYDKgPIVVXtPmEhz8a6-x_0uKbo55-oumg-Lbx867ysEuV5Jl_lDPahV3r5PVkYOoSw10VnLwUMY4sfI84NTdjvYyEDOmjHnTAuuMrPUYoQdw4PqwnlJYHYEx8UUcDItLaWkhKdBUMwh4QHWlyrAie5DBmUclIj2frLtVP-pCvPB1buCuB2ImmujLm5yb53xijLGrvIUvB7h-UTryWVR0EaXHjISk7bSBo"/>
+<span class="text-[11px] font-medium text-outline">Sarah J. reviewing</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">visibility</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Completed -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+<h3 class="font-headline-sm text-[16px] text-on-surface font-bold">Completed</h3>
+<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[11px] font-bold">14</span>
+</div>
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-[20px]">more_horiz</span></button>
+</div>
+<div class="kanban-column flex flex-col gap-4 p-2 bg-surface-container-low/30 rounded-xl border-t-2 border-green-500/20">
+<div class="task-card bg-surface-container-lowest p-4 rounded-lg border border-outline-variant opacity-75 grayscale-[0.3]">
+<div class="flex items-center justify-between mb-3">
+<span class="bg-green-50 text-green-700 text-[10px] font-bold px-2 py-1 rounded border border-green-200">Completed</span>
+<span class="material-symbols-outlined text-green-600 text-[18px]">check_circle</span>
+</div>
+<h4 class="font-body-md text-body-sm font-semibold text-primary mb-3 line-through decoration-outline">Final site survey for project Al-Murooj</h4>
+<div class="flex items-center justify-between mt-auto pt-2 border-t border-outline-variant">
+<span class="text-[11px] text-outline">Completed yesterday</span>
+<img class="w-6 h-6 rounded-full opacity-60" data-alt="Field engineer portrait, professional outdoors look with high-visibility vest details visible but secondary, focus on a determined face, soft daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPRpe6jXFps6tp8cWqU_ScMPK8FI8miFJ5WXqGaGiuPzxEoMLFvEUPG2YZifwxyG56vQ1jBYT0tOe_VDuHvmrDL0EJcaAZiPviuaR9WcjYYJV1nvNmunLtWvVq2rrzi_Norel8nE9eKpAf6X7wpTwc43H4lYrnwzaXf4YAWqterIic0N0zivp7h17un-CRFu4lr2q2TalOsqGQGa1ocHaSMLmpZIAPyR5KCpDXQsnMpERj1sQ4yryIGwTNdQ9xbtkL747gCybu92U"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Only for Home/Dashboard/Tasks -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<script>
+        // Simple drag and drop simulation or UI feedback logic
+        document.querySelectorAll('.task-card').forEach(card => {
+            card.addEventListener('dragstart', () => {
+                card.classList.add('opacity-50', 'scale-95');
+            });
+            card.addEventListener('dragend', () => {
+                card.classList.remove('opacity-50', 'scale-95');
+            });
+        });
+
+        // Toggle Sidebar Collapse (Visual only)
+        const sidebar = document.querySelector('aside');
+        const main = document.querySelector('main');
+        
+        // This is a placeholder for actual interaction if needed
+        // For now, it respects the 1440px design rule.
+    </script>
+</body></html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bonyan AI | Messaging Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fb",
+                    "primary-fixed-dim": "#b5c8e5",
+                    "primary-fixed": "#d3e4ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#251a00",
+                    "surface-container": "#edeef0",
+                    "on-secondary-fixed-variant": "#5b4300",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#795a01",
+                    "on-tertiary-container": "#768ba3",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "secondary": "#785a00",
+                    "inverse-primary": "#b5c8e5",
+                    "on-primary-fixed-variant": "#364860",
+                    "secondary-fixed-dim": "#eac166",
+                    "on-surface-variant": "#44474d",
+                    "on-primary-fixed": "#081c32",
+                    "on-surface": "#191c1e",
+                    "tertiary-container": "#0c2337",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-container-low": "#f2f4f6",
+                    "primary": "#000b1b",
+                    "surface-dim": "#d9dadc",
+                    "secondary-fixed": "#ffdf9c",
+                    "surface-tint": "#4e5f78",
+                    "on-primary-container": "#788aa4",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#34495e",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#ffd577",
+                    "outline": "#74777d",
+                    "surface-variant": "#e1e2e4",
+                    "surface-container-high": "#e7e8ea",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0f2238",
+                    "on-tertiary-fixed": "#051d30",
+                    "background": "#f8f9fb",
+                    "tertiary-fixed-dim": "#b3c9e2",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-fixed": "#cfe5ff",
+                    "outline-variant": "#c4c6cd",
+                    "on-background": "#191c1e",
+                    "tertiary": "#000c19",
+                    "inverse-surface": "#2e3132"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sidebar-collapsed": "72px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "container-max": "1440px",
+                    "xl": "32px",
+                    "sidebar-width": "260px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .active-convo-glow { box-shadow: 0 0 0 2px #C8A24A; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width flex flex-col p-md z-40 bg-primary-container shadow-md">
+<div class="flex items-center gap-md mb-xl px-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-headline-sm">B</div>
+<div>
+<h1 class="text-on-primary-container font-headline-sm text-headline-sm font-bold text-secondary-fixed">Bonyan AI</h1>
+<p class="text-on-primary-container opacity-70 text-label-md font-label-md">Architectural Intel</p>
+</div>
+</div>
+<nav class="flex-1 space-y-sm">
+<a class="flex items-center gap-md p-md text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-md p-md text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">engineering</span>
+<span class="font-label-md text-label-md">Engineers</span>
+</a>
+<a class="flex items-center gap-md p-md bg-secondary-container text-on-secondary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex items-center gap-md p-md text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-md p-md text-primary-fixed-dim hover:text-white hover:bg-primary-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+</nav>
+<div class="mt-auto space-y-sm pt-xl border-t border-white/10">
+<a class="flex items-center gap-md p-md text-primary-fixed-dim hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md p-md text-primary-fixed-dim hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Viewport -->
+<main class="ml-sidebar-width h-screen flex overflow-hidden">
+<!-- Left Panel: Conversation List -->
+<section class="w-80 h-full border-r border-outline-variant bg-surface-container-lowest flex flex-col">
+<div class="p-lg">
+<h2 class="text-headline-sm font-headline-sm mb-md text-primary">Messages</h2>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-md focus:ring-2 focus:ring-secondary/20" placeholder="Search chats..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto scrollbar-hide">
+<!-- Conversation Item Active -->
+<div class="px-md">
+<div class="flex items-center gap-md p-md mb-xs cursor-pointer rounded-xl bg-secondary-container/20 border-l-4 border-secondary">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional portrait of a female middle-eastern architect with focused expression, wearing modern business attire. The lighting is soft and professional, set against a blurred high-end architectural studio background with blueprints and sketches visible. Minimalist and corporate aesthetic with deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnVK8C6tpIxWbcQrer1zmRb-nWVXNj7LHhMk91Z1bj6J2mxCAmBTT63F4O6s_hi8NVjosgFXyEAbW-Ar1RmyluEYCReA24QSi_CYnNKoPh73_8onC7Ep-koP3-eP5zXc8AKMiwbS28etANJBOLsM1i9PBpwRIImJ-YGO9QCaLjAuHO9csuVqlmeE6Qdyk2Wa7nfvq-NlQCxSzxfLbjczT-985Ke4oceZnIYbbyC4au8xNtqiI0tU3kAg-CjcHH1gH8iJu6ktrKuhVv"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-white"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-primary truncate">Eng. Sarah Mansour</span>
+<span class="text-[10px] text-outline font-semibold">12:45 PM</span>
+</div>
+<p class="text-body-md text-on-surface-variant truncate font-medium">The site survey files are ready...</p>
+</div>
+</div>
+<!-- Other Conversations -->
+<div class="flex items-center gap-md p-md mb-xs cursor-pointer rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover opacity-80" data-alt="A portrait of a senior male project manager in a sharp charcoal suit. He exudes confidence and experience, with grey hair and a warm smile. Background shows a blurred modern office building lobby with glass and steel elements. Sophisticated lighting, corporate color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6OGzI14xIAIbbexL1Qoc2wRco5VTiXWbhRI5SdABicawvjcbHJ9r5xCQnewg4wMTTuKnF1fsr7WRc2qm89KykT36psxhF9ra_05eX7i495Xmhs4ZEki0wDQFAIGhHM6M53SfLmKPZmW4QTXajYvZmci17J93FkbeFaKt6o954Twr0azAaXzlyHDnsdG6egyj4xoDw_xbBEkaMHkbWdVhVfErp98D6ti2hblGO-0nt9exAst29rQ5tdeJ6WevzmGBHqsekNDM-OxzH"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Omar Al-Farsi</span>
+<span class="text-[10px] text-outline">Yesterday</span>
+</div>
+<p class="text-body-md text-outline truncate">Project Bonyan-Phase-2 has been approved</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-md mb-xs cursor-pointer rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover opacity-80" data-alt="Close-up of a young professional structural engineer with glasses, looking at a digital tablet. Soft natural lighting from a window, clean office setting. The aesthetic is bright and modern, using primary blue and gold accent colors in the surrounding design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ5m1gvstQf7BOUbbuT13iy5NZvBDlujdRWGGtxO28QpmKkNQ4laqh3cPF5BcH87sM1oWcy8tUCQN7wP-BOJdyGek5ASl3nDHAyQBs74aHYDM6GWsaSU4DqgCL4XGQzm4S1_lOVQo9CXC1Seo8U-udrR824Dev3-66lNjkhttIt7Ros3pYrVFUSHRUpwfsUd-UGBd7PHL0u4Jj6Qg6_SfgA1aJuFnVDM_sQpBjHnwczrRZrKl5rZb0pfEnl34MijsogHnZY4m9Zbek"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-outline rounded-full border-2 border-white"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Nadia Kareem</span>
+<span class="text-[10px] text-outline">Tue</span>
+</div>
+<p class="text-body-md text-outline truncate">Please review the steel structure specs.</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-md mb-xs cursor-pointer rounded-xl hover:bg-surface-container-low transition-colors">
+<div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-white font-bold">KB</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Panel: Chat Window -->
+<section class="flex-1 flex flex-col bg-surface-bright relative">
+<!-- Chat Header -->
+<header class="h-20 flex items-center justify-between px-xl bg-surface-container-lowest shadow-sm z-10 border-b border-outline-variant/30">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional portrait of a female middle-eastern architect with focused expression, wearing modern business attire. The lighting is soft and professional, set against a blurred high-end architectural studio background with blueprints and sketches visible. Minimalist and corporate aesthetic with deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDxQFug32qMDwgxmyf4J0IT2S2Cr_dfE2vzBgwIgpyeh0jBaWEaN2zE6kxFrG-8Atxxnx45bn2G6UBDbYJbLzM--UHc2wDI4lDprvUeHF07qMMGIoqstFmm0jR2__ogthzWsRk8LYXmlmtRldCL2EuMzSGSJLRvNKO-zFFujdmR-PQZcZURvgn_O9NKW7Y7whtHMgpQqLOCvwNFbnvwzD3xLW3l_ojdbgHl6H8hnwEK7bgwwdz5TwpbBmNCsnqQpNjeTZkM_CEIfxO"/>
+<div>
+<h3 class="text-body-lg font-bold text-primary">Eng. Sarah Mansour</h3>
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+<span class="text-label-sm text-secondary font-medium">Online • Active in Design Review</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-colors"><span class="material-symbols-outlined">call</span></button>
+<button class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-colors"><span class="material-symbols-outlined">videocam</span></button>
+<button class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-colors"><span class="material-symbols-outlined">info</span></button>
+</div>
+</header>
+<!-- Chat Content -->
+<div class="flex-1 overflow-y-auto p-xl space-y-lg scrollbar-hide">
+<div class="flex justify-center">
+<span class="px-4 py-1 rounded-full bg-surface-container text-[11px] font-bold text-outline uppercase tracking-wider">Yesterday</span>
+</div>
+<!-- Recipient Message -->
+<div class="flex items-end gap-md max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional portrait of a female middle-eastern architect with focused expression, wearing modern business attire. The lighting is soft and professional, set against a blurred high-end architectural studio background with blueprints and sketches visible. Minimalist and corporate aesthetic with deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwfH9hSXN_uGwWjKScK52NveLnP-ILBfQKae3P68WE1nP4dsG4AendItwI-17gwNAT7jTEgM-sqO4mjzBFOxUpQfCwoskAN11bIrOqxtLiX6ac_qadrrSVThLNR0rl4L8KfM6i6ooNfbOfuX2MCaZOWhCBllI2hJ58dHohjPbhpew5lEjVFjoEa7omC43FmYipm4NKaGihT6E5sV_-laE-_gvA_o7JD6kDjRAf539mcp5o4BrYly9VXhhlgGgvDxhiHn7yCvS9PTN-"/>
+<div class="space-y-sm">
+<div class="p-md rounded-2xl rounded-bl-none bg-white shadow-sm border border-outline-variant/20">
+<p class="text-body-md text-on-surface">Hello! I've just finished the initial drafting for the Bonyan Plaza entrance. Would you like to review the 3D models today?</p>
+</div>
+<span class="text-[10px] text-outline ml-1">11:05 AM</span>
+</div>
+</div>
+<!-- Sender Message -->
+<div class="flex flex-row-reverse items-end gap-md max-w-[80%] ml-auto">
+<div class="space-y-sm text-right">
+<div class="p-md rounded-2xl rounded-br-none bg-primary text-on-primary shadow-md">
+<p class="text-body-md">That sounds great, Sarah. Please upload the CAD files and the high-res renders here when you can.</p>
+</div>
+<span class="text-[10px] text-outline mr-1">11:15 AM</span>
+</div>
+</div>
+<!-- System Message -->
+<div class="flex justify-center">
+<div class="flex items-center gap-sm px-md py-sm bg-surface-container-high rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-secondary text-[18px]">folder_shared</span>
+<span class="text-label-md text-on-surface-variant font-medium">Project Files Shared: Bonyan_Plaza_Renders.zip</span>
+<button class="ml-2 text-secondary font-bold text-label-sm hover:underline">Download</button>
+</div>
+</div>
+<!-- Recipient Message with Image -->
+<div class="flex items-end gap-md max-w-[80%]">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional portrait of a female middle-eastern architect with focused expression, wearing modern business attire. The lighting is soft and professional, set against a blurred high-end architectural studio background with blueprints and sketches visible. Minimalist and corporate aesthetic with deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtnyrcnodYF77Wxy3FJ-0uID3wCm_10QFWkc1ytySudW_wDDF-uh9yLO6Eu962qPKSxBltbB8r1AjNfKN4tQr1eRw0loxODO-XR10YRevuhKhh5ED763ddPdux5urHwyUK-TIPKV3HJDsg8_KdDy-TlzvPCYWcalT020vAbSRaC-r9EP0bNH529CEqzTcitolUfg4kvqKYtffXiO9Xf7DmdFZWubeNBnWdhdqvFiw4a591lNQm4A_axWkKEhk7bzCKaR9tVa3zHZ2Q"/>
+<div class="space-y-sm">
+<div class="p-sm rounded-2xl rounded-bl-none bg-white shadow-sm border border-outline-variant/20">
+<div class="rounded-xl overflow-hidden mb-2">
+<img class="w-full h-48 object-cover" data-alt="A stunning 3D architectural render of a modern plaza entrance at dusk. Features large geometric glass structures, warm internal lighting reflecting on polished granite floors, and lush minimalist landscaping. The design conveys luxury, precision, and state-of-the-art architectural intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJJGi9VhvhPO5ea1jKZ4JgyZKj8P_e72BErnw8dVOcixiMMpohsvgFg0RduD89IiYbbVgJQ8k2DGWwtRNXwbLmpUzBfj69vTUSzrB1TZece4AlZD29RAtjNOu5DAH9qZBX5zD2uhPKZKo2Arm9iglz1JLsFuDZsNr86fyyn3Z0FG2PmozkF5kFM4qVZrbIW5xmOBls3e024i5FmRT7-uPc8ukoZvNmGc_1xYenLSy55f_RPOySGH5PIoRdR43mb5m95PkZh2wAAsPE"/>
+</div>
+<p class="px-sm pb-sm text-body-md text-on-surface">Here's a quick preview of the main lobby elevation.</p>
+</div>
+<span class="text-[10px] text-outline ml-1">12:45 PM</span>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-lg bg-surface-container-lowest border-t border-outline-variant/30">
+<div class="flex items-center gap-md bg-surface-container-low rounded-xl p-2 pr-4 border border-outline-variant/50 focus-within:border-secondary/50 focus-within:ring-1 focus-within:ring-secondary/20 transition-all">
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined">add_circle</span></button>
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined">sentiment_satisfied</span></button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body-md py-2" placeholder="Type your message..." type="text"/>
+<button class="flex items-center justify-center w-10 h-10 bg-secondary text-on-secondary rounded-lg hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Panel: Profile & Details -->
+<section class="w-80 h-full border-l border-outline-variant bg-surface-container-lowest flex flex-col overflow-y-auto scrollbar-hide">
+<div class="p-xl text-center border-b border-outline-variant/30">
+<div class="relative inline-block mb-md">
+<img class="w-24 h-24 rounded-2xl object-cover mx-auto shadow-lg" data-alt="A professional portrait of a female middle-eastern architect with focused expression, wearing modern business attire. The lighting is soft and professional, set against a blurred high-end architectural studio background with blueprints and sketches visible. Minimalist and corporate aesthetic with deep blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZFuxEmcyhFC3CZZMG6BOZTw9lhCc9SOoCeYdV4EXt2OnOcIEwqRe7UOlSDkmReVHQJDnQWfmW3bYDaMAoY--2K1F_OcISdtlBkAHvpvefuWkduKvQcyY0q47NqrwxUYqMeyVLC17n0Fe7rCG4ZDzxyfr0sM1xV2UXLL8hcHDZE505VJ74gCDL8LBmpeyoqkj7nu4EA_JX2XoOp1fBJw-pIWNKGsQzX0fQ4JLiq2fEQP5BOoECUe2XPgq8260hz3K7H2rA7vMjs6hn"/>
+<div class="absolute -bottom-2 -right-2 w-6 h-6 bg-secondary border-4 border-white rounded-full"></div>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-primary">Sarah Mansour</h4>
+<p class="text-label-md text-on-surface-variant">Senior Lead Architect</p>
+<div class="mt-md flex justify-center gap-sm">
+<span class="px-2 py-1 rounded bg-secondary-container/30 text-on-secondary-container text-[10px] font-bold uppercase">Gold Tier Contractor</span>
+</div>
+</div>
+<div class="p-lg space-y-xl">
+<!-- Shared Projects -->
+<div>
+<h5 class="text-label-md font-bold text-primary uppercase tracking-widest mb-md">Related Projects</h5>
+<div class="space-y-sm">
+<div class="p-md rounded-xl bg-surface-container-low border border-transparent hover:border-secondary/30 cursor-pointer transition-all">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-body-md font-bold text-primary">Bonyan Plaza</p>
+<p class="text-label-sm text-outline">Phase 2: Drafting</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-secondary">open_in_new</span>
+</div>
+</div>
+<div class="p-md rounded-xl bg-surface-container-low border border-transparent hover:border-secondary/30 cursor-pointer transition-all">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-body-md font-bold text-primary">The Helix Tower</p>
+<p class="text-label-sm text-outline">Project Completed</p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Shared Files -->
+<div>
+<div class="flex justify-between items-center mb-md">
+<h5 class="text-label-md font-bold text-primary uppercase tracking-widest">Shared Assets</h5>
+<button class="text-secondary font-bold text-label-sm hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container-high border border-outline-variant/30 group relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="Close up architectural detail of modern steel and glass facade. High contrast, sharp lines, industrial precision style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ4vpPdzC9UvQRKnht-ozK6fd2aPk8eedT0m2EXrlhfydPjaoG4c8H3YmlZb8t1P3T_B_V_eQeNfLHmXL2MeTigmiwmwIIqilnQiuSTiApstlIBL0LxfTAMUj4Uq3MOQq5C3tElLNcfqwvlOjspJR7ovkmbOKuMzHZIrhg57VTYBA48EjczefVsz7BX5YEiXbrXSZbFAJ0KTbQo3zcXw8oQ1tzGDeqcMroZKQp75fWoT6hgTaxRFawsH2AKYiyOO2Dus58oA_sNWtr"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">download</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container-high border border-outline-variant/30 group relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="Architectural floor plan blueprint on a digital screen. Blue and white lines, technical drawing, professional schematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-XLff2n8vdcwnjyAqee-h_Sp-xcpjYNBZhOmM-fuBaIFFUYScN9oQZg5EqOFv8atJsET6idcKz6b17kxKaImfCJi_2GJuEuBIN6lizdYWWEARadMSwT7R2H__7o1EzbW2G6PgJYZoZJ9lqgSS5zgk4d34p8wUj7TfO9szP0RGJyaGc9WuLJq_-jJNHUgGUl5uD1VjyoHmOsvVw6XIHu5MYFWo2-DJOSRqfLAjX7crgIU0NpNxX6dTVhHBwrWCJmDd4G42M0X0Vw-6"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white">download</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="pt-md">
+<button class="w-full py-3 px-md border border-outline text-on-surface-variant font-bold text-label-md rounded-xl hover:bg-surface-container transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">block</span>
+                        Block Contact
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<script>
+        // Micro-interaction for conversation list hover
+        document.querySelectorAll('.cursor-pointer').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateX(4px)';
+                item.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body></html>
