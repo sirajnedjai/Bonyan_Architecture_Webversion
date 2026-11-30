@@ -1,5 +1,5 @@
 export class ClientApiError extends Error {
-  constructor(message: string, public readonly status?: number) {
+  constructor(message: string, public readonly status?: number, public readonly errors?: Record<string, string[]>) {
     super(message);
   }
 }
@@ -13,9 +13,9 @@ export const clientApi = async <T>(path: string, init: RequestInit = {}): Promis
   });
   const contentType = response.headers.get('content-type') ?? '';
   const body = await response.text();
-  const payload = contentType.includes('application/json') && body ? JSON.parse(body) as T & { message?: string } : null;
+  const payload = contentType.includes('application/json') && body ? JSON.parse(body) as T & { message?: string; errors?: Record<string, string[]> } : null;
 
-  if (!response.ok) throw new ClientApiError(payload?.message ?? `Unable to load this client resource (${response.status}).`, response.status);
+  if (!response.ok) throw new ClientApiError(payload?.message ?? `Unable to load this client resource (${response.status}).`, response.status, payload?.errors);
   if (!contentType.includes('application/json')) throw new ClientApiError('The client service returned an unexpected response.', response.status);
 
   return payload as T;

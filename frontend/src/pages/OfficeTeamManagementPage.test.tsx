@@ -21,7 +21,7 @@ vi.mock('@/lib/office-api', async () => {
 });
 vi.mock('@/lib/office-engineer-invitations-api', async () => {
   const { OfficeApiError } = await import('@/lib/office-api');
-  return { OfficeApiError, listOfficeEngineerInvitations: mocks.invitations, createOfficeEngineerInvitation: mocks.create, cancelOfficeEngineerInvitation: mocks.cancel, checkOfficeEngineerInvitationEmail: mocks.eligibility };
+  return { OfficeApiError, listOfficeEngineerInvitations: (status?: string) => status === 'declined' ? Promise.resolve({ invitations: { data: [], total: 0, current_page: 1, last_page: 1 } }) : mocks.invitations(), createOfficeEngineerInvitation: mocks.create, cancelOfficeEngineerInvitation: mocks.cancel, checkOfficeEngineerInvitationEmail: mocks.eligibility };
 });
 vi.mock('@/lib/office-engineer-management-api', () => ({
   getOfficeEngineerDetail: mocks.detail,
@@ -83,6 +83,19 @@ describe('OfficeTeamManagementPage', () => {
     expect(await screen.findByText('Engineer invitation sent successfully.')).not.toBeNull();
     expect((await screen.findAllByText(pending.email)).length).toBeGreaterThan(0);
     expect(screen.queryByText('secret-token')).toBeNull();
+  });
+
+  it('sends an invitation to an existing engineer using the verified account name', async () => {
+    mocks.eligibility.mockResolvedValue({ status: 'existing_independent_engineer', engineer: { name: 'Existing Engineer', specialization: 'Civil' } });
+    mocks.create.mockResolvedValue({ invitation: pending });
+    render(<OfficeTeamManagementPage />);
+    await screen.findByText('Amina Civil');
+    fireEvent.click(screen.getByRole('button', { name: /Add Engineer/i }));
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'existing@example.test' } });
+    await screen.findByText('Existing independent engineer found on BONYAN.');
+    expect(screen.queryByLabelText('Full Name')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Send Invitation' }));
+    await waitFor(() => expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({ name: 'Existing Engineer', email: 'existing@example.test' })));
   });
 
   it('maps invitation conflicts and backend field validation safely', async () => {

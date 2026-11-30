@@ -307,6 +307,7 @@ class OfficeAdvancedWorkspaceController extends Controller
         abort_unless(count($engineerIds) === $office->engineers()->whereIn('id', $engineerIds)->where('status', 'active')->whereHas('user', fn ($users) => $users->where('role', UserRole::Engineer->value))->count(), 422, 'An assigned engineer does not belong to this office.');
         $proposal = DB::transaction(function () use ($office, $projectRequest, $data, $engineerIds): Quotation {
             $lockedRequest = ProjectRequest::query()->whereKey($projectRequest->id)->lockForUpdate()->firstOrFail();
+            abort_if($lockedRequest->target_office_id !== null && $lockedRequest->target_office_id !== $office->id, 404);
             abort_if($lockedRequest->project()->exists(), 409, 'This request has already been awarded.');
             $proposal = $this->requestAccess->forOffice(Quotation::query(), $office)
                 ->where('project_request_id', $lockedRequest->id)
@@ -685,6 +686,8 @@ class OfficeAdvancedWorkspaceController extends Controller
         return [
             'id' => $notification->id,
             'type' => $notification->type->value,
+            'invitation' => app(\App\Services\EngineerInvitationNotifications::class)->invitation($notification),
+            'project_request_id' => $notification->type === \App\Enums\NotificationType::Project && isset($notification->data['project_request_id']) && $this->requestAccess->visibleRequests($notification->user->engineeringOffice)->whereKey($notification->data['project_request_id'])->exists() ? (int) $notification->data['project_request_id'] : null,
             'title' => $notification->title,
             'body' => $notification->body,
             'read_at' => $notification->read_at?->toIso8601String(),

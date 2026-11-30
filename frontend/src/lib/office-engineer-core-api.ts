@@ -7,7 +7,7 @@ export type OfficeEngineerTask = { id: number; title: string; description: strin
 export type OfficeEngineerDocument = { id: number; name: string; category: string | null; mime_type: string | null; size: number | null; created_at: string | null; project: { id: number; title: string } | null; uploaded_by: { name: string } | null; download_available: boolean };
 export type OfficeEngineerNotification = { id: number; type: string; title: string; body: string | null; read_at: string | null; created_at: string | null };
 export type Page<T> = { data: T[] };
-export type OfficeEngineerDashboardDTO = { projects: OfficeEngineerProject[]; tasks: OfficeEngineerTask[]; overdue_tasks: number; milestones: OfficeEngineerMilestone[]; documents: OfficeEngineerDocument[]; unread_messages: number; notifications: OfficeEngineerNotification[] };
+export type OfficeEngineerDashboardDTO = { assigned_projects_count: number; projects: OfficeEngineerProject[]; tasks: OfficeEngineerTask[]; overdue_tasks: number; milestones: OfficeEngineerMilestone[]; documents: OfficeEngineerDocument[]; unread_messages: number; notifications: OfficeEngineerNotification[] };
 
 export const getOfficeEngineerDashboard = () => engineerApi<OfficeEngineerDashboardDTO>('/dashboard');
 export const listOfficeEngineerProjects = () => engineerApi<{ projects: Page<OfficeEngineerProject> }>('/projects');

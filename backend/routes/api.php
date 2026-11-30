@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AdminWorkspaceController;
 use App\Http\Controllers\Api\AdminUserController;
 use App\Http\Controllers\Api\AdminAnalyticsController;
 use App\Http\Controllers\Api\EngineerInvitationSetupController;
+use App\Http\Controllers\Api\ReceivedEngineerInvitationController;
 use App\Http\Controllers\Api\IndependentEngineerWorkspaceController;
 use App\Http\Controllers\Api\IndependentInvoiceController;
 use App\Http\Controllers\Api\OfficeAdvancedWorkspaceController;
@@ -16,10 +17,17 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/public/service-categories', fn () => response()->json(['categories' => \App\Models\Category::query()->orderBy('name')->get(['id', 'name', 'description'])]));
+Route::get('/marketplace/{type}/{id}', [\App\Http\Controllers\Api\PublicMarketplaceController::class, 'index'])->whereNumber('id');
+Route::get('/marketplace/{type}', [\App\Http\Controllers\Api\PublicMarketplaceController::class, 'index']);
+
 Route::middleware('web')->group(function (): void {
+    Route::get('/profile-media/{kind}/{id}/{slot}', [\App\Http\Controllers\Api\ProfileMediaController::class, 'show'])->whereNumber('id');
     Route::get('/engineer-invitations/{token}', [EngineerInvitationSetupController::class, 'show'])->middleware('throttle:60,1');
     Route::post('/engineer-invitations/{token}/accept', [EngineerInvitationSetupController::class, 'accept'])->middleware('throttle:10,1');
     Route::get('/csrf-token', fn (Request $request) => response()->json(['token' => csrf_token()]));
+    Route::post('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetLinkController::class, 'store'])->middleware(['guest', 'throttle:5,1']);
+    Route::post('/reset-password', [\App\Http\Controllers\Auth\NewPasswordController::class, 'store'])->middleware(['guest', 'throttle:10,1']);
     Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('guest')->name('api.register');
     // API consumers must receive JSON even when a valid session already exists.
     // The browser-form login route retains its guest middleware in routes/auth.php.
@@ -31,6 +39,7 @@ Route::middleware('web')->group(function (): void {
             'email' => $request->user()->email,
             'role' => $request->user()->role->value,
             'engineer_workspace' => $request->user()->engineerWorkspace()->value,
+            'has_personal_workspace' => $request->user()->role === \App\Enums\UserRole::Engineer && $request->user()->independentEngineer()->exists(),
         ]]));
         Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('api.logout');
     });
@@ -38,6 +47,8 @@ Route::middleware('web')->group(function (): void {
     Route::middleware(['auth', 'role:office'])->prefix('office')->group(function (): void {
         Route::get('/dashboard', [OfficeWorkspaceController::class, 'dashboard']);
         Route::get('/profile', [OfficeWorkspaceController::class, 'profile']);
+        Route::post('/profile/media/{slot}', fn (Request $request, string $slot) => app(\App\Http\Controllers\Api\ProfileMediaController::class)->update($request, 'office', $slot));
+        Route::delete('/profile/media/{slot}', fn (Request $request, string $slot) => app(\App\Http\Controllers\Api\ProfileMediaController::class)->destroy($request, 'office', $slot));
         Route::put('/profile', [OfficeWorkspaceController::class, 'updateProfile']);
         Route::get('/verification', [OfficeWorkspaceController::class, 'verification']);
         Route::post('/verification', [OfficeWorkspaceController::class, 'submitVerification']);
@@ -100,6 +111,10 @@ Route::middleware('web')->group(function (): void {
     });
 
     Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function (): void {
+        Route::get('/support', [\App\Http\Controllers\Api\AdminSupportController::class, 'index']);
+        Route::get('/support/{ticket}', [\App\Http\Controllers\Api\AdminSupportController::class, 'show']);
+        Route::post('/support/{ticket}/replies', [\App\Http\Controllers\Api\AdminSupportController::class, 'reply']);
+        Route::patch('/support/{ticket}/status', [\App\Http\Controllers\Api\AdminSupportController::class, 'updateStatus']);
         Route::get('/dashboard', [AdminWorkspaceController::class, 'dashboard']);
         Route::get('/analytics/overview', [AdminAnalyticsController::class, 'overview'])->middleware('active');
         Route::get('/users', [AdminUserController::class, 'index']);
@@ -195,6 +210,8 @@ Route::middleware('web')->group(function (): void {
     Route::middleware(['auth', 'role:engineer'])->prefix('engineer/independent')->group(function (): void {
         Route::get('/dashboard', [IndependentEngineerWorkspaceController::class, 'dashboard']);
         Route::get('/profile', [IndependentEngineerWorkspaceController::class, 'profile']);
+        Route::post('/profile/media/{slot}', fn (Request $request, string $slot) => app(\App\Http\Controllers\Api\ProfileMediaController::class)->update($request, 'engineer', $slot));
+        Route::delete('/profile/media/{slot}', fn (Request $request, string $slot) => app(\App\Http\Controllers\Api\ProfileMediaController::class)->destroy($request, 'engineer', $slot));
         Route::get('/profile/options', [IndependentEngineerWorkspaceController::class, 'profileOptions']);
         Route::put('/profile', [IndependentEngineerWorkspaceController::class, 'updateProfile']);
         Route::get('/verification', [IndependentEngineerWorkspaceController::class, 'verification']);
@@ -209,6 +226,7 @@ Route::middleware('web')->group(function (): void {
         Route::get('/proposals', [IndependentEngineerWorkspaceController::class, 'proposals']);
         Route::post('/proposals', [IndependentEngineerWorkspaceController::class, 'storeProposal']);
         Route::get('/proposals/{quotation}', [IndependentEngineerWorkspaceController::class, 'proposal']);
+        Route::post('/proposals/{quotation}/withdraw', [IndependentEngineerWorkspaceController::class, 'withdrawProposal']);
         Route::get('/projects', [IndependentEngineerWorkspaceController::class, 'projects']);
         Route::get('/projects/{project}', [IndependentEngineerWorkspaceController::class, 'project']);
         Route::patch('/projects/{project}/status', [IndependentEngineerWorkspaceController::class, 'transitionProjectStatus']);
@@ -229,6 +247,9 @@ Route::middleware('web')->group(function (): void {
         Route::get('/financial/invoices/{invoice}', [IndependentEngineerWorkspaceController::class, 'invoice']);
         Route::get('/analytics', [IndependentEngineerWorkspaceController::class, 'analytics']);
         Route::get('/ratings', [IndependentEngineerWorkspaceController::class, 'ratings']);
+        Route::get('/invitations/{id}', [ReceivedEngineerInvitationController::class, 'show']);
+        Route::post('/invitations/{id}/accept', [ReceivedEngineerInvitationController::class, 'accept']);
+        Route::post('/invitations/{id}/decline', [ReceivedEngineerInvitationController::class, 'decline']);
         Route::get('/notifications', [IndependentEngineerWorkspaceController::class, 'notifications']);
         Route::put('/notifications/{notification}/read', [IndependentEngineerWorkspaceController::class, 'readNotification']);
         Route::get('/settings', [IndependentEngineerWorkspaceController::class, 'settings']);

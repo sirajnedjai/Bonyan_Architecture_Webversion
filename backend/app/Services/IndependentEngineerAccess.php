@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Enums\EngineerWorkspace;
+use App\Enums\UserRole;
 use App\Enums\QuotationStatus;
 use App\Models\Contract;
 use App\Models\IndependentEngineer;
@@ -16,7 +16,7 @@ class IndependentEngineerAccess
 {
     public function engineer(User $u): IndependentEngineer
     {
-        abort_unless($u->engineerWorkspace() === EngineerWorkspace::Independent, 403, 'This account is not an Independent Engineer.');
+        abort_unless($u->role === UserRole::Engineer, 403, 'This account is not an engineer.');
         $e = $u->independentEngineer;
         abort_unless($e && ($e->status ?? 'active') === 'active', 403, 'Your independent profile is inactive.');
 
@@ -25,12 +25,32 @@ class IndependentEngineerAccess
 
     public function verified(IndependentEngineer $e): void
     {
-        abort_unless($this->canSubmitProposals($e), 403, 'Verification is required for this business action.');
+        abort_unless($e->is_verified || $e->verification_status === 'approved', 403, 'Verification is required for this business action.');
     }
 
     public function canSubmitProposals(IndependentEngineer $e): bool
     {
-        return $e->is_verified || $e->verification_status === 'approved';
+        return ! $this->affiliated($e) && ($e->is_verified || $e->verification_status === 'approved');
+    }
+
+    public function affiliated(IndependentEngineer $e): bool
+    {
+        return $e->user->engineerProfile()->whereNotNull('engineering_office_id')->exists();
+    }
+
+    public function canAcceptProposal(Quotation $quotation): bool
+    {
+        if (! in_array($quotation->proposer_type, [IndependentEngineer::class, 'independent_engineer'], true)) return true;
+        $profile = IndependentEngineer::query()->find($quotation->proposer_id);
+        if (! $profile) return false;
+        $membership = $profile->user->engineerProfile()->first();
+        if (! $membership || ! $membership->engineering_office_id) return true;
+        return $quotation->valid_until !== null
+            && ! $quotation->valid_until->isBefore(today())
+            && $membership->membership_policy_acknowledged_at !== null
+            && $membership->membership_policy_version === \App\Actions\AcceptEngineerInvitationAction::POLICY_VERSION
+            && $quotation->submitted_at !== null
+            && $quotation->submitted_at->lessThanOrEqualTo($membership->membership_policy_acknowledged_at);
     }
 
     public function proposals(IndependentEngineer $e): Builder

@@ -48,7 +48,8 @@ class OfficeEngineerAccess
 
     public function projects(User $user, Engineer $engineer): Builder
     {
-        $query = Project::query()->whereHas('engineers', fn (Builder $q) => $q->where('engineers.id', $engineer->id));
+        $query = Project::query()->whereHas('contract.quotation', fn (Builder $q) => $q->where('proposer_type', 'App\\Models\\EngineeringOffice')->where('proposer_id', $engineer->engineering_office_id))
+            ->whereHas('engineers', fn (Builder $q) => $q->where('engineers.id', $engineer->id));
         if ($this->allows($user, $engineer, 'projects.view_all')) {
             $query->orWhereHas('contract.quotation', fn (Builder $q) => $q->where('proposer_type', 'App\\Models\\EngineeringOffice')->where('proposer_id', $engineer->engineering_office_id));
         }

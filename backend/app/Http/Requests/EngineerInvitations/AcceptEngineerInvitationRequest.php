@@ -17,8 +17,9 @@ class AcceptEngineerInvitationRequest extends FormRequest
     public function rules(): array
     {
         $invitation = EngineerInvitation::query()->where('token_hash', hash('sha256', (string) $this->route('token')))->first();
-        $existing = $invitation && User::query()->where('email', $invitation->email)->exists();
+        $existing = $invitation && ($invitation->invited_user_id ? User::query()->whereKey($invitation->invited_user_id)->exists() : User::query()->where('email', $invitation->email)->exists());
         return [
+            'policy_acknowledged' => ['sometimes', 'boolean'],
             'password' => [$existing ? 'nullable' : 'required', 'confirmed', ...($existing ? [] : [new StrongPassword])],
         ];
     }

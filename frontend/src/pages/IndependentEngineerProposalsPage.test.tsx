@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const api = vi.hoisted(() => ({
   list: vi.fn(),
@@ -52,7 +52,10 @@ const list = (items = [proposal()]) => ({
 });
 
 describe('IndependentEngineerProposalsPage', () => {
+  afterEach(() => vi.useRealTimers());
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-09-12T12:00:00Z'));
     api.list.mockReset().mockResolvedValue(list());
     api.detail
       .mockReset()

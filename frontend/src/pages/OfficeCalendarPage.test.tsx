@@ -87,13 +87,15 @@ const renderPage = () =>
   );
 describe('OfficeCalendarPage', () => {
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-09-12T12:00:00Z'));
     mocks.list.mockReset().mockResolvedValue(response);
     mocks.projects.mockReset().mockResolvedValue(projectResponse);
     mocks.create.mockReset().mockResolvedValue({ event });
     mocks.update.mockReset().mockResolvedValue({ event });
     mocks.remove.mockReset().mockResolvedValue({ message: 'Event deleted.' });
   });
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); vi.useRealTimers(); });
   it('loads a bounded range, displays Office timezone, events, and upcoming agenda', async () => {
     renderPage();
     expect((await screen.findAllByText('Site inspection')).length).toBeGreaterThan(0);

@@ -29,6 +29,7 @@ use App\Models\ProjectRequest;
 use App\Models\Quotation;
 use App\Models\Rating;
 use App\Models\SupportTicket;
+use App\Models\User;
 use App\Services\ClientDashboardService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -138,9 +139,25 @@ class ClientWorkspaceController extends Controller
 
     public function storeRequest(Request $request): JsonResponse
     {
-        $data = $request->validate(['title' => ['required', 'string', 'max:255'], 'description' => ['required', 'string', 'max:10000'], 'category_id' => ['required', 'exists:categories,id'], 'budget' => ['nullable', 'numeric', 'min:0'], 'target_execution_date' => ['nullable', 'date'], 'requested_for_future' => ['boolean']]);
-        $item = $this->client($request)->projectRequests()->create($data);
-
+        $data = $request->validate(['title' => ['required', 'string', 'max:255', 'not_regex:/^\s*$/'], 'description' => ['required', 'string', 'max:10000', 'not_regex:/^\s*$/'], 'category_id' => ['required', 'integer', 'exists:categories,id'], 'target_office_id' => ['nullable', 'integer', 'exists:engineering_offices,id'], 'submission_key' => ['nullable', 'uuid'], 'budget' => ['nullable', 'numeric', 'min:0'], 'target_execution_date' => ['nullable', 'date'], 'requested_for_future' => ['boolean']]);
+        $client = $this->client($request);
+        $item = DB::transaction(function () use ($data, $client) {
+            Client::query()->whereKey($client->id)->lockForUpdate()->firstOrFail();
+            if (! empty($data['submission_key'])) {
+                $existing = $client->projectRequests()->where('submission_key', $data['submission_key'])->first();
+                if ($existing) return $existing;
+            }
+            $office = null;
+            if (! empty($data['target_office_id'])) {
+                $office = EngineeringOffice::query()->whereKey($data['target_office_id'])->where('is_verified', true)->whereHas('user', fn ($q) => $q->where('is_active', true))->first();
+                if (! $office) throw \Illuminate\Validation\ValidationException::withMessages(['target_office_id' => 'This office is not available.']);
+            }
+            $item = $client->projectRequests()->create($data);
+            if ($office) {
+                \App\Models\Notification::create(['user_id' => $office->user_id, 'type' => \App\Enums\NotificationType::Project, 'title' => 'New Project Request', 'body' => 'A client has sent your office a project request.', 'data' => ['project_request_id' => $item->id]]);
+            }
+            return $item;
+        });
         return response()->json(['request' => $item], 201);
     }
 
@@ -181,6 +198,10 @@ class ClientWorkspaceController extends Controller
         $this->assertRequest($request, $quotation->projectRequest);
 
         $contract = DB::transaction(function () use ($quotation, $client) {
+            if (in_array($quotation->proposer_type, [IndependentEngineer::class, 'independent_engineer'], true)) {
+                $profile = IndependentEngineer::query()->findOrFail($quotation->proposer_id);
+                User::query()->whereKey($profile->user_id)->lockForUpdate()->firstOrFail();
+            }
             $projectRequest = ProjectRequest::query()->whereKey($quotation->project_request_id)->lockForUpdate()->firstOrFail();
             abort_unless($projectRequest->client_id === $client->id, 404);
             abort_if($projectRequest->project()->exists(), 409, 'This request has already been awarded.');
@@ -189,6 +210,7 @@ class ClientWorkspaceController extends Controller
             abort_unless($selected->project_request_id === $projectRequest->id, 404);
             abort_unless($selected->status === QuotationStatus::Submitted, 422, 'Only submitted proposals can be accepted.');
             abort_if($selected->valid_until !== null && $selected->valid_until->isBefore(today()), 422, 'This proposal has expired and cannot be accepted.');
+            abort_unless(app(\App\Services\IndependentEngineerAccess::class)->canAcceptProposal($selected), 409, 'This proposal is unavailable pending membership policy acknowledgement.');
 
             $selected->update(['status' => QuotationStatus::Accepted]);
             Quotation::query()
@@ -217,7 +239,7 @@ class ClientWorkspaceController extends Controller
 
     public function offices(Request $request): JsonResponse
     {
-        $query = EngineeringOffice::query()->where('is_verified', true)->with(['specializations:id,office_id,label', 'category:id,name'])->withCount(['officeEngineers', 'ratings'])->withAvg('ratings', 'score');
+        $query = EngineeringOffice::query()->where('is_verified', true)->whereHas('user', fn ($users) => $users->where('is_active', true))->with(['specializations:id,office_id,label', 'category:id,name'])->withCount(['officeEngineers', 'ratings'])->withAvg('ratings', 'score');
         if ($request->filled('search')) {
             $term = $request->string('search')->toString();
             $query->where(fn ($offices) => $offices->where('name', 'like', "%{$term}%")->orWhere('city', 'like', "%{$term}%")->orWhere('description', 'like', "%{$term}%")->orWhereHas('specializations', fn ($specializations) => $specializations->where('label', 'like', "%{$term}%")));
@@ -228,7 +250,7 @@ class ClientWorkspaceController extends Controller
 
     public function office(Request $request, EngineeringOffice $office): JsonResponse
     {
-        abort_unless($office->is_verified, 404);
+        abort_unless($office->is_verified && $office->user?->is_active, 404);
 
         return response()->json(['office' => $this->officeListItem($office->load(['specializations:id,office_id,label', 'category:id,name'])->loadCount(['officeEngineers', 'ratings'])->loadAvg('ratings', 'score'))]);
     }
@@ -326,7 +348,7 @@ class ClientWorkspaceController extends Controller
         $data = $request->validate(['subject' => ['required', 'string', 'min:3', 'max:255', 'not_regex:/^\s*$/'], 'body' => ['required', 'string', 'min:3', 'max:10000', 'not_regex:/^\s*$/'], 'priority' => ['required', Rule::in(['low', 'normal', 'high'])]]);
         $ticket = $this->client($request)->supportTickets()->create($data);
 
-        return response()->json(['ticket' => $this->ticketListItem($ticket)], 201);
+        return response()->json(['ticket' => $this->ticketListItem($ticket->fresh())], 201);
     }
 
     public function ticket(Request $request, SupportTicket $ticket): JsonResponse
@@ -615,7 +637,8 @@ class ClientWorkspaceController extends Controller
                 'category' => $projectRequest->category?->name,
                 'project_id' => $projectRequest->project?->id,
             ] : null,
-            'can_accept' => $quotation->status === QuotationStatus::Submitted
+            'can_accept' => app(\App\Services\IndependentEngineerAccess::class)->canAcceptProposal($quotation)
+                && $quotation->status === QuotationStatus::Submitted
                 && ! $isExpired
                 && $projectRequest !== null
                 && $projectRequest->project === null,

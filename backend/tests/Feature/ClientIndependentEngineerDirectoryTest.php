@@ -28,13 +28,11 @@ class ClientIndependentEngineerDirectoryTest extends TestCase
             'status' => 'active',
         ]);
 
-        $this->actingAs($client->user)
+        $response = $this->actingAs($client->user)
             ->getJson('/api/client/independent-engineers')
             ->assertOk()
-            ->assertJsonPath('engineers.data.0.id', $visible->id)
-            ->assertJsonMissing(['id' => $inactive->id])
-            ->assertJsonMissing(['id' => $unverified->id])
-            ->assertJsonMissing(['id' => $officeEngineer->id]);
+            ->assertJsonPath('engineers.data.0.id', $visible->id);
+        $this->assertSame([$visible->id], array_column($response->json('engineers.data'), 'id'));
 
         $this->actingAs($client->user)->getJson("/api/client/independent-engineers/{$visible->id}")
             ->assertOk()

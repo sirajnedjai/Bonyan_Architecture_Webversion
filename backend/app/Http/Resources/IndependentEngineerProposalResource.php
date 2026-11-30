@@ -26,7 +26,7 @@ class IndependentEngineerProposalResource extends JsonResource
             'valid_until' => $this->valid_until?->toDateString(),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
-            'can_edit' => $projectRequest ? $access->canEdit($projectRequest, $this->resource) : false,
+            'can_edit' => $projectRequest && ! $request->user()->engineerProfile()->whereNotNull('engineering_office_id')->exists() ? $access->canEdit($projectRequest, $this->resource) : false,
             'request' => $projectRequest ? [
                 'id' => $projectRequest->id,
                 'title' => $projectRequest->title,

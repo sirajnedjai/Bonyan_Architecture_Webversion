@@ -73,13 +73,15 @@ const projects = {
 
 describe('Independent Engineer Calendar', () => {
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-09-12T12:00:00Z'));
     api.get.mockReset().mockResolvedValue(calendar());
     api.create.mockReset().mockResolvedValue({ event });
     api.update.mockReset().mockResolvedValue({ event });
     api.remove.mockReset().mockResolvedValue({ message: 'Event deleted.' });
     api.projects.mockReset().mockResolvedValue(projects);
   });
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); vi.useRealTimers(); });
   it('renders a timezone-aware month, bounded range request, filters, and agenda', async () => {
     render(
       <MemoryRouter>

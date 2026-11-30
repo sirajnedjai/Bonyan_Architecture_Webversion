@@ -19,7 +19,7 @@ describe('ClientDashboardPage', () => {
     expect(fetchMock).not.toHaveBeenCalledWith('/api/office/dashboard', expect.anything());
     expect(screen.getByRole('heading', { name: 'Welcome back, Client' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Back to home' }).getAttribute('href')).toBe('/home');
-    expect(screen.getByRole('link', { name: /new project request/i }).getAttribute('href')).toBe('/client/project-requests/create');
+    expect(screen.getByRole('link', { name: /new project request/i }).getAttribute('href')).toBe('/client/find-offices');
     expect(screen.getByText('No active projects yet.')).toBeTruthy();
   });
 });

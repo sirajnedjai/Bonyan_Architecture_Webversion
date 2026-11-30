@@ -32,6 +32,8 @@ class OfficeEngineerWorkspaceAuthorizationTest extends TestCase
         $user = User::factory()->create(['role' => UserRole::Engineer, 'password' => Hash::make('CurrentPassword123!')]);
         $engineer = Engineer::query()->create(['user_id' => $user->id, 'engineering_office_id' => $office->id, 'full_name' => $user->name, 'status' => 'active']);
         $project = Project::factory()->create();
+        $quotation = \App\Models\Quotation::factory()->create(['project_request_id' => $project->project_request_id, 'proposer_type' => EngineeringOffice::class, 'proposer_id' => $office->id]);
+        \App\Models\Contract::factory()->create(['project_id' => $project->id, 'quotation_id' => $quotation->id]);
         $project->engineers()->attach($engineer->id, ['assignment_role' => 'lead']);
         if ($permissions) {
             $role = OfficeTeamRole::create(['engineering_office_id' => $office->id, 'name' => 'Engineer', 'permissions' => $permissions, 'is_active' => true]);
@@ -81,6 +83,42 @@ class OfficeEngineerWorkspaceAuthorizationTest extends TestCase
         $this->assertDatabaseHas('project_tasks', ['id' => $task->id, 'status' => 'in_progress', 'progress' => 45]);
         $this->assertDatabaseHas('project_activities', ['project_id' => $project->id, 'actor_id' => $user->id, 'type' => 'task_update']);
         $this->actingAs($user)->putJson("/api/engineer/office/tasks/{$task->id}", ['progress' => 101])->assertUnprocessable();
+    }
+
+    public function test_unassignment_removes_project_tasks_from_dashboard_and_calendar(): void
+    {
+        [$user, $engineer, , $project] = $this->workspace();
+        ProjectTask::create(['project_id' => $project->id, 'assigned_engineer_id' => $engineer->id, 'title' => 'Private project task', 'due_at' => now()->subDay()]);
+        $this->actingAs($user)->getJson('/api/engineer/office/dashboard')->assertOk()->assertJsonCount(1, 'tasks');
+        $project->engineers()->detach($engineer->id);
+        $this->actingAs($user)->getJson('/api/engineer/office/dashboard')->assertOk()->assertJsonCount(0, 'tasks')->assertJsonPath('overdue_tasks', 0);
+        $this->actingAs($user)->getJson('/api/engineer/office/calendar')->assertOk()->assertJsonCount(0, 'tasks');
+    }
+
+    public function test_project_details_respect_task_visibility_permission(): void
+    {
+        [$user, $engineer, $office, $project] = $this->workspace();
+        $other = User::factory()->create(['role' => UserRole::Engineer]);
+        $otherEngineer = Engineer::create(['user_id' => $other->id, 'engineering_office_id' => $office->id, 'full_name' => $other->name, 'status' => 'active']);
+        ProjectTask::create(['project_id' => $project->id, 'assigned_engineer_id' => $engineer->id, 'title' => 'My task']);
+        ProjectTask::create(['project_id' => $project->id, 'assigned_engineer_id' => $otherEngineer->id, 'title' => 'Another engineer task']);
+        $this->actingAs($user)->getJson("/api/engineer/office/projects/{$project->id}")->assertOk()->assertJsonCount(1, 'project.tasks')->assertJsonMissing(['title' => 'Another engineer task']);
+        $role = OfficeTeamRole::create(['engineering_office_id' => $office->id, 'name' => 'Task viewer', 'permissions' => ['tasks.view_all'], 'is_active' => true]);
+        $role->users()->attach($user->id);
+        $this->actingAs($user)->getJson("/api/engineer/office/projects/{$project->id}")->assertOk()->assertJsonCount(2, 'project.tasks');
+    }
+
+    public function test_dashboard_counts_all_assigned_projects_even_when_preview_is_limited(): void
+    {
+        [$user, $engineer, $office] = $this->workspace();
+        for ($i = 0; $i < 6; $i++) {
+            $project = Project::factory()->create();
+            $quotation = \App\Models\Quotation::factory()->create(['project_request_id' => $project->project_request_id, 'proposer_type' => EngineeringOffice::class, 'proposer_id' => $office->id]);
+            \App\Models\Contract::factory()->create(['project_id' => $project->id, 'quotation_id' => $quotation->id]);
+            $project->engineers()->attach($engineer->id);
+        }
+        $this->actingAs($user)->getJson('/api/engineer/office/dashboard')->assertOk()
+            ->assertJsonCount(6, 'projects')->assertJsonPath('assigned_projects_count', 7);
     }
 
     public function test_project_and_milestone_updates_require_permissions_and_persist(): void

@@ -14,13 +14,17 @@ class IndependentEngineerProjectRequestAccess
     /** @return Builder<ProjectRequest> */
     public function availableRequests(): Builder
     {
-        return ProjectRequest::query()->doesntHave('project');
+        return ProjectRequest::query()->whereNull('target_office_id')->doesntHave('project');
     }
 
     /** @return Builder<ProjectRequest> */
     public function visibleRequest(ProjectRequest|Builder $requests, IndependentEngineer $engineer): Builder
     {
-        $query = $requests instanceof ProjectRequest ? ProjectRequest::query()->whereKey($requests->id) : $requests;
+        $query = ($requests instanceof ProjectRequest ? ProjectRequest::query()->whereKey($requests->id) : $requests)->whereNull('target_office_id');
+
+        if (app(IndependentEngineerAccess::class)->affiliated($engineer)) {
+            return $query->whereHas('quotations', fn (Builder $q) => $this->forEngineer($q, $engineer));
+        }
 
         return $query->where(function (Builder $requests) use ($engineer): void {
             $requests->doesntHave('project')
@@ -30,6 +34,7 @@ class IndependentEngineerProjectRequestAccess
                         QuotationStatus::Accepted,
                         QuotationStatus::Rejected,
                         QuotationStatus::Expired,
+                        QuotationStatus::Withdrawn,
                     ]));
         });
     }
@@ -78,6 +83,6 @@ class IndependentEngineerProjectRequestAccess
             return $proposal === null && $this->requestState($request) !== 'awarded';
         }
 
-        return ! in_array($proposal->status, [QuotationStatus::Accepted, QuotationStatus::Rejected, QuotationStatus::Expired], true);
+        return ! in_array($proposal->status, [QuotationStatus::Accepted, QuotationStatus::Rejected, QuotationStatus::Expired, QuotationStatus::Withdrawn], true);
     }
 }

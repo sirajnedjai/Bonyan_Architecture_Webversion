@@ -30,6 +30,9 @@ export interface IndependentEngineerRatingSummary {
 }
 
 export interface IndependentEngineerProfile {
+  media?: { photo: string | null; cover: string | null };
+  public_profile_url?: string | null;
+  completeness?: { percentage: number; missing: string[] };
   account: IndependentEngineerProfileAccount;
   professional: IndependentEngineerProfessionalProfile;
   verification: IndependentEngineerVerificationSummary;

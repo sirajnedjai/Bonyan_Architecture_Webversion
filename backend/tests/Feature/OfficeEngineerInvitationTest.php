@@ -77,6 +77,24 @@ class OfficeEngineerInvitationTest extends TestCase
         $this->assertDatabaseHas('engineer_invitations', ['id' => $mine->id, 'status' => 'cancelled']);
     }
 
+    public function test_expired_invitation_does_not_block_normalized_reinvitation(): void
+    {
+        Mail::fake();
+        [$user, $office] = $this->office();
+        EngineerInvitation::forceCreate(['engineering_office_id' => $office->id, 'invited_by' => $user->id, 'name' => 'Old', 'email' => 'expired@example.test', 'token_hash' => hash('sha256', 'expired'), 'status' => 'pending', 'expires_at' => now()->subMinute()]);
+        $this->actingAs($user)->postJson('/api/office/engineer-invitations/check-email', ['email' => 'EXPIRED@example.test'])->assertOk()->assertJsonPath('status', 'new_email');
+        $this->actingAs($user)->postJson('/api/office/engineer-invitations', $this->payload(['email' => 'EXPIRED@example.test']))->assertCreated();
+        $this->assertSame(2, EngineerInvitation::where('engineering_office_id', $office->id)->where('email', 'expired@example.test')->count());
+    }
+
+    public function test_accepted_invitation_cannot_be_cancelled(): void
+    {
+        [$user, $office] = $this->office();
+        $invitation = EngineerInvitation::forceCreate(['engineering_office_id' => $office->id, 'invited_by' => $user->id, 'name' => 'Engineer', 'email' => 'accepted@example.test', 'token_hash' => hash('sha256', 'accepted'), 'status' => 'accepted', 'accepted_at' => now(), 'expires_at' => now()->addDay()]);
+        $this->actingAs($user)->patchJson('/api/office/engineer-invitations/'.$invitation->id.'/cancel')->assertUnprocessable();
+        $this->assertDatabaseHas('engineer_invitations', ['id' => $invitation->id, 'status' => 'accepted']);
+    }
+
     public function test_whitespace_only_name_is_rejected(): void
     {
         [$user] = $this->office();

@@ -18,6 +18,6 @@ class PasswordResetLinkController extends Controller
     {
         Password::sendResetLink($request->validated());
 
-        return response()->json(['message' => 'Password reset link dispatched.']);
+        return response()->json(['message' => 'If an account exists for this email, a reset link will be sent.']);
     }
 }

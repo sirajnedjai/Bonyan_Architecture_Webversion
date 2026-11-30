@@ -6,6 +6,8 @@ import { ROUTES } from '@/constants/routes';
 import { useAuth } from '@/context/auth-context';
 import {
   acceptEngineerInvitation,
+  acceptReceivedEngineerInvitation,
+  getReceivedEngineerInvitation,
   EngineerInvitationApiError,
   getEngineerInvitation,
   type EngineerInvitationSetup,
@@ -29,11 +31,12 @@ const stateForError = (error: unknown): State => {
 };
 
 export const EngineerInvitationSetupPage = () => {
-  const { token = '' } = useParams();
+  const { token = '', invitationId } = useParams();
   const { isAuthenticated, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [state, setState] = useState<State>('loading');
   const [invitation, setInvitation] = useState<EngineerInvitationSetup | null>(null);
+  const [acknowledged, setAcknowledged] = useState(false);
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -44,7 +47,7 @@ export const EngineerInvitationSetupPage = () => {
     setState('loading');
     setInvitation(null);
 
-    getEngineerInvitation(token)
+    (invitationId ? getReceivedEngineerInvitation(invitationId) : getEngineerInvitation(token))
       .then((nextInvitation) => {
         if (!active) return;
         setInvitation(nextInvitation);
@@ -55,13 +58,13 @@ export const EngineerInvitationSetupPage = () => {
       });
 
     return () => { active = false; };
-  }, [token]);
+  }, [token, invitationId]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: Record<string, string> = {};
-    if (!password) nextErrors.password = 'Password is required.';
-    if (password !== confirmation) nextErrors.password_confirmation = 'Passwords do not match.';
+    if (invitation?.requires_account_setup !== false && !password) nextErrors.password = 'Password is required.';
+    if (invitation?.requires_account_setup !== false && password !== confirmation) nextErrors.password_confirmation = 'Passwords do not match.';
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       return;
@@ -70,7 +73,8 @@ export const EngineerInvitationSetupPage = () => {
     setSubmitting(true);
     setErrors({});
     try {
-      await acceptEngineerInvitation(token, password, confirmation);
+      if (invitationId) await acceptReceivedEngineerInvitation(invitationId, acknowledged);
+      else await acceptEngineerInvitation(token, password, confirmation, acknowledged);
       setPassword('');
       setConfirmation('');
       if (invitation?.requires_account_setup === false) { try { const refreshedUser = await refreshUser(); const route = dashboardRouteFor(refreshedUser); if (!route) { setState('refresh_failed'); return; } navigate(route); } catch { setState('refresh_failed'); } } else setState('success');
@@ -97,7 +101,7 @@ export const EngineerInvitationSetupPage = () => {
   if (state === 'success') return <main className="grid min-h-screen place-items-center bg-slate-50 px-4 dark:bg-slate-950"><section className={card}><Brand /><h1 className="mt-6 text-2xl font-bold text-text dark:text-white">Account activated</h1><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Your Engineer account has been activated successfully. Sign in with the email and password you just created.</p><Link to={ROUTES.login} className="mt-6 inline-flex rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground">Go to Login</Link></section></main>;
   if (state !== 'ready' || !invitation) { const [title, body] = messageFor(state); return <main className="grid min-h-screen place-items-center bg-slate-50 px-4 dark:bg-slate-950"><section className={card}><Brand /><h1 className="mt-6 text-2xl font-bold text-text dark:text-white">{title}</h1><p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{body}</p><Link to={ROUTES.login} className="mt-6 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white">Go to Login</Link></section></main>; }
 
-  return <main className="grid min-h-screen place-items-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 px-4 py-8 dark:from-slate-950 dark:via-slate-900 dark:to-primary/20"><section className={card}><Brand /><h1 className="mt-5 text-2xl font-bold text-text dark:text-white">{invitation.requires_account_setup !== false ? "Complete your Engineer Account" : "Join your BONYAN office"}</h1><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">You’ve been invited to join <strong>{invitation.office_name}</strong> on BONYAN.</p>{!invitation.requires_account_setup && !isAuthenticated ? <p role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm">Sign in to your BONYAN account to accept this invitation.</p> : null}{!invitation.requires_account_setup && isAuthenticated && !invitation.can_accept_as_current_user ? <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm">This invitation belongs to another BONYAN account.</p> : null}<dl className="mt-6 grid gap-3 rounded-2xl bg-slate-50 p-4 text-sm dark:bg-slate-800/60"><Info label="Name" value={invitation.name} /><Info label="Email" value={invitation.email} /><Info label="Office" value={invitation.office_name} /><Info label="Specialization" value={invitation.specialization ?? 'Not specified'} />{invitation.phone ? <Info label="Phone" value={invitation.phone} /> : null}</dl>{invitation.requires_account_setup !== false ? <form className="mt-6 space-y-4" onSubmit={submit}><Input label="Create Password" name="password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} error={errors.password} required /><Input label="Confirm Password" name="password_confirmation" type="password" autoComplete="new-password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} error={errors.password_confirmation} required /><p className="text-xs">Use at least 8 characters with uppercase, lowercase, and a number.</p>{errors.form ? <p role="alert">{errors.form}</p> : null}<Button type="submit" fullWidth disabled={submitting}>{submitting ? "Activating Account…" : "Activate Account"}</Button></form> : <form className="mt-6 space-y-4" onSubmit={submit}><p className="text-sm">This invitation is linked to an existing BONYAN engineer account.</p><Button type="submit" fullWidth disabled={submitting || !isAuthenticated || invitation.can_accept_as_current_user === false}>{submitting ? "Accepting…" : "Accept Invitation"}</Button></form>}<Link to={ROUTES.login} className="mt-5 block text-center text-sm font-semibold text-primary hover:underline">Back to Login</Link></section></main>;
+  return <main className="grid min-h-screen place-items-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 px-4 py-8 dark:from-slate-950 dark:via-slate-900 dark:to-primary/20"><section className={card}><Brand /><h1 className="mt-5 text-2xl font-bold text-text dark:text-white">{invitation.requires_account_setup !== false ? "Complete your Engineer Account" : "Join your BONYAN office"}</h1><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">You’ve been invited to join <strong>{invitation.office_name}</strong> on BONYAN.</p>{!invitation.requires_account_setup && !isAuthenticated ? <p role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm">Sign in to your BONYAN account to accept this invitation.</p> : null}{!invitation.requires_account_setup && isAuthenticated && !invitation.can_accept_as_current_user ? <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm">This invitation belongs to another BONYAN account.</p> : null}<dl className="mt-6 grid gap-3 rounded-2xl bg-slate-50 p-4 text-sm dark:bg-slate-800/60"><Info label="Name" value={invitation.name} /><Info label="Email" value={invitation.email} /><Info label="Office" value={invitation.office_name} /><Info label="Specialization" value={invitation.specialization ?? 'Not specified'} />{invitation.phone ? <Info label="Phone" value={invitation.phone} /> : null}</dl>{invitation.requires_account_setup !== false ? <form className="mt-6 space-y-4" onSubmit={submit}><Input label="Create Password" name="password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} error={errors.password} required /><Input label="Confirm Password" name="password_confirmation" type="password" autoComplete="new-password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} error={errors.password_confirmation} required /><p className="text-xs">Use at least 8 characters with uppercase, lowercase, and a number.</p>{errors.form ? <p role="alert">{errors.form}</p> : null}<Button type="submit" fullWidth disabled={submitting}>{submitting ? "Activating Account…" : "Activate Account"}</Button></form> : <form className="mt-6 space-y-4" onSubmit={submit}><p className="text-sm">This invitation is linked to an existing BONYAN engineer account.</p>{invitation.requires_policy_acknowledgement ? <><div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-800"><p>Joining {invitation.office_name} affiliates you with this office. Your existing independent work remains accessible, but new independent opportunities and proposals are restricted and your independent marketplace listing is suspended. Valid proposals submitted before joining may remain actionable and create continuing obligations.</p></div><label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} /><span>I acknowledge these membership conditions and the continuing obligations of eligible submitted proposals.</span></label></> : null}{errors.policy_acknowledged ? <p role="alert">{errors.policy_acknowledged}</p> : null}{errors.form ? <p role="alert">{errors.form}</p> : null}<Button type="submit" fullWidth disabled={submitting || !isAuthenticated || invitation.can_accept_as_current_user === false || (Boolean(invitation.requires_policy_acknowledgement) && !acknowledged)}>{submitting ? "Accepting…" : "Accept Invitation"}</Button></form>}<Link to={ROUTES.login} state={{ invitationReturn: `/engineer-invitations/${token}` }} className="mt-5 block text-center text-sm font-semibold text-primary hover:underline">Back to Login</Link></section></main>;
 };
 
 const Brand = () => <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">BONYAN</p>;

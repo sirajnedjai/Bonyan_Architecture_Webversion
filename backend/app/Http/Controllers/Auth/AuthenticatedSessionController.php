@@ -39,6 +39,7 @@ class AuthenticatedSessionController extends Controller
                 'email' => $user->email,
                 'role' => $user->role->value,
                 'engineer_workspace' => $user->engineerWorkspace()->value,
+            'has_personal_workspace' => $user->role === \App\Enums\UserRole::Engineer && $user->independentEngineer()->exists(),
             ],
         ]);
     }

@@ -11,6 +11,7 @@ import { ProposalEditorDialog } from '@/components/independent/ProposalEditorDia
 import {
   getIndependentProposal,
   getIndependentProposals,
+  withdrawIndependentProposal,
 } from '@/lib/independent-proposals-api';
 import type {
   IndependentProposal,
@@ -36,6 +37,7 @@ const label = (status: IndependentProposalStatus) =>
     accepted: 'Accepted',
     rejected: 'Rejected',
     expired: 'Expired',
+    withdrawn: 'Withdrawn',
   })[status];
 const tone = (status: IndependentProposalStatus) =>
   status === 'accepted'
@@ -293,6 +295,7 @@ export const IndependentEngineerProposalDetailPage = () => {
   const [error, setError] = useState<'load' | 'not-found' | null>(null);
   const [editor, setEditor] = useState(false);
   const [notice, setNotice] = useState('');
+  const [withdrawing, setWithdrawing] = useState(false);
   const load = useCallback(() => {
     if (!proposalId) return;
     setError(null);
@@ -481,6 +484,11 @@ export const IndependentEngineerProposalDetailPage = () => {
                 This proposal is read-only.
               </p>
             )}
+            {proposal.status === 'submitted' && <button type="button" disabled={withdrawing} className="mt-4 w-full rounded-xl border border-red-300 px-4 py-2 text-sm font-semibold text-red-700" onClick={() => {
+              if (!window.confirm('Withdraw this submitted proposal? The client will no longer be able to accept it.')) return;
+              setWithdrawing(true);
+              void withdrawIndependentProposal(proposal.id).then(() => { setNotice('Proposal withdrawn.'); load(); }).catch(() => setNotice('Unable to withdraw this proposal. Please try again.')).finally(() => setWithdrawing(false));
+            }}>{withdrawing ? 'Withdrawing…' : 'Withdraw Proposal'}</button>}
           </section>
         </aside>
       </div>

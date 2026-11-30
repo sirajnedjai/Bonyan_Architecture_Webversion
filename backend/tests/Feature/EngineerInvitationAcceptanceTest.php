@@ -156,7 +156,7 @@ class EngineerInvitationAcceptanceTest extends TestCase
         $contract = Contract::factory()->create(['project_id' => $project->id, 'quotation_id' => $proposal->id, 'status' => ContractStatus::Active]);
         $invoice = Invoice::factory()->create(['contract_id' => $contract->id]);
         $document = Attachment::query()->create([
-            'attachable_type' => IndependentEngineer::class,
+            'attachable_type' => $independent->getMorphClass(),
             'attachable_id' => $independent->id,
             'uploaded_by' => $user->id,
             'category' => 'technical',
@@ -166,9 +166,13 @@ class EngineerInvitationAcceptanceTest extends TestCase
             'mime_type' => 'application/pdf',
             'size' => 1,
         ]);
+        \Illuminate\Support\Facades\Storage::fake('local');
+        \Illuminate\Support\Facades\Storage::disk('local')->put($document->path, 'private document');
+        $conversation = \App\Models\Conversation::create(['subject' => 'Private client work']);
+        $conversation->participants()->attach([$user->id, $client->user_id]);
         [$office, $invitation, $token] = $this->invitation(['email' => $user->email]);
 
-        $this->actingAs($user)->postJson('/api/engineer-invitations/'.$token.'/accept', [])
+        $this->actingAs($user)->postJson('/api/engineer-invitations/'.$token.'/accept', ['policy_acknowledged' => true])
             ->assertCreated()
             ->assertJsonPath('user.role', UserRole::Engineer->value)
             ->assertJsonPath('engineer.workspace', 'office');
@@ -179,11 +183,27 @@ class EngineerInvitationAcceptanceTest extends TestCase
         $this->assertDatabaseHas('projects', ['id' => $project->id]);
         $this->assertDatabaseHas('contracts', ['id' => $contract->id, 'project_id' => $project->id, 'quotation_id' => $proposal->id]);
         $this->assertDatabaseHas('invoices', ['id' => $invoice->id, 'contract_id' => $contract->id]);
-        $this->assertDatabaseHas('attachments', ['id' => $document->id, 'attachable_type' => IndependentEngineer::class, 'attachable_id' => $independent->id]);
+        $this->assertDatabaseHas('attachments', ['id' => $document->id, 'attachable_type' => $independent->getMorphClass(), 'attachable_id' => $independent->id]);
         $this->assertSame('office', $user->fresh()->engineerWorkspace()->value);
 
+        $this->actingAs($user)->getJson('/api/engineer/independent/projects/'.$project->id)->assertOk();
+        $this->actingAs($user)->getJson('/api/engineer/independent/contracts/'.$contract->id)->assertOk();
+        $this->actingAs($user)->getJson('/api/engineer/independent/documents/'.$document->id.'/download')->assertOk();
+        $this->actingAs($user)->getJson('/api/engineer/independent/messages/'.$conversation->id)->assertOk();
+        $this->actingAs($office->user)->getJson('/api/office/messages/'.$conversation->id)->assertNotFound();
+        $this->actingAs($user)->getJson('/api/engineer/independent/financial/invoices/'.$invoice->id)->assertOk();
+        $newRequest = ProjectRequest::factory()->create();
+        $this->actingAs($user)->getJson('/api/engineer/independent/requests/'.$newRequest->id)->assertNotFound();
+        $requests = $this->actingAs($user)->getJson('/api/engineer/independent/requests')->assertOk()->json('requests.data');
+        $this->assertNotContains($newRequest->id, array_column($requests, 'id'));
+        $this->actingAs($user)->postJson('/api/engineer/independent/proposals', [])->assertForbidden();
         $this->actingAs($user)->getJson('/api/engineer/office/projects/'.$project->id)->assertNotFound();
         $this->actingAs($user)->getJson('/api/engineer/office/projects')->assertOk()->assertJsonPath('projects.total', 0);
+        $this->actingAs($office->user)->getJson('/api/office/projects/'.$project->id)->assertNotFound();
+        $this->actingAs($office->user)->deleteJson('/api/office/engineers/'.$officeProfile->id.'/membership')->assertOk();
+        $this->actingAs($user)->getJson('/api/engineer/office/projects')->assertForbidden();
+        $this->actingAs($user)->getJson('/api/engineer/independent/projects/'.$project->id)->assertOk();
+        $this->assertSame('independent', $user->fresh()->engineerWorkspace()->value);
     }
 
     private function passwordPayload(): array

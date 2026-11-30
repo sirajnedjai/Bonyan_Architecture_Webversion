@@ -112,6 +112,9 @@ import { ClientContractDetailPage } from './pages/client/ClientContractDetailPag
 import { ClientProjectRequestDetailPage } from './pages/client/ClientProjectRequestDetailPage';
 import { ClientEngineerDetailPage, ClientOfficeDetailPage } from './pages/client/ClientMarketplaceDetailPages';
 import { ROUTES } from './constants/routes';
+import { PublicMarketplaceProfile } from './pages/PublicMarketplaceProfile';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
+import { AdminSupportDetailPage, AdminSupportListPage } from './pages/AdminSupportPages';
 
 const App = () => {
   return (
@@ -122,10 +125,13 @@ const App = () => {
         <Route path={ROUTES.services} element={<ServicesPage />} />
         <Route path={ROUTES.offices} element={<OfficesPage />} />
         <Route path={ROUTES.engineers} element={<EngineersPage />} />
+        <Route path="/independent-engineers/:id" element={<PublicMarketplaceProfile type="engineers" />} />
+        <Route path="/engineering-offices/:id" element={<PublicMarketplaceProfile type="offices" />} />
         <Route path={ROUTES.projects} element={<ProjectsPage />} />
         <Route path={ROUTES.execution} element={<ExecutionServicesPage />} />
       </Route>
 
+      <Route path="/engineer-invitations/received/:invitationId" element={<EngineerInvitationSetupPage />} />
       <Route
         path={ROUTES.engineerInvitationSetup}
         element={<EngineerInvitationSetupPage />}
@@ -135,6 +141,7 @@ const App = () => {
         <Route path={ROUTES.login} element={<LoginPage />} />
         <Route path={ROUTES.register} element={<RegisterPage />} />
         <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />
+        <Route path={ROUTES.resetPassword} element={<ResetPasswordPage />} />
       </Route>
 
       <Route element={<AdminRoute />}>
@@ -142,6 +149,8 @@ const App = () => {
           <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           <Route path="/admin/verifications" element={<AdminVerificationsPage />} />
           <Route path="/admin/users" element={<AdminUsersPage />} />
+          <Route path="/admin/support" element={<AdminSupportListPage />} />
+          <Route path="/admin/support/:ticketId" element={<AdminSupportDetailPage />} />
           <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />
           <Route path="/admin/verifications/offices/:id" element={<AdminOfficeVerificationDetailPage />} />
           <Route path="/admin/verifications/:id" element={<AdminVerificationDetailPage />} />

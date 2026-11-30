@@ -7,6 +7,7 @@ export interface EngineerInvitationSetup {
   expires_at: string;
   requires_account_setup: boolean;
   requires_authentication?: boolean;
+  requires_policy_acknowledgement?: boolean;
   can_accept_as_current_user?: boolean;
 }
 
@@ -51,12 +52,21 @@ export const getEngineerInvitation = async (token: string): Promise<EngineerInvi
   return data.invitation;
 };
 
-export const acceptEngineerInvitation = async (token: string, password: string, passwordConfirmation: string): Promise<void> => {
+export const acceptEngineerInvitation = async (token: string, password: string, passwordConfirmation: string, policyAcknowledged = false): Promise<void> => {
   const csrf = await csrfHeaders();
   await parse(await fetch(`/api/engineer-invitations/${encodeURIComponent(token)}/accept`, {
     method: 'POST',
     credentials: 'include',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...csrf },
-    body: JSON.stringify({ password, password_confirmation: passwordConfirmation }),
+    body: JSON.stringify({ password, password_confirmation: passwordConfirmation, policy_acknowledged: policyAcknowledged }),
   }));
+};
+
+export const getReceivedEngineerInvitation = async (id: string): Promise<EngineerInvitationSetup> => {
+  const data = await parse<{ invitation: EngineerInvitationSetup }>(await fetch(`/api/engineer/independent/invitations/${encodeURIComponent(id)}`, { credentials: 'include', headers: { Accept: 'application/json' } }));
+  return data.invitation;
+};
+export const acceptReceivedEngineerInvitation = async (id: string, acknowledged: boolean): Promise<void> => {
+  const csrf = await csrfHeaders();
+  await parse(await fetch(`/api/engineer/independent/invitations/${encodeURIComponent(id)}/accept`, { method: 'POST', credentials: 'include', headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...csrf }, body: JSON.stringify({ policy_acknowledged: acknowledged }) }));
 };

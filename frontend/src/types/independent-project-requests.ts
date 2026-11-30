@@ -1,7 +1,7 @@
 export type IndependentRequestState =
   'available' | 'receiving_proposals' | 'awarded';
 export type IndependentProposalStatus =
-  'draft' | 'submitted' | 'accepted' | 'rejected' | 'expired';
+  'draft' | 'submitted' | 'accepted' | 'rejected' | 'expired' | 'withdrawn';
 
 export interface IndependentProjectRequestSummary {
   id: number;

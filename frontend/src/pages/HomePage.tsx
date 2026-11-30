@@ -1,69 +1,14 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { SearchBar } from '@/components/common';
+import { ArrowRight, MapPin, ShieldCheck, Star } from 'lucide-react';
 import { Badge, Button, Card } from '@/components/ui';
 import { ROUTES } from '@/constants/routes';
-import { heroStats, serviceHighlights } from '@/data/home';
 import { CTABanner } from '@/features/landing/components/CTABanner';
 import { EcosystemSection } from '@/features/landing/components/EcosystemSection';
-import { FeaturedOfficesSection } from '@/features/landing/components/FeaturedOfficesSection';
 import { Hero } from '@/features/landing/components/Hero';
 import { WorkflowSection } from '@/features/landing/components/WorkflowSection';
-
-export const HomePage = () => {
-  return (
-    <div>
-      <Hero />
-      <EcosystemSection />
-      <WorkflowSection />
-      <FeaturedOfficesSection />
-      <section className="container-shell grid gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-        <div className="space-y-6">
-          <Badge variant="navy">BONYAN Startup Platform</Badge>
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight text-text dark:text-white md:text-6xl">
-            Connect clients with trusted engineering offices and independent engineers.
-          </h1>
-          <p className="max-w-2xl text-lg text-slate-600 dark:text-slate-300">
-            Built as a production-ready digital foundation for project requests, quotations, hiring,
-            execution planning, reviews, and communication.
-          </p>
-          <SearchBar />
-          <div className="flex flex-wrap gap-3">
-            <Link to={ROUTES.projects}>
-              <Button>Request a project</Button>
-            </Link>
-            <Link to={ROUTES.offices}>
-              <Button variant="outline">Browse professionals</Button>
-            </Link>
-          </div>
-        </div>
-        <Card
-          title="Platform snapshot"
-          description="Initial commercial frontend scaffold with routing, dashboards, and reusable UI."
-        >
-          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-            {heroStats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800">
-                <p className="text-2xl font-bold text-primary">{stat.value}</p>
-                <p className="mt-2 font-medium">{stat.label}</p>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{stat.helper}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
-      </section>
-
-      <section className="container-shell">
-        <div className="grid gap-6 md:grid-cols-3">
-          {serviceHighlights.map((item) => (
-            <Card key={item} title={item}>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Placeholder content prepared for future Laravel-powered dynamic data.
-              </p>
-            </Card>
-          ))}
-        </div>
-      </section>
-      <CTABanner />
-    </div>
-  );
-};
+type Provider={id:number;name:string;title:string|null;description:string|null;location:string|null;image:string|null;logo:string|null;verified:boolean;rating:number|null;specializations:string[]};
+type Directory={total:number;results?:{data:Provider[]}};
+type Directories={offices:Directory;engineers:Directory};
+function ProviderSection({type,data}:{type:'offices'|'engineers';data:Directory}){if(!data.results?.data.length)return null;const office=type==='offices';return <section className="bg-slate-100 py-20 dark:bg-slate-900"><div className="container-shell"><div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-2xl font-bold text-primary dark:text-white">{office?'Explore Engineering Offices':'Discover Independent Engineers'}</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Browse public profiles and find expertise for your project.</p></div><Link to={office?ROUTES.offices:ROUTES.engineers} className="flex items-center gap-1 text-sm font-semibold text-amber-800 hover:underline dark:text-amber-300">View all <ArrowRight size={16}/></Link></div><div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{data.results.data.slice(0,3).map(item=><article key={item.id} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft transition hover:-translate-y-1 dark:border-slate-700 dark:bg-slate-950"><div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 to-amber-50 text-3xl font-bold text-slate-500 dark:from-slate-800 dark:to-slate-900">{item.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')}{item.image&&<img src={item.image} alt="" onError={e=>{e.currentTarget.style.display='none'}} className="absolute inset-0 h-full w-full object-cover"/>}{office&&item.logo&&<img src={item.logo} alt={`${item.name} logo`} onError={e=>{e.currentTarget.style.display='none'}} className="absolute bottom-3 left-3 h-12 w-12 rounded-xl border-2 border-white bg-white object-cover"/>}</div><div className="space-y-3 p-5"><div className="flex items-start justify-between gap-2"><h3 className="font-semibold text-primary dark:text-white">{item.name}</h3>{item.verified&&<span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300"><ShieldCheck size={14}/>Verified</span>}</div>{item.title&&<p className="text-sm text-slate-600 dark:text-slate-300">{item.title}</p>}{item.description&&<p className="line-clamp-2 text-sm text-slate-500">{item.description}</p>}<div className="flex flex-wrap gap-2">{item.specializations.slice(0,2).map(x=><span key={x} className="rounded-full bg-amber-50 px-2.5 py-1 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">{x}</span>)}</div><div className="flex flex-wrap gap-3 text-xs text-slate-500">{item.location&&<span className="inline-flex items-center gap-1"><MapPin size={14}/>{item.location}</span>}<span className="inline-flex items-center gap-1"><Star size={14}/>{item.rating===null?'Not rated yet':item.rating.toFixed(1)}</span></div><Link to={`${office?ROUTES.offices:ROUTES.engineers}/${item.id}`} className="inline-flex pt-1 text-sm font-semibold text-amber-800 hover:underline dark:text-amber-300">View profile <ArrowRight size={15}/></Link></div></article>)}</div></div></section>}
+export const HomePage=()=>{const [data,setData]=useState<Directories>();const [error,setError]=useState(false);const [retry,setRetry]=useState(0);const load=useCallback(async(signal:AbortSignal)=>{setError(false);try{const responses=await Promise.all(['offices','engineers'].map(type=>fetch(`/api/marketplace/${type}`,{signal,headers:{Accept:'application/json'}})));if(responses.some(r=>!r.ok))throw Error();const [offices,engineers]=await Promise.all(responses.map(r=>r.json() as Promise<Directory>));if(!signal.aborted)setData({offices,engineers})}catch{if(!signal.aborted){setData(undefined);setError(true)}}},[]);useEffect(()=>{const c=new AbortController();void load(c.signal);return()=>c.abort()},[load,retry]);return <div><Hero/><EcosystemSection/><WorkflowSection/>{data&&<><ProviderSection type="offices" data={data.offices}/><ProviderSection type="engineers" data={data.engineers}/></>}<section className="container-shell grid gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center"><div className="space-y-6"><Badge variant="navy">BONYAN Platform</Badge><h2 className="max-w-3xl text-4xl font-bold leading-tight text-text dark:text-white md:text-5xl">Find the right engineering professionals.</h2><p className="max-w-2xl text-lg text-slate-600 dark:text-slate-300">Explore profiles and start a project request through the client workspace.</p><div className="flex flex-wrap gap-3"><Link to={ROUTES.clientOffices}><Button>Start a project</Button></Link><Link to={ROUTES.offices}><Button variant="outline">Browse offices</Button></Link><Link to={ROUTES.engineers}><Button variant="outline">Browse engineers</Button></Link></div></div><Card title="Platform snapshot" description="Professionals currently available in the public directories.">{error?<div role="alert" className="text-sm">Unable to load platform counts. <button onClick={()=>setRetry(x=>x+1)} className="font-semibold underline">Retry</button></div>:!data?<p role="status" className="text-sm">Loading platform counts…</p>:<div className="grid gap-4 sm:grid-cols-2">{[[data.offices.total,'Engineering offices'],[data.engineers.total,'Independent engineers']].map(([value,label])=><div key={label} className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800"><p className="text-2xl font-bold text-primary dark:text-white">{value}</p><p className="mt-2 text-sm">{label}</p></div>)}</div>}</Card></section><CTABanner/></div>};

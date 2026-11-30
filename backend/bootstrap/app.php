@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(append: [EnsureActiveAccount::class]);
         $middleware->alias([
             'verified' => EnsureEmailIsVerified::class,
             'active' => EnsureActiveAccount::class,

@@ -61,6 +61,12 @@ describe('workspace route guards', () => {
     expect(screen.getByText('Independent Engineer workspace')).not.toBeNull();
   });
 
+  it('allows an affiliated engineer with a personal profile to open the personal workspace directly', () => {
+    state.value = { user: { ...account('engineer', 'office'), has_personal_workspace: true }, isAuthenticated: true, isLoading: false };
+    renderRoutes('/engineer/independent/dashboard');
+    expect(screen.getByText('Independent Engineer workspace')).not.toBeNull();
+  });
+
   it('redirects an Office Engineer away from the Independent Engineer workspace', () => {
     state.value = { user: account('engineer', 'office'), isAuthenticated: true, isLoading: false };
     renderRoutes('/engineer/independent/dashboard');

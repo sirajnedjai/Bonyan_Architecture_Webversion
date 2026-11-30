@@ -8,6 +8,9 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Services\AuthService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Validation\ValidationException;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class RegisteredUserController extends Controller
@@ -23,7 +26,14 @@ class RegisteredUserController extends Controller
 
     public function store(RegisterRequest $request): JsonResponse
     {
-        $user = $this->authService->register(RegisterUserData::fromArray($request->validated()));
+        try {
+            $user = $this->authService->register(RegisterUserData::fromArray($request->validated()));
+        } catch (UniqueConstraintViolationException $exception) {
+            if (! User::query()->where('email', $request->input('email'))->exists()) {
+                throw $exception;
+            }
+            throw ValidationException::withMessages(['email' => 'The email has already been taken.']);
+        }
 
         event(new Registered($user));
 

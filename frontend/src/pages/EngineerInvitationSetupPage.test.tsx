@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const auth = vi.hoisted(() => ({ isAuthenticated: false, user: null }));
+const auth = vi.hoisted(() => ({ isAuthenticated: false, user: null, refreshUser: vi.fn() }));
 vi.mock('@/context/auth-context', () => ({ useAuth: () => ({ ...auth, isLoading: false }) }));
 
 import { EngineerInvitationSetupPage } from './EngineerInvitationSetupPage';
@@ -34,6 +34,23 @@ describe('EngineerInvitationSetupPage', () => {
     expect(await screen.findByText('Account activated')).not.toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(screen.getByRole('link', { name: 'Go to Login' })).not.toBeNull();
+  });
+
+  it('requires acknowledgement for an existing engineer and submits without password fields', async () => {
+    auth.isAuthenticated = true;
+    auth.refreshUser.mockResolvedValue({ id: '1', role: 'engineer', engineer_workspace: 'office' });
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(response(200, { invitation: { ...invitation.invitation, requires_account_setup: false, can_accept_as_current_user: true, requires_policy_acknowledgement: true } }))
+      .mockResolvedValueOnce(response(200, { token: 'csrf' }))
+      .mockResolvedValueOnce(response(201, { message: 'accepted' }));
+    renderPage();
+    const button = await screen.findByRole('button', { name: 'Accept Invitation' });
+    expect((button as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByLabelText('Create Password')).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(button);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    expect(JSON.parse(String(fetchMock.mock.calls[2][1]?.body)).policy_acknowledged).toBe(true);
   });
 
   it.each([

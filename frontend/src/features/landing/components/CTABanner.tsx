@@ -11,11 +11,10 @@ export function CTABanner() {
             Ready to Build the <span className="text-secondary">Future?</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-white/70">
-            Join 500+ Engineering Offices and 10,000+ Clients who trust Bonyan for their
-            mission-critical structural projects.
+            Discover engineering professionals and organize your project on BONYAN.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to={ROUTES.projects}>
+            <Link to={ROUTES.clientOffices}>
               <Button variant="primary" size="lg">
                 Start Project
               </Button>

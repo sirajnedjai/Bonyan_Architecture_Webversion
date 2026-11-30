@@ -22,7 +22,10 @@ class IndependentEngineerDashboardService
     {
         $proposals = $this->access->proposals($engineer);
         $projects = $this->access->projects($engineer);
-        $availableRequests = ProjectRequest::query()->doesntHave('project');
+        $availableRequests = ProjectRequest::query()->whereNull('target_office_id')->doesntHave('project');
+        if ($this->access->affiliated($engineer)) {
+            $availableRequests->whereRaw('1 = 0');
+        }
         $ratings = $this->ratings->forEngineer($engineer);
 
         return [

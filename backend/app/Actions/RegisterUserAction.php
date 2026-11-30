@@ -25,13 +25,16 @@ class RegisterUserAction
                 UserRole::Office => $user->engineeringOffice()->create([
                     'name' => $data->name.' Office',
                 ]),
-                UserRole::Engineer => $user->independentEngineer()->create([
-                    'headline' => 'Independent Engineer',
-                ]),
+                UserRole::Engineer => $this->createEngineerProfiles($user),
                 default => null,
             };
 
             return $user;
         });
+    }
+    private function createEngineerProfiles(User $user): void
+    {
+        $user->independentEngineer()->create(['headline' => 'Independent Engineer']);
+        $user->engineerProfile()->create(['full_name' => $user->name]);
     }
 }

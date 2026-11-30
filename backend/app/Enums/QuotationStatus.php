@@ -9,4 +9,5 @@ enum QuotationStatus: string
     case Accepted = 'accepted';
     case Rejected = 'rejected';
     case Expired = 'expired';
+    case Withdrawn = 'withdrawn';
 }

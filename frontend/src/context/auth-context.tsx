@@ -121,6 +121,21 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
       .finally(() => { if (authEpoch.current === epoch) setIsLoading(false); });
   }, []);
 
+  const currentUserId = user?.id;
+  useEffect(() => {
+    if (!currentUserId) return;
+    const refreshMembership = () => {
+      const epoch = authEpoch.current;
+      void fetchCurrentUser().then((next) => {
+        if (epoch !== authEpoch.current) return;
+        setUser(next);
+        if (next) storage.set(AUTH_KEY, next); else storage.remove(AUTH_KEY);
+      }).catch(() => { /* Keep the current view on transient network errors. */ });
+    };
+    window.addEventListener('focus', refreshMembership);
+    return () => window.removeEventListener('focus', refreshMembership);
+  }, [currentUserId]);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user,

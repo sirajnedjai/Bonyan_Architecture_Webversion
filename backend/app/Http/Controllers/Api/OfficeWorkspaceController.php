@@ -63,12 +63,12 @@ class OfficeWorkspaceController extends Controller
         $office = $this->office($request);
         $active = EngineerInvitation::where('engineering_office_id', $office->id)->where('email', $email)->where('status', 'pending')->where('expires_at', '>', now())->exists();
         if ($active) return response()->json(['status' => 'active_invitation_exists']);
-        $user = User::where('email', $email)->with('engineerProfile')->first();
+        $user = User::where('email', $email)->with(['engineerProfile', 'independentEngineer'])->first();
         if (!$user) return response()->json(['status' => 'new_email']);
-        if ($user->role !== \App\Enums\UserRole::Engineer || !$user->engineerProfile) return response()->json(['status' => 'incompatible_account_role', 'message' => 'This BONYAN account cannot be invited as an engineer.']);
-        if ($user->engineer->engineering_office_id === $office->id) return response()->json(['status' => 'already_in_same_office', 'message' => 'This engineer is already a member of your office.']);
-        if ($user->engineer->engineering_office_id !== null) return response()->json(['status' => 'affiliated_with_another_office', 'message' => 'This engineer is already affiliated with another engineering office.']);
-        return response()->json(['status' => 'existing_independent_engineer', 'engineer' => ['name' => $user->engineer->full_name, 'specialization' => $user->engineer->specialization]]);
+        if ($user->role !== \App\Enums\UserRole::Engineer || !$user->is_active || (!$user->engineerProfile && !$user->independentEngineer)) return response()->json(['status' => 'incompatible_account_role', 'message' => 'This BONYAN account cannot be invited as an engineer.']);
+        if ($user->engineerProfile?->engineering_office_id === $office->id) return response()->json(['status' => 'already_in_same_office', 'message' => 'This engineer is already a member of your office.']);
+        if ($user->engineerProfile?->engineering_office_id !== null) return response()->json(['status' => 'affiliated_with_another_office', 'message' => 'This engineer is already affiliated with another engineering office.']);
+        return response()->json(['status' => 'existing_independent_engineer', 'engineer' => ['name' => $user->engineerProfile?->full_name ?? $user->name, 'specialization' => $user->engineerProfile?->specialization]]);
     }
 
     public function createInvitation(Request $request): JsonResponse
@@ -82,17 +82,21 @@ class OfficeWorkspaceController extends Controller
         $data['email'] = strtolower(trim($data['email']));
         $office = $this->office($request);
 
-        $existing = User::where('email', $data['email'])->with('engineerProfile')->first();
+        $existing = User::where('email', $data['email'])->with(['engineerProfile', 'independentEngineer'])->first();
         if ($existing) {
             if ($existing->role !== \App\Enums\UserRole::Engineer) return response()->json(['message' => 'This BONYAN account cannot be invited as an engineer.'], 409);
-            if (!$existing->engineerProfile) return response()->json(['message' => 'This engineer account does not have a valid engineer profile.'], 409);
+            if (!$existing->is_active) return response()->json(['message' => 'This engineer account is inactive.'], 409);
+            if (!$existing->engineerProfile && !$existing->independentEngineer) return response()->json(['message' => 'This engineer account does not have a valid engineer profile.'], 409);
             if ($existing->engineerProfile?->engineering_office_id === $office->id) return response()->json(['message' => 'This engineer is already a member of your office.'], 409);
             if ($existing->engineerProfile?->engineering_office_id !== null) return response()->json(['message' => 'This engineer is already affiliated with another engineering office.'], 409);
-            $data['name'] = $existing->engineerProfile->full_name;
+            $data['name'] = $existing->engineerProfile?->full_name ?? $existing->name;
         }
 
         $rawToken = Str::random(64);
-        $invitation = DB::transaction(function () use ($office, $request, $data, $rawToken) {
+        try {
+        $invitation = DB::transaction(function () use ($office, $request, $data, $rawToken, $existing) {
+            // Serialize invitation creation for an office, including when no invitation row exists.
+            EngineeringOffice::query()->whereKey($office->id)->lockForUpdate()->firstOrFail();
             $pendingInvitationExists = EngineerInvitation::query()
                 ->where('engineering_office_id', $office->id)
                 ->where('email', $data['email'])
@@ -108,28 +112,28 @@ class OfficeWorkspaceController extends Controller
             $invitation = new EngineerInvitation($data);
             $invitation->forceFill([
                 'engineering_office_id' => $office->id,
+                'invited_user_id' => $existing?->id,
                 'invited_by' => $request->user()->id,
                 'token_hash' => hash('sha256', $rawToken),
                 'status' => 'pending',
                 'expires_at' => now()->addHours(72),
             ])->save();
 
+            try {
+                Mail::to($invitation->email)->send(new EngineerInvitationMail(
+                    invitation: $invitation,
+                    officeName: $office->name,
+                    setupUrl: rtrim((string) config('bonyan.frontend_url'), '/').'/engineer-invitations/'.$rawToken,
+                ));
+            } catch (Throwable $exception) {
+                throw new \App\Exceptions\EngineerInvitationDeliveryException(previous: $exception);
+            }
+            if ($existing && $existing->role === \App\Enums\UserRole::Engineer && $existing->independentEngineer) {
+                app(\App\Services\EngineerInvitationNotifications::class)->received($invitation, $existing);
+            }
             return $invitation;
         });
-
-        try {
-            Mail::to($invitation->email)->send(new EngineerInvitationMail(
-                invitation: $invitation,
-                officeName: $office->name,
-                setupUrl: rtrim((string) config('bonyan.frontend_url'), '/').'/engineer-invitations/'.$rawToken,
-            ));
-        } catch (Throwable) {
-            // Keep a failed delivery retryable without leaving an inaccessible pending invitation.
-            EngineerInvitation::query()
-                ->whereKey($invitation->id)
-                ->where('status', 'pending')
-                ->delete();
-
+        } catch (\App\Exceptions\EngineerInvitationDeliveryException) {
             return response()->json(['message' => 'We could not send the invitation email. Please try again.'], 503);
         }
 
@@ -143,12 +147,16 @@ class OfficeWorkspaceController extends Controller
 
     public function cancelInvitation(Request $request, EngineerInvitation $invitation): JsonResponse
     {
-        abort_unless($invitation->engineering_office_id === $this->office($request)->id, 404);
-        abort_if($invitation->status !== 'pending', 422, 'Only pending invitations can be cancelled.');
+        $office = $this->office($request);
 
-        $invitation->forceFill(['status' => 'cancelled', 'cancelled_at' => now()])->save();
+        return DB::transaction(function () use ($office, $invitation): JsonResponse {
+            $locked = EngineerInvitation::query()->whereKey($invitation->id)
+                ->where('engineering_office_id', $office->id)->lockForUpdate()->firstOrFail();
+            abort_if($locked->status !== 'pending', 422, 'Only pending invitations can be cancelled.');
+            $locked->forceFill(['status' => 'cancelled', 'cancelled_at' => now()])->save();
 
-        return response()->json(['invitation' => $invitation]);
+            return response()->json(['invitation' => $locked]);
+        });
     }
 
     public function dashboard(Request $request): JsonResponse
@@ -161,7 +169,7 @@ class OfficeWorkspaceController extends Controller
             'office' => $office->only(['id', 'name', 'rating']),
             'metrics' => [
                 'active_projects' => (clone $projects)->where('status', 'active')->count(),
-                'pending_requests' => ProjectRequest::query()->whereDoesntHave('quotations', fn ($query) => $query->where('proposer_type', EngineeringOffice::class)->where('proposer_id', $office->id))->count(),
+                'pending_requests' => $this->requestAccess->visibleRequests($office)->whereDoesntHave('quotations', fn ($query) => $query->where('proposer_type', EngineeringOffice::class)->where('proposer_id', $office->id))->count(),
                 'total_revenue' => $this->financial->summary($office)['recorded_payments'],
                 'office_rating' => $office->rating,
             ],
@@ -175,7 +183,7 @@ class OfficeWorkspaceController extends Controller
         $office = $this->office($request);
         $projects = $this->projectsQuery($office);
 
-        return response()->json(['office' => $office->load('specializations', 'user:id,email,created_at'), 'statistics' => ['engineers' => $office->engineers()->count(), 'active_projects' => (clone $projects)->where('status', 'active')->count(), 'completed_projects' => (clone $projects)->where('status', 'completed')->count(), 'average_rating' => round((float) $office->ratings()->avg('score'), 2), 'reviews_count' => $office->ratings()->count()]]);
+        return response()->json(['media' => ['photo' => $this->profileMediaUrl($office, $office->logo_path, 'photo'), 'cover' => $this->profileMediaUrl($office, $office->cover_image_path, 'cover')], 'completeness' => app(\App\Services\ProfessionalProfileCompleteness::class)->office($office), 'public_profile_url' => $office->is_verified && $office->user?->is_active ? '/engineering-offices/'.$office->id : null, 'office' => $office->load('specializations', 'user:id,email,created_at'), 'statistics' => ['engineers' => $office->engineers()->count(), 'active_projects' => (clone $projects)->where('status', 'active')->count(), 'completed_projects' => (clone $projects)->where('status', 'completed')->count(), 'average_rating' => round((float) $office->ratings()->avg('score'), 2), 'reviews_count' => $office->ratings()->count()]]);
     }
 
     public function verification(Request $request): JsonResponse
@@ -210,7 +218,7 @@ class OfficeWorkspaceController extends Controller
         ]);
         $office->update($data);
 
-        return response()->json(['success' => true, 'office' => $office->fresh()]);
+        return response()->json(['success' => true, 'office' => $office->fresh()->load('specializations'), 'completeness' => app(\App\Services\ProfessionalProfileCompleteness::class)->office($office->fresh())]);
     }
 
     public function engineers(Request $request): JsonResponse
@@ -310,6 +318,7 @@ class OfficeWorkspaceController extends Controller
         $office = $this->office($request);
 
         return DB::transaction(function () use ($office, $engineer): JsonResponse {
+            User::query()->whereKey($engineer->user_id)->lockForUpdate()->firstOrFail();
             $engineer = Engineer::query()->with('user')
                 ->whereKey($engineer->id)
                 ->lockForUpdate()
@@ -335,7 +344,7 @@ class OfficeWorkspaceController extends Controller
 
             // Membership is represented only by this nullable foreign key. User/Engineer
             // accounts and historical completed/cancelled project assignments remain intact.
-            $engineer->forceFill(['engineering_office_id' => null])->save();
+            $engineer->forceFill(['engineering_office_id' => null, 'membership_policy_acknowledged_at' => null, 'membership_policy_version' => null])->save();
 
             return response()->json(['message' => 'Engineer removed from Office successfully.']);
         });
@@ -643,6 +652,11 @@ class OfficeWorkspaceController extends Controller
             'payments' => $contract->payments()->latest('paid_at')->latest()->paginate(20)
                 ->through(fn (Payment $payment) => $this->paymentItem($payment)),
         ]);
+    }
+
+    private function profileMediaUrl(EngineeringOffice $office, ?string $path, string $slot): ?string
+    {
+        return \App\Services\ProfileMediaPath::exists($path) ? '/api/profile-media/office/'.$office->id.'/'.$slot.'?v='.sha1($path) : null;
     }
 
     private function office(Request $request): EngineeringOffice

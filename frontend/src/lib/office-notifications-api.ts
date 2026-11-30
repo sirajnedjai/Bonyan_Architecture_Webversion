@@ -7,6 +7,8 @@ export type OfficeNotification = {
   body: string | null;
   read_at: string | null;
   created_at: string | null;
+  project_request_id?: number | null;
+  invitation?: { id: number; status: string; office_name: string; office_verified: boolean; expires_at: string | null } | null;
 };
 
 type Paginated<T> = { data: T[] };

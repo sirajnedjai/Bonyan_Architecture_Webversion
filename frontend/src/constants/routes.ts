@@ -9,6 +9,7 @@ export const ROUTES = {
   login: '/login',
   register: '/register',
   forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password/:token',
   engineerInvitationSetup: '/engineer-invitations/:token',
   officeDashboard: '/office/dashboard',
   officeProfile: '/office/profile',

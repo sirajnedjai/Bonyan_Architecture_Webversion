@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button, Input } from '@/components/ui';
 import { ROUTES } from '@/constants/routes';
 import { useAuth } from '@/context/auth-context';
@@ -9,6 +9,7 @@ import type { AuthUser } from '@/types';
 export const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -33,7 +34,8 @@ export const LoginPage = () => {
     // Authentication has completed. Navigation is deliberately outside its
     // error handler so a future route or workspace-page failure cannot be
     // presented as a failed login.
-    const destination = dashboardRouteFor(authenticatedUser);
+    const requested = (location.state as { invitationReturn?: unknown } | null)?.invitationReturn;
+    const destination = typeof requested === 'string' && /^\/engineer-invitations\/[A-Za-z0-9]+$/.test(requested) ? requested : dashboardRouteFor(authenticatedUser);
     if (!destination) {
       return;
     }

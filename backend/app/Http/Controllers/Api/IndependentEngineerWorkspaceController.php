@@ -207,7 +207,9 @@ class IndependentEngineerWorkspaceController extends Controller
             'search' => ['nullable', 'string', 'max:255'],
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
         ]);
-        $requests = $this->requestAccess->availableRequests()
+        $requests = ($this->access->affiliated($e)
+            ? ProjectRequest::query()->whereNull('target_office_id')->whereHas('quotations', fn ($q) => $this->requestAccess->forEngineer($q, $e))
+            : $this->requestAccess->availableRequests())
             ->with([
                 'client.user:id,name',
                 'category:id,name',
@@ -239,6 +241,9 @@ class IndependentEngineerWorkspaceController extends Controller
     public function request(Request $r, ProjectRequest $projectRequest): JsonResponse
     {
         $e = $this->e($r);
+        if ($this->access->affiliated($e)) {
+            abort_unless($this->access->proposals($e)->where('project_request_id', $projectRequest->id)->exists(), 404);
+        }
         $projectRequest = $this->requestAccess->visibleRequest($projectRequest, $e)
             ->with([
                 'client.user:id,name',
@@ -278,11 +283,14 @@ class IndependentEngineerWorkspaceController extends Controller
     public function storeProposal(Request $r): JsonResponse
     {
         $e = $this->e($r);
+        abort_if($this->access->affiliated($e), 403, 'Office-affiliated engineers cannot submit independent proposals.');
         $this->access->verified($e);
         $d = $r->validate(['project_request_id' => ['required', 'exists:project_requests,id'], 'amount' => ['required', 'numeric', 'min:0'], 'timeline_days' => ['required', 'integer', 'min:1', 'max:3650'], 'summary' => ['nullable', 'string', 'max:10000'], 'methodology' => ['nullable', 'string', 'max:10000'], 'valid_until' => ['required', 'date', 'after_or_equal:today'], 'submit' => ['boolean']]);
         try {
             $proposal = DB::transaction(function () use ($e, $d): Quotation {
-                $projectRequest = ProjectRequest::query()->whereKey($d['project_request_id'])->lockForUpdate()->firstOrFail();
+                \App\Models\User::query()->whereKey($e->user_id)->lockForUpdate()->firstOrFail();
+                abort_if($this->access->affiliated($e), 403, 'Office-affiliated engineers cannot submit independent proposals.');
+                $projectRequest = ProjectRequest::query()->whereNull('target_office_id')->whereKey($d['project_request_id'])->lockForUpdate()->firstOrFail();
                 abort_if($projectRequest->project()->exists(), 422, 'This request is no longer available.');
                 $proposal = $this->access->proposals($e)->where('project_request_id', $projectRequest->id)->lockForUpdate()->first();
                 $created = $proposal === null;
@@ -290,7 +298,7 @@ class IndependentEngineerWorkspaceController extends Controller
                 $proposal->proposer_type = IndependentEngineer::class;
                 $proposal->proposer_id = $e->id;
                 abort_if($this->requestAccess->isExpired($proposal), 422, 'This proposal has expired and can no longer be changed.');
-                abort_if(in_array($proposal->status, [QuotationStatus::Accepted, QuotationStatus::Rejected, QuotationStatus::Expired], true), 422, 'This proposal can no longer be changed.');
+                abort_if(in_array($proposal->status, [QuotationStatus::Accepted, QuotationStatus::Rejected, QuotationStatus::Expired, QuotationStatus::Withdrawn], true), 422, 'This proposal can no longer be changed.');
                 $proposal->fill(collect($d)->only(['amount', 'timeline_days', 'summary', 'methodology', 'valid_until'])->all());
                 if ($proposal->status === QuotationStatus::Submitted) {
                     $proposal->status = QuotationStatus::Submitted;
@@ -328,6 +336,19 @@ class IndependentEngineerWorkspaceController extends Controller
             ->withCount('quotations')]);
 
         return response()->json(['currency' => 'DZD', 'proposal' => (new IndependentEngineerProposalResource($quotation))->resolve($r)]);
+    }
+
+    public function withdrawProposal(Request $r, Quotation $quotation): JsonResponse
+    {
+        $e = $this->e($r);
+        DB::transaction(function () use ($e, $quotation): void {
+            \App\Models\User::query()->whereKey($e->user_id)->lockForUpdate()->firstOrFail();
+            $request = ProjectRequest::query()->whereKey($quotation->project_request_id)->lockForUpdate()->firstOrFail();
+            $proposal = $this->access->proposals($e)->whereKey($quotation->id)->lockForUpdate()->firstOrFail();
+            abort_if($request->project()->exists() || $proposal->status !== QuotationStatus::Submitted || $this->requestAccess->isExpired($proposal), 409, 'This proposal cannot be withdrawn.');
+            $proposal->update(['status' => QuotationStatus::Withdrawn]);
+        });
+        return response()->json(['message' => 'Proposal withdrawn.']);
     }
 
     public function projects(Request $r): JsonResponse
@@ -803,7 +824,13 @@ class IndependentEngineerWorkspaceController extends Controller
     {
         $this->e($r);
 
-        return response()->json(['notifications' => Notification::where('user_id', $r->user()->id)->latest()->paginate(30)->through(fn (Notification $notification) => $this->notificationDto($notification))]);
+        $userId = $r->user()->id;
+        $page = Notification::where('user_id', $userId)->latest()->paginate(30);
+        $service = app(\App\Services\EngineerInvitationNotifications::class);
+        $pending = Notification::where('user_id', $userId)->where('type', \App\Enums\NotificationType::EngineerInvitationReceived->value)->latest()->get()
+            ->filter(fn (Notification $notification) => ($service->invitation($notification)['status'] ?? null) === 'pending');
+        $page->setCollection($pending->concat($page->getCollection())->unique('id')->values()->map(fn (Notification $notification) => $this->notificationDto($notification)));
+        return response()->json(['notifications' => $page, 'unread_count' => Notification::where('user_id', $userId)->whereNull('read_at')->count()]);
     }
 
     public function readNotification(Request $r, Notification $notification): JsonResponse
@@ -818,7 +845,7 @@ class IndependentEngineerWorkspaceController extends Controller
     /** @return array{id: int, type: string, title: string, body: ?string, read_at: ?string, created_at: ?string} */
     private function notificationDto(Notification $notification): array
     {
-        return ['id' => $notification->id, 'type' => $notification->type->value, 'title' => $notification->title, 'body' => $notification->body, 'read_at' => $notification->read_at?->toIso8601String(), 'created_at' => $notification->created_at?->toIso8601String()];
+        return ['id' => $notification->id, 'type' => $notification->type->value, 'title' => $notification->title, 'body' => $notification->body, 'read_at' => $notification->read_at?->toIso8601String(), 'created_at' => $notification->created_at?->toIso8601String(), 'invitation' => app(\App\Services\EngineerInvitationNotifications::class)->invitation($notification)];
     }
 
     public function settings(Request $r): JsonResponse
@@ -1034,7 +1061,8 @@ class IndependentEngineerWorkspaceController extends Controller
     private function profileFor(Request $r): IndependentEngineer
     {
         return $this->e($r)->load([
-            'user:id,name,location',
+            'user:id,name,location,avatar_path,is_active',
+            'user.engineerProfile:id,user_id,engineering_office_id',
             'category:id,name',
         ])->loadCount('ratings')->loadAvg('ratings', 'score');
     }

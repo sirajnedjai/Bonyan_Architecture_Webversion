@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Auth\Notifications\ResetPassword;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        ResetPassword::createUrlUsing(fn ($user, string $token) => rtrim((string) config('app.frontend_url'), '/').'/reset-password/'.rawurlencode($token).'?email='.rawurlencode($user->getEmailForPasswordReset()));
         RateLimiter::for('security-password', fn (Request $request) => Limit::perMinute(5)->by('security-password:'.($request->user()?->id ?? 'guest').'|'.$request->ip()));
         RateLimiter::for('security-session', fn (Request $request) => Limit::perMinute(20)->by('security-session:'.($request->user()?->id ?? 'guest').'|'.$request->ip()));
 

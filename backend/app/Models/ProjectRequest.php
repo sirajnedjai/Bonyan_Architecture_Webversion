@@ -19,6 +19,8 @@ class ProjectRequest extends Model
 
     protected $fillable = [
         'client_id',
+        'target_office_id',
+        'submission_key',
         'category_id',
         'title',
         'description',
@@ -30,6 +32,7 @@ class ProjectRequest extends Model
     protected function casts(): array
     {
         return [
+            'target_office_id' => 'integer',
             'budget' => 'decimal:2',
             'target_execution_date' => 'date',
             'requested_for_future' => 'boolean',

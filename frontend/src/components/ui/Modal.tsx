@@ -32,7 +32,7 @@ export const Modal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4" role="presentation">
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-soft dark:bg-slate-900">
+      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-soft dark:bg-slate-900">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
             <h3 id={titleId} className="text-lg font-semibold">{title}</h3>

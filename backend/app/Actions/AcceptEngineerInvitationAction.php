@@ -13,15 +13,26 @@ use Illuminate\Contracts\Auth\Authenticatable;
 
 class AcceptEngineerInvitationAction
 {
+    public const POLICY_VERSION = '2026-11-26';
     /**
      * @return array{invitation: EngineerInvitation, user: User, engineer: Engineer}
      */
-    public function execute(string $rawToken, string $password = '', ?Authenticatable $authenticatedUser = null): array
+    public function execute(string $rawToken, string $password = '', ?Authenticatable $authenticatedUser = null, bool $policyAcknowledged = false): array
+    {
+        return $this->accept($rawToken, null, $password, $authenticatedUser, $policyAcknowledged);
+    }
+
+    public function executeForUser(int $id, User $user, bool $policyAcknowledged): array
+    {
+        return $this->accept('', $id, '', $user, $policyAcknowledged);
+    }
+
+    private function accept(string $rawToken, ?int $invitationId, string $password, ?Authenticatable $authenticatedUser, bool $policyAcknowledged): array
     {
         try {
-            return DB::transaction(function () use ($rawToken, $password, $authenticatedUser): array {
+            return DB::transaction(function () use ($rawToken, $invitationId, $password, $authenticatedUser, $policyAcknowledged): array {
                 $invitation = EngineerInvitation::query()
-                    ->where('token_hash', hash('sha256', $rawToken))
+                    ->when($invitationId !== null, fn ($query) => $query->whereKey($invitationId), fn ($query) => $query->where('token_hash', hash('sha256', $rawToken)))
                     ->lockForUpdate()
                     ->first();
 
@@ -29,19 +40,35 @@ class AcceptEngineerInvitationAction
                     abort(404, 'Invitation not found.');
                 }
 
+                if ($invitationId !== null) {
+                    abort_unless($authenticatedUser instanceof User && $authenticatedUser->role === UserRole::Engineer && $invitation->invited_user_id === $authenticatedUser->id, 404);
+                }
                 $this->ensureAcceptable($invitation);
 
-                $existing = User::query()->where('email', $invitation->email)->first();
+                $existing = User::query()->when($invitation->invited_user_id !== null, fn ($query) => $query->whereKey($invitation->invited_user_id), fn ($query) => $query->where('email', $invitation->email))->lockForUpdate()->first();
                 if ($existing) {
                     if (!$authenticatedUser) {
                         abort($existing->role === UserRole::Engineer ? 401 : 409, $existing->role === UserRole::Engineer ? 'Please sign in with the invited BONYAN account.' : 'An account already exists for this invitation email.');
                     }
                     abort_unless($authenticatedUser->getAuthIdentifier() === $existing->id, 401, 'This invitation belongs to another BONYAN account.');
                     abort_unless($existing->role === UserRole::Engineer, 422, 'This account cannot be invited as an engineer.');
-                    $engineer = Engineer::query()->where('user_id', $existing->id)->lockForUpdate()->firstOrFail();
+                    abort_unless($existing->is_active, 403, 'This account is inactive.');
+                    if ($existing->independentEngineer()->exists() && ! $policyAcknowledged) {
+                        throw \Illuminate\Validation\ValidationException::withMessages(['policy_acknowledged' => 'Please acknowledge the membership conditions.']);
+                    }
+                    $profiles = Engineer::withTrashed()->where('user_id', $existing->id)->lockForUpdate()->get();
+                    abort_if($profiles->count() > 1 || $profiles->first()?->trashed(), 409, 'This engineer profile requires administrative review.');
+                    $engineer = $profiles->first();
+                    if (! $engineer) {
+                        abort_unless($existing->independentEngineer()->exists(), 409, 'This engineer profile requires administrative review.');
+                        $engineer = $existing->engineerProfile()->create(['full_name' => $existing->name]);
+                    }
                     abort_if($engineer->engineering_office_id !== null, 409, 'You are already affiliated with an engineering office.');
-                    $engineer->forceFill(['engineering_office_id' => $invitation->engineering_office_id])->save();
-                    $invitation->forceFill(['status' => 'accepted', 'accepted_at' => now()])->save();
+                    $acceptedAt = now();
+                    $independent = $existing->independentEngineer()->exists();
+                    $engineer->forceFill(['engineering_office_id' => $invitation->engineering_office_id, 'membership_policy_acknowledged_at' => $independent ? $acceptedAt : null, 'membership_policy_version' => $independent ? self::POLICY_VERSION : null])->save();
+                    $invitation->forceFill(['status' => 'accepted', 'accepted_at' => $acceptedAt, 'policy_acknowledged_by' => $independent ? $existing->id : null, 'policy_acknowledged_at' => $independent ? $acceptedAt : null, 'policy_version' => $independent ? self::POLICY_VERSION : null])->save();
+                    app(\App\Services\EngineerInvitationNotifications::class)->response($invitation, $existing, true);
                     return ['invitation' => $invitation, 'user' => $existing, 'engineer' => $engineer];
                 }
 
@@ -66,6 +93,7 @@ class AcceptEngineerInvitationAction
                     'accepted_at' => now(),
                 ])->save();
 
+                app(\App\Services\EngineerInvitationNotifications::class)->response($invitation, $user, true);
                 return compact('invitation', 'user', 'engineer');
             });
         } catch (UniqueConstraintViolationException) {

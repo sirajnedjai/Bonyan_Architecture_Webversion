@@ -28,7 +28,7 @@ class IndependentEngineerProjectRequestResource extends JsonResource
             'your_proposal' => $proposal ? [
                 'id' => $proposal->id,
                 'status' => $access->effectiveStatus($proposal),
-                'can_edit' => $access->canEdit($this->resource, $proposal),
+                'can_edit' => ! $request->user()->engineerProfile()->whereNotNull('engineering_office_id')->exists() && $access->canEdit($this->resource, $proposal),
             ] : null,
         ];
     }

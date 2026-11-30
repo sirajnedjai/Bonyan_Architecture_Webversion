@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
+vi.mock('@/components/common/WorkspaceSwitcher', () => ({ WorkspaceSwitcher: () => null }));
 vi.mock('@/components/common/LogoutAction', () => ({ LogoutAction: () => <button type="button">Logout</button> }));
 
 import { IndependentEngineerLayout } from './IndependentEngineerLayout';

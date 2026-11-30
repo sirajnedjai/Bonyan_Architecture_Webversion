@@ -19,6 +19,7 @@ class EngineerInvitationSetupController extends Controller
         $invitation = $this->invitationForToken($token);
         $this->acceptInvitation->ensureAcceptable($invitation);
 
+        $account = User::query()->when($invitation->invited_user_id !== null, fn ($query) => $query->whereKey($invitation->invited_user_id), fn ($query) => $query->where('email', $invitation->email))->first();
         return response()->json([
             'invitation' => [
                 'name' => $invitation->name,
@@ -27,16 +28,17 @@ class EngineerInvitationSetupController extends Controller
                 'phone' => $invitation->phone,
                 'office_name' => $invitation->office->name,
                 'expires_at' => $invitation->expires_at,
-                'requires_account_setup' => ! User::query()->where('email', $invitation->email)->exists(),
-                'requires_authentication' => User::query()->where('email', $invitation->email)->exists(),
-                'can_accept_as_current_user' => $request->user() ? $request->user()->email === $invitation->email : false,
+                'requires_policy_acknowledgement' => $account?->independentEngineer()->exists() ?? false,
+                'requires_account_setup' => ! $account,
+                'requires_authentication' => (bool) $account,
+                'can_accept_as_current_user' => $request->user() ? $account && $request->user()->id === $account->id : false,
             ],
         ]);
     }
 
     public function accept(AcceptEngineerInvitationRequest $request, string $token): JsonResponse
     {
-        $result = $this->acceptInvitation->execute($token, $request->string('password')->toString(), $request->user());
+        $result = $this->acceptInvitation->execute($token, $request->string('password')->toString(), $request->user(), $request->boolean('policy_acknowledged'));
 
         return response()->json([
             'message' => 'Your engineer account has been created. You can now log in.',

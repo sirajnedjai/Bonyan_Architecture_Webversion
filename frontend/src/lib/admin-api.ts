@@ -12,7 +12,13 @@ const adminApi = async <T,>(path: string, init: RequestInit = {}): Promise<T> =>
   if (!contentType.includes('application/json')) throw new AdminApiError('The Admin service returned an unexpected response.', response.status);
   return payload as T;
 };
-const decision = async <T,>(path: string, method: 'PATCH' | 'PUT' = 'PATCH', body?: unknown): Promise<T> => { const csrf = await fetch('/api/csrf-token', { credentials: 'include', headers: { Accept: 'application/json' } }); const payload = await csrf.json() as { token?: string }; if (!csrf.ok || !payload.token) throw new AdminApiError('Unable to initialize a secure request.', csrf.status); return adminApi<T>(path, { method, headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': payload.token }, body: body === undefined ? undefined : JSON.stringify(body) }); };
+const decision = async <T,>(path: string, method: 'PATCH' | 'PUT' | 'POST' = 'PATCH', body?: unknown): Promise<T> => { const csrf = await fetch('/api/csrf-token', { credentials: 'include', headers: { Accept: 'application/json' } }); const payload = await csrf.json() as { token?: string }; if (!csrf.ok || !payload.token) throw new AdminApiError('Unable to initialize a secure request.', csrf.status); return adminApi<T>(path, { method, headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': payload.token }, body: body === undefined ? undefined : JSON.stringify(body) }); };
+export type AdminSupportReply = { id: number; body: string; sender: { name: string; type: 'client' | 'support' }; created_at: string | null };
+export type AdminSupportTicket = { id: number; reference: string; subject: string; status: string; priority: string; client: { name: string }; replies_count: number; created_at: string | null; updated_at: string | null; body?: string; replies?: AdminSupportReply[] };
+export const getAdminSupportTickets = (page = 1) => adminApi<{ tickets: { data: AdminSupportTicket[]; current_page: number; last_page: number } }>(`/support?page=${page}`);
+export const getAdminSupportTicket = (id: string) => adminApi<{ ticket: AdminSupportTicket }>(`/support/${encodeURIComponent(id)}`);
+export const replyAdminSupportTicket = (id: string, body: string) => decision<{ ticket: AdminSupportTicket }>(`/support/${encodeURIComponent(id)}/replies`, 'POST', { body });
+export const updateAdminSupportStatus = (id: string, status: string) => decision<{ ticket: AdminSupportTicket }>(`/support/${encodeURIComponent(id)}/status`, 'PATCH', { status });
 export const getAdminVerifications = () => adminApi<{ verifications: AdminVerificationSummary[] }>('/verifications');
 export const getAdminVerification = (id: string) => adminApi<{ verification: AdminVerificationDetail }>(`/verifications/${id}`);
 export const approveAdminVerification = (id: string) => decision<{ verification: AdminVerificationDetail }>(`/verifications/${id}/approve`);

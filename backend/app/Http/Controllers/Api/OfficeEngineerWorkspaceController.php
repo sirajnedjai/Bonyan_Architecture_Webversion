@@ -54,9 +54,10 @@ class OfficeEngineerWorkspaceController extends Controller
         $ids = (clone $p)->pluck('id');
 
         return response()->json([
+            'assigned_projects_count' => (clone $p)->whereHas('engineers', fn ($q) => $q->whereKey($e->id))->count(),
             'projects' => (clone $p)->with(['client.user:id,name', 'engineers:id'])->withCount(['tasks', 'documents'])->latest()->limit(6)->get()->map(fn (Project $project) => $this->projectSummary($project, $e, $permissions))->values(),
-            'tasks' => $e->assignedTasks()->with('project:id,title')->whereIn('status', ['todo', 'in_progress', 'blocked', 'review'])->orderBy('due_at')->limit(8)->get()->map(fn (ProjectTask $task) => $this->taskDto($task, $e, $permissions))->values(),
-            'overdue_tasks' => $e->assignedTasks()->where('due_at', '<', now())->whereNotIn('status', ['completed'])->count(),
+            'tasks' => $e->assignedTasks()->whereIn('project_id', $ids)->with('project:id,title')->whereIn('status', ['todo', 'in_progress', 'blocked', 'review'])->orderBy('due_at')->limit(8)->get()->map(fn (ProjectTask $task) => $this->taskDto($task, $e, $permissions))->values(),
+            'overdue_tasks' => $e->assignedTasks()->whereIn('project_id', $ids)->where('due_at', '<', now())->whereNotIn('status', ['completed'])->count(),
             'milestones' => ProjectMilestone::whereIn('project_id', $ids)->with('project:id,title')->where('due_at', '>=', now())->orderBy('due_at')->limit(5)->get()->map(fn (ProjectMilestone $milestone) => $this->milestoneDto($milestone, $permissions))->values(),
             'documents' => OfficeDocument::where('engineering_office_id', $e->engineering_office_id)->where(fn ($q) => $q->whereNull('project_id')->orWhereIn('project_id', $ids))->with(['project:id,title', 'uploader:id,name'])->latest()->limit(5)->get()->map(fn (OfficeDocument $document) => $this->documentDto($document))->values(),
             'unread_messages' => Conversation::whereHas('participants', fn ($q) => $q->whereKey($r->user()->id))->whereHas('messages', fn ($q) => $q->whereNull('read_at')->where('sender_id', '!=', $r->user()->id))->count(),
@@ -157,7 +158,7 @@ class OfficeEngineerWorkspaceController extends Controller
 
         return response()->json([
             'events' => OfficeCalendarEvent::where('engineering_office_id', $e->engineering_office_id)->where(fn ($q) => $q->whereNull('project_id')->orWhereIn('project_id', $ids))->with('project:id,title')->orderBy('starts_at')->paginate(100)->through(fn (OfficeCalendarEvent $event) => $this->calendarEventDto($event)),
-            'tasks' => $e->assignedTasks()->with('project:id,title')->get(['id', 'project_id', 'title', 'due_at', 'status'])->map(fn (ProjectTask $task) => $this->calendarTaskDto($task))->values(),
+            'tasks' => $e->assignedTasks()->whereIn('project_id', $ids)->with('project:id,title')->get(['id', 'project_id', 'title', 'due_at', 'status'])->map(fn (ProjectTask $task) => $this->calendarTaskDto($task))->values(),
             'milestones' => ProjectMilestone::whereIn('project_id', $ids)->with('project:id,title')->get(['id', 'project_id', 'title', 'due_at', 'status'])->map(fn (ProjectMilestone $milestone) => $this->calendarMilestoneDto($milestone))->values(),
         ]);
     }
@@ -346,7 +347,7 @@ class OfficeEngineerWorkspaceController extends Controller
     {
         return $this->projectSummary($project, $engineer, $permissions) + [
             'description' => $project->description,
-            'tasks' => $project->tasks->map(fn (ProjectTask $task) => $this->taskDto($task, $engineer, $permissions))->values(),
+            'tasks' => $project->tasks->filter(fn (ProjectTask $task) => $task->assigned_engineer_id === $engineer->id || in_array('*', $permissions, true) || in_array('tasks.view_all', $permissions, true))->map(fn (ProjectTask $task) => $this->taskDto($task, $engineer, $permissions))->values(),
             'milestones' => $project->milestones->map(fn (ProjectMilestone $milestone) => $this->milestoneDto($milestone, $permissions))->values(),
             'can_manage_milestones' => in_array('*', $permissions, true) || in_array('milestones.update', $permissions, true),
         ];

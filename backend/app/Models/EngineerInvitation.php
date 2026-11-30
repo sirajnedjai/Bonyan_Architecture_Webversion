@@ -10,9 +10,10 @@ class EngineerInvitation extends Model
     /** Public invitation fields only. Lifecycle and ownership fields are server-controlled. */
     protected $fillable = ['name', 'email', 'specialization', 'phone'];
 
-    protected $hidden = ['token_hash', 'engineering_office_id', 'invited_by'];
+    protected $hidden = ['token_hash', 'engineering_office_id', 'invited_by', 'invited_user_id'];
 
     protected $casts = [
+        'invited_user_id' => 'integer',
         'expires_at' => 'datetime',
         'accepted_at' => 'datetime',
         'cancelled_at' => 'datetime',

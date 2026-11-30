@@ -14,7 +14,7 @@ class OfficeProjectRequestAccess
     /** @return Builder<ProjectRequest> */
     public function visibleRequests(EngineeringOffice $office): Builder
     {
-        return ProjectRequest::query()->where(function (Builder $requests) use ($office): void {
+        return ProjectRequest::query()->where(fn (Builder $q) => $q->whereNull('target_office_id')->orWhere('target_office_id', $office->id))->where(function (Builder $requests) use ($office): void {
             $requests->doesntHave('project')->orWhereHas('quotations', fn (Builder $quotations) => $this->forOffice($quotations, $office));
         });
     }

@@ -38,6 +38,7 @@ class Engineer extends Model
         return [
             'hourly_rate' => 'decimal:2',
             'is_available' => 'boolean',
+            'membership_policy_acknowledged_at' => 'datetime',
         ];
     }
 

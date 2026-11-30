@@ -6,7 +6,7 @@ export interface OfficeEngineerInvitation {
   email: string;
   specialization: string | null;
   phone: string | null;
-  status: 'pending' | 'accepted' | 'cancelled';
+  status: 'pending' | 'accepted' | 'cancelled' | 'declined';
   expires_at: string;
   created_at: string;
 }

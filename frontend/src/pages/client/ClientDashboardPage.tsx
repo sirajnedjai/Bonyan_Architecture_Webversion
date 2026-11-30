@@ -8,7 +8,7 @@ import type { ClientDashboardPayload } from '@/features/client/types/dashboard';
 import { ROUTES } from '@/constants/routes';
 import { clientApi } from '@/lib/client-api';
 
-const requestCreateRoute = '/client/project-requests/create';
+const requestCreateRoute = ROUTES.clientOffices;
 
 const formatDate = (date: string | null): string => {
   if (!date) return 'Date unavailable';
